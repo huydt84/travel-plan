@@ -19,7 +19,7 @@ import { DEFAULT_LOCAL_POSTGRES_URI } from "../../lib/runtime-config.mjs";
 import { createPostgresSql } from "../../lib/sql-adapter.mjs";
 import {
   listUserActivity,
-  resolveStoredUserRole,
+  resolveStoredUser,
   updateStoredUserRole,
   updateStoredUserDisplayName,
   upsertUserActivity,
@@ -217,9 +217,9 @@ test("login timestamps, activity throttling, and denormalized display names are 
     expect(laterLogin).toMatchObject({ name: "Chosen Name", displayName: "Chosen Name" });
     expect((await sql`SELECT name,display_name FROM users WHERE email=${email}`)[0])
       .toEqual({ name: "Latest Google Name", display_name: "Chosen Name" });
-    expect(await resolveStoredUserRole(sql, email.toUpperCase())).toBe("member");
+    expect((await resolveStoredUser(sql, email.toUpperCase())).role).toBe("member");
     expect((await updateStoredUserRole(sql, { email, role: "admin", ownerEmail })).role).toBe("admin");
-    expect(await resolveStoredUserRole(sql, email)).toBe("admin");
+    expect((await resolveStoredUser(sql, email)).role).toBe("admin");
     await expect(updateStoredUserRole(sql, { email: ownerEmail.toUpperCase(), role: "member", ownerEmail }))
       .rejects.toMatchObject({ code: "USER_ROLE_OWNER_IMMUTABLE" });
     const listed = await listUserActivity(sql, { ownerEmail });

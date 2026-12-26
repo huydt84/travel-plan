@@ -4,7 +4,7 @@ import { contentVersion } from "../lib/conditional-json.mjs";
 import { compactItinerary } from "../lib/itinerary-wire.mjs";
 import { getCachedItinerary } from "../lib/trip-cache";
 import { currentDateInTimezone } from "../lib/trip-dates.mjs";
-import { listVisibleTrips, requireTripAccess } from "../lib/trip-access-repository";
+import { listVisibleTrips } from "../lib/trip-access-repository";
 import { notFound } from "next/navigation";
 import { resolveLocalPersonaSwitcher } from "../lib/runtime-config.mjs";
 
@@ -21,7 +21,7 @@ export default async function HomePage({ searchParams }) {
     ? requestedTrip
     : null;
   const selectedSlug = requestedSlug || preferredTripSlug(trips);
-  await requireTripAccess(viewer, selectedSlug, "view", { allowAdmin: false });
+  // No separate access check: `trips` holds only trips the viewer belongs to.
   let itinerary;
   try {
     itinerary = compactItinerary(await getCachedItinerary(selectedSlug));
