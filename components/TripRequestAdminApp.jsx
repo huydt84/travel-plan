@@ -11,7 +11,7 @@ import { requestJson } from "../lib/request-json.mjs";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { signOut } from "next-auth/react";
+import { signOut } from "../lib/auth-client.mjs";
 import AdminNav from "./AdminNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLocale } from "./LocaleProvider";

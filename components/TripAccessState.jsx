@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { signIn } from "next-auth/react";
+import { signIn } from "../lib/auth-client.mjs";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ViewerMenu from "./ViewerMenu";
 import { TypeIcon } from "./Icons";

@@ -1,6 +1,7 @@
-import AdminApp from "../../../components/AdminApp";
+import { AdminApp } from "../../../components/screens";
 import { getViewer } from "../../../lib/auth";
 import { getItinerary } from "../../../lib/itinerary-repository";
+import { compactItinerary } from "../../../lib/itinerary-wire.mjs";
 import { listSuggestions } from "../../../lib/suggestion-repository";
 import { listLedTrips } from "../../../lib/trip-access-repository";
 
@@ -20,7 +21,7 @@ export default async function PersonalTripsPage({ searchParams }) {
       : initialTrips[0]?.slug || "";
     if (initialSelectedSlug) {
       [initialPlan, initialSuggestions] = await Promise.all([
-        getItinerary(initialSelectedSlug),
+        getItinerary(initialSelectedSlug).then(compactItinerary),
         listSuggestions(initialSelectedSlug, { ...viewer, canManageTrip: true }),
       ]);
     }

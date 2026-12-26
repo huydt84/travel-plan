@@ -1,0 +1,8 @@
+.launcher { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; min-height: 44px; font: 700 12px/1.3 var(--font-body), sans-serif; border: 1px solid var(--green-dark); border-radius: 4px; background: var(--paper-bright); color: var(--green-dark); cursor: pointer; white-space: nowrap; }
+.launcher:hover { background: var(--green-soft); }
+.launcher span { padding: 3px 5px; background: var(--green-dark); color: var(--paper-bright); border-radius: 3px; }
+
+@media (max-width: 680px) {
+  .launcher { padding-inline: 9px; gap: 5px; }
+  .launcher > svg { display: none; }
+}

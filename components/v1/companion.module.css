@@ -1,17 +1,9 @@
-.launcher { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; min-height: 44px; font: 700 12px/1.3 var(--font-body), sans-serif; border: 1px solid var(--green-dark); border-radius: 4px; background: var(--paper-bright); color: var(--green-dark); cursor: pointer; white-space: nowrap; }
-.launcher:hover { background: var(--green-soft); }
-.launcher span { padding: 3px 5px; background: var(--green-dark); color: var(--paper-bright); border-radius: 3px; }
 .panel { position: fixed; inset: 0 0 0 auto; width: var(--assistant-panel-width, 480px); z-index: 30; border-left: 1px solid var(--navy); background: var(--paper); }
 .withCompanion { margin-right: var(--assistant-panel-width, 480px); container-type: inline-size; }
 .mobileOverlay { position: fixed; inset: 0; z-index: 50; }
 .mobilePanel { width: 100%; height: 100dvh; background: var(--paper); }
 
 @media (max-width: 1199px) { .withCompanion { margin-right: 0; } }
-
-@media (max-width: 680px) {
-  .launcher { padding-inline: 9px; gap: 5px; }
-  .launcher > svg { display: none; }
-}
 
 /* A native pointer-capture separator resizes the panel and tracker together. */
 .resizeHandle { position: absolute; inset: 0 auto 0 -6px; width: 12px; z-index: 2; cursor: col-resize; touch-action: none; }

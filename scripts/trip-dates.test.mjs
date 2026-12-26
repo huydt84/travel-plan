@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { DateTime } from "luxon";
 import {
   activityInstants,
+  currentDateInTimezone,
   enumerateTripDays,
   validateActivityInterval,
   zonedDateTime,
@@ -42,4 +44,26 @@ test("chooses the earlier instant for repeated DST wall times", () => {
 test("builds zoned instants for an overnight activity", () => {
   const result = activityInstants({ startDate: "2030-01-01", start: "23:30", endDate: "2030-01-02", end: "01:00" }, "Asia/Tokyo");
   assert.equal(result.endAt.getTime() - result.startAt.getTime(), 90 * 60 * 1000);
+});
+
+test("Intl-based zone conversion agrees with Luxon, including transitions", () => {
+  const zones = ["Asia/Tokyo", "Asia/Ho_Chi_Minh", "America/New_York", "Europe/London", "Australia/Lord_Howe", "Asia/Kathmandu", "Pacific/Apia", "UTC"];
+  const times = ["00:00", "00:30", "01:30", "02:00", "02:30", "03:00", "12:00", "23:59"];
+  for (const zone of zones) {
+    for (let day = 0; day < 366 * 2; day += 1) {
+      const date = DateTime.fromISO("2026-01-01", { zone: "UTC" }).plus({ days: day }).toISODate();
+      for (const time of times) {
+        const expected = DateTime.fromISO(`${date}T${time}`, { zone });
+        if (expected.toFormat("yyyy-MM-dd'T'HH:mm") !== `${date}T${time}`) {
+          assert.throws(() => zonedDateTime(date, time, zone), /does not exist/, `${zone} ${date} ${time}`);
+          continue;
+        }
+        const earliest = Math.min(...expected.getPossibleOffsets().map((option) => option.toMillis()));
+        assert.equal(zonedDateTime(date, time, zone).getTime(), earliest, `${zone} ${date} ${time}`);
+        assert.equal(currentDateInTimezone(earliest, zone), date);
+      }
+    }
+  }
+  assert.throws(() => zonedDateTime("2026-01-01", "09:00", "Mars/Olympus"), /Invalid local date\/time/);
+  assert.equal(currentDateInTimezone(Date.now(), "Mars/Olympus"), null);
 });

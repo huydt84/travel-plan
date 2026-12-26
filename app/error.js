@@ -1,5 +1,5 @@
 "use client";
-import trackerStyles from "../src/styles/tracker.module.css";
+import styles from "../src/styles/error.module.css";
 import { useLocale } from "../components/LocaleProvider";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 
@@ -12,7 +12,7 @@ export default function ErrorPage({ reset }) {
         <h1>{t("errors.scheduleTitle")}</h1>
         <p>{t("errors.scheduleHelp")}</p>
         <button
-          className={trackerStyles["jump-button"]}
+          className={styles["jump-button"]}
           type="button"
           onClick={reset}
         >

@@ -71,7 +71,7 @@ test("only the conversation owner can answer and Stop cancels a pending question
 });
 
 test("Codex-style question UI persists, accepts a custom answer, and resumes the same turn", async ({ page }) => {
-  const ready = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/v1/assistant/workspace" && response.ok());
+  const ready = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/v1/assistant/workspace" && response.status() < 400);
   await gotoHealthy(page, "/assistant");
   await ready;
   await page.getByLabel("Yêu cầu cho trợ lý").fill("Hãy hỏi tôi về chuyến đi");

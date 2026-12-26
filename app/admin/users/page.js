@@ -1,5 +1,4 @@
-import AdminApp from "../../../components/AdminApp";
-import UserManagementApp from "../../../components/UserManagementApp";
+import { AdminApp, UserManagementApp } from "../../../components/screens";
 import { getViewer } from "../../../lib/auth";
 import { ownerEmail } from "../../../auth";
 import { countPendingInvitationRequests } from "../../../lib/invitation-permission-repository";

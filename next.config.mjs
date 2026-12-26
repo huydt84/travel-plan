@@ -11,6 +11,13 @@ const nextConfig = {
     }];
   },
   experimental: {
+    // The default merges every feature's styles into one sheet that even the sign-in
+    // page downloads. Price a request at 4 KB of styles the route does not use.
+    cssChunking: { type: "graph", requestCost: 4_000 },
+    // Builds do this by default, development does not. Without it, development
+    // announces preloads under file names it never writes (404) for every screen
+    // that is loaded on demand and has on-demand parts of its own.
+    turbopackClientSideNestedAsyncChunking: true,
     // Bound production-build and analysis fan-out on developer machines. Four
     // workers preserve useful parallelism without launching one per CPU core.
     cpus: 4,

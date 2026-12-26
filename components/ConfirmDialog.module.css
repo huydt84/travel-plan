@@ -1,5 +1,8 @@
 .confirmation-overlay {
   composes: confirmation-overlay from global;
+}
+/* Doubled to outrank the shared .suggestion-overlay whatever order the stylesheets load in. */
+.confirmation-overlay.confirmation-overlay {
   z-index: 100;
 }
 .confirmation-dialog {
@@ -54,7 +57,7 @@
 }
 
 @media (max-width: 680px) {
-  .confirmation-overlay {
+  .confirmation-overlay.confirmation-overlay {
     place-items: end center;
     padding: 0;
   }

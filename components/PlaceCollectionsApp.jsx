@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { signOut } from "next-auth/react";
+import { signOut } from "../lib/auth-client.mjs";
 import { useMemo, useState } from "react";
 import AdminNav from "./AdminNav";
 import LanguageSwitcher from "./LanguageSwitcher";

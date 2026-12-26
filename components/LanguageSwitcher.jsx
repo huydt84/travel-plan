@@ -2,7 +2,7 @@
 
 import { useLocale } from "./LocaleProvider";
 import navigationStyles from "../src/styles/navigation.module.css";
-import { LOCALE_META } from "../lib/i18n.mjs";
+import { LOCALE_META } from "../lib/locales.mjs";
 import { ActionIcon } from "./Icons";
 
 export default function LanguageSwitcher() {

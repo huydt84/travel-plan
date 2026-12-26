@@ -1,5 +1,4 @@
-import AdminApp from "../../../components/AdminApp";
-import PlaceCollectionsApp from "../../../components/PlaceCollectionsApp";
+import { AdminApp, PlaceCollectionsApp } from "../../../components/screens";
 import { getViewer } from "../../../lib/auth";
 import { localizedMetadata } from "../../../lib/locale-server";
 import { createPlaceCollectionRepository } from "../../../lib/place-collections/repository.mjs";

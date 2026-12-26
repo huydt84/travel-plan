@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { PlaceForm } from "../admin/EditorForms";
+import { PlaceForm } from "../on-demand-dialogs";
 import Button from "../ui/Button";
 import { adminErrorMessage } from "../../lib/i18n-admin.mjs";
 import { useLocale } from "../LocaleProvider";

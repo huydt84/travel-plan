@@ -1,4 +1,35 @@
+/* Metric-compatible stand-ins while the web fonts load, and the subset priority
+   described in app/fonts.js. */
+@font-face {
+  font-family: "Noto Sans Fallback";
+  src: local(Arial);
+  ascent-override: 100.54%;
+  descent-override: 27.56%;
+  line-gap-override: 0%;
+  size-adjust: 106.33%;
+}
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local(Arial);
+  ascent-override: 130.73%;
+  descent-override: 26.15%;
+  line-gap-override: 0%;
+  size-adjust: 76.49%;
+}
 :root {
+  --font-body: var(--font-body-core), var(--font-body-vietnamese),
+    var(--font-body-latin), var(--font-body-macron), var(--font-body-latin-ext), var(--font-body-cyrillic),
+    var(--font-body-cyrillic-ext), var(--font-body-greek),
+    var(--font-body-greek-ext), var(--font-body-devanagari),
+    "Noto Sans Fallback";
+  --font-display: var(--font-display-core), var(--font-display-vietnamese),
+    var(--font-display-latin),
+    var(--font-display-macron), var(--font-display-latin-ext),
+    "Barlow Condensed Fallback";
+  --font-display-medium: var(--font-display-medium-core),
+    var(--font-display-medium-vietnamese), var(--font-display-medium-latin),
+    var(--font-display-medium-macron), var(--font-display-medium-latin-ext),
+    "Barlow Condensed Fallback";
   color-scheme: light;
   --live-animation: live-pulse 2.1s ease-out infinite;
   --skeleton-animation: skeleton-shimmer 1.2s ease-in-out infinite alternate;
@@ -17,6 +48,7 @@
   --line: #a8aa9f;
   --muted: #586473;
   --display: var(--font-display), "Arial Narrow", sans-serif;
+  --display-medium: var(--font-display-medium), "Arial Narrow", sans-serif;
   --body: var(--font-body), system-ui, sans-serif;
   color: var(--navy);
   background: var(--paper);

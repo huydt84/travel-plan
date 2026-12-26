@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getViewer } from "../../../../lib/auth";
 import { createAssistantManagement } from "../../../../lib/v1/assistant-management.mjs";
 import { validateSchema, workspaceQuerySchema } from "../../../../lib/v1/schemas.mjs";
-import AssistantManagementApp from "../../../../components/AssistantManagementApp";
+import { AssistantManagementApp } from "../../../../components/screens";
 import { localizedMetadata } from "../../../../lib/locale-server";
 export const dynamic = "force-dynamic";
 export const generateMetadata = () => localizedMetadata("nav.adminAssistant");

@@ -2,14 +2,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "../LocaleProvider";
 import { localizeAssistantMessage } from "../../lib/i18n-assistant.mjs";
-import { apiJson, ASSISTANT_RUNS_CHANGED_EVENT, notifyAssistantRunsChanged, observeRun } from "./transport.mjs";
+import { apiJson, changeReader, ASSISTANT_RUNS_CHANGED_EVENT, notifyAssistantRunsChanged, observeRun } from "./transport.mjs";
 
 // A refresh cannot make a locally expired immutable approval actionable again.
 const currentTurn = (turn) => ({ ...turn, actions: turn.actions?.map((action) =>
   action.status === "pending" && action.expiresAt && Date.parse(action.expiresAt) <= Date.now()
     ? { ...action, status: "expired", confirmationToken: null } : action) });
 
-export function useConversation({ initialWorkspace, viewer }) {
+export function useConversation({ initialWorkspace, initialVersion = null, viewer }) {
   const { t, locale } = useLocale();
   const [workspace, setWorkspace] = useState(initialWorkspace || null);
   const [turns, setTurns] = useState(initialWorkspace?.turns || []);
@@ -27,6 +27,7 @@ export function useConversation({ initialWorkspace, viewer }) {
   const [submitting, setSubmitting] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState("");
+  const serverWorkspace = useRef(initialWorkspace && initialVersion ? { workspace: initialWorkspace, version: initialVersion } : null);
   const generation = useRef(0), loadController = useRef(null), streamController = useRef(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -138,10 +139,11 @@ export function useConversation({ initialWorkspace, viewer }) {
   const activeConversationId = workspace?.selectedConversation?.id;
   useEffect(() => {
     if (!activeHandoffId || !activeConversationId) return;
-    let disposed=false,inFlight=false;
+    let disposed=false,inFlight=false;const readWorkspace=changeReader();
     const refresh=async()=>{if(inFlight)return;inFlight=true;try{
-      const next=await apiJson(`/api/v1/assistant/workspace?conversation=${activeConversationId}`);
-      if(!disposed){setWorkspace(current=>current ? {...current,activeHandoff:next.activeHandoff,handoffs:next.handoffs,handoffMessages:next.handoffMessages} : current);setTurns(next.turns.map(currentTurn));}
+      const next=await readWorkspace(`/api/v1/assistant/workspace?conversation=${activeConversationId}`);
+      if(!disposed&&!next)setTurns(items=>items.map(currentTurn));
+      if(!disposed&&next){setWorkspace(current=>current ? {...current,activeHandoff:next.activeHandoff,handoffs:next.handoffs,handoffMessages:next.handoffMessages} : current);setTurns(next.turns.map(currentTurn));}
     }catch{/* Keep the local transcript visible and retry on the next interval. */}finally{inFlight=false;}};
     const timer=setInterval(refresh,3000);window.addEventListener("focus",refresh);
     return()=>{disposed=true;clearInterval(timer);window.removeEventListener("focus",refresh);};
@@ -152,13 +154,14 @@ export function useConversation({ initialWorkspace, viewer }) {
   useEffect(() => {
     if (!waitingTurnId || !waitingConversationId) return;
     let disposed = false, inFlight = false;
-    const token = generation.current;
+    const token = generation.current, readWorkspace = changeReader();
     const refresh = async () => {
       if (inFlight) return;
       inFlight = true;
       try {
-        const next = await apiJson(`/api/v1/assistant/workspace?conversation=${waitingConversationId}`);
+        const next = await readWorkspace(`/api/v1/assistant/workspace?conversation=${waitingConversationId}`);
         if (disposed || token !== generation.current) return;
+        if (!next) { setTurns((items) => items.map(currentTurn)); return; }
         setTurns(next.turns.map(currentTurn));
         const resumed = next.turns.find((t) => t.id === waitingTurnId && t.status === "running");
         if (resumed) observe(resumed, token);
@@ -182,8 +185,12 @@ export function useConversation({ initialWorkspace, viewer }) {
       let pending;
       try { pending = JSON.parse(read(`pending:${draftKey}`) || "null"); } catch { pending = null; }
       if (pending && (!conversation || conversation === "new" || conversation === pending.conversationId)) params.set("request", pending.clientTurnId);
-      const next = await apiJson(`/api/v1/assistant/workspace?${params}`, { signal: controller.signal });
+      // The page already carries this workspace; ask only whether it is still current.
+      const rendered = serverWorkspace.current;
+      const received = await changeReader(rendered?.version)(`/api/v1/assistant/workspace?${params}`, { signal: controller.signal });
       if (generation.current !== token) return;
+      serverWorkspace.current = null;
+      const next = received || { ...rendered.workspace, selectedTripSlug: null };
       if (next.request?.found) {
         persist(`pending:${draftKey}`, "");
         if (!pending?.retryOfTurnId) persist(`mentions:${draftKey}`, "[]");

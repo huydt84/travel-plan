@@ -64,6 +64,7 @@ test("a real workflow streams before completion and survives switching trips and
     await expect(page.getByRole("button", { name: "Trò chuyện mới" })).toBeEnabled();
     await page.getByRole("button", { name: "Trò chuyện mới" }).click();
     await page.getByRole("button", { name: "Thêm chuyến đi này" }).click();
+    await expect(page.getByRole("list", { name: "Ngữ cảnh sắp gửi" })).toBeVisible();
     const acceptance = page.waitForResponse((response) => response.request().method() === "POST" && response.url().endsWith("/assistant/turns"));
     // Multiple paragraphs give the explicitly simulated provider enough chunks
     // to observe real background progress without relying on subsecond navigation.

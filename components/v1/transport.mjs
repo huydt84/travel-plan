@@ -1,14 +1,30 @@
+import { fetchIfChanged, responseVersion } from "../../lib/fetch-if-changed.mjs";
+
 export const ASSISTANT_RUNS_CHANGED_EVENT = "assistant-runs-changed";
 
 export function notifyAssistantRunsChanged() {
   window.dispatchEvent(new Event(ASSISTANT_RUNS_CHANGED_EVENT));
 }
 
-export async function apiJson(path, options = {}) {
-  const response = await fetch(path, { ...options, headers: { accept: "application/json", ...(options.body ? { "content-type": "application/json" } : {}), ...options.headers } });
+const readJson = async (response) => {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error || "assistantExtra.error.load"), { code: data.code, status: response.status, details: data.details });
   return data;
+};
+
+export async function apiJson(path, options = {}) {
+  return readJson(await fetch(path, { ...options, headers: { accept: "application/json", ...(options.body ? { "content-type": "application/json" } : {}), ...options.headers } }));
+}
+
+/** A reader for one repeated GET. Resolves to null while the server's answer is unchanged. */
+export function changeReader(version = null) {
+  return async (path, options) => {
+    const response = await fetchIfChanged(path, version, options);
+    if (!response) return null;
+    const data = await readJson(response);
+    version = responseVersion(response);
+    return data;
+  };
 }
 
 export async function observeRun(runId, onEvent, signal) {

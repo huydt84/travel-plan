@@ -1,6 +1,7 @@
-import TripTracker from "../components/TripTracker";
-import TripAccessState from "../components/TripAccessState";
+import { TripAccessState, TripTracker } from "../components/screens";
 import { getViewer } from "../lib/auth";
+import { contentVersion } from "../lib/conditional-json.mjs";
+import { compactItinerary } from "../lib/itinerary-wire.mjs";
 import { getCachedItinerary } from "../lib/trip-cache";
 import { currentDateInTimezone } from "../lib/trip-dates.mjs";
 import { listVisibleTrips, requireTripAccess } from "../lib/trip-access-repository";
@@ -23,7 +24,7 @@ export default async function HomePage({ searchParams }) {
   await requireTripAccess(viewer, selectedSlug, "view", { allowAdmin: false });
   let itinerary;
   try {
-    itinerary = await getCachedItinerary(selectedSlug);
+    itinerary = compactItinerary(await getCachedItinerary(selectedSlug));
   } catch (error) {
     if (error.code === "TRIP_NOT_FOUND") notFound();
     throw error;
@@ -40,6 +41,7 @@ export default async function HomePage({ searchParams }) {
     <TripTracker
       key={itinerary.trip.slug}
       initialData={itinerary}
+      initialVersion={contentVersion(itinerary)}
       initialNow={new Date().getTime()}
       initialInvitationOpen={invite === "1"}
       initialGmailReturn={["return", "cancel"].includes(gmail)}

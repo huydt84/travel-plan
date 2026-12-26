@@ -1,5 +1,4 @@
-import AdminApp from "../../../components/AdminApp";
-import InvitationAdminApp from "../../../components/InvitationAdminApp";
+import { AdminApp, InvitationAdminApp } from "../../../components/screens";
 import { getViewer } from "../../../lib/auth";
 import { listInvitationHistory } from "../../../lib/invitation-repository";
 import { listAllInvitationPermissions } from "../../../lib/invitation-permission-repository";

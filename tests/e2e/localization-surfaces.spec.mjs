@@ -130,7 +130,8 @@ test("language survives client navigation and browser history", async ({ page })
   await expect(page.getByRole("heading", { name: translate("en", "admin.userActivity"), exact: true })).toBeVisible();
   await expect(page.getByTestId("language-switcher")).toHaveValue("en");
   await page.getByTestId("language-switcher").selectOption("ja");
-  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  // This page redraws every user, and the local database gains some with each suite run.
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja", { timeout: 15_000 });
   await page.goBack();
   await expect(page.getByTestId("language-switcher")).toHaveValue("ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");

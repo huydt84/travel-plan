@@ -2,25 +2,11 @@ import AssistantProvider from "../components/v1/AssistantProvider";
 import { getViewer } from "../lib/auth";
 import { resolveAgenticV1Config } from "../lib/v1/config.mjs";
 import "../src/styles.css";
-import "../components/v1/assistant-motion.css";
-import { Barlow_Condensed, Noto_Sans } from "next/font/google";
+import { fontVariables } from "./fonts";
 import ActivityHeartbeat from "../components/ActivityHeartbeat";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { cookies } from "next/headers";
 import { LOCALE_COOKIE, LOCALE_META, normalizeLocale, translate } from "../lib/i18n.mjs";
-
-const bodyFont = Noto_Sans({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const displayFont = Barlow_Condensed({
-  subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export async function generateMetadata() {
   const locale = normalizeLocale((await cookies()).get(LOCALE_COOKIE)?.value);
@@ -40,7 +26,7 @@ export default async function RootLayout({ children }) {
   const viewer = resolveAgenticV1Config().enabled ? await getViewer() : null;
   const locale = normalizeLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   return (
-    <html lang={LOCALE_META[locale].html} className={`${bodyFont.variable} ${displayFont.variable}`} data-scroll-behavior="smooth">
+    <html lang={LOCALE_META[locale].html} className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <LocaleProvider initialLocale={locale}>
           <AssistantProvider viewer={viewer}>{children}</AssistantProvider>

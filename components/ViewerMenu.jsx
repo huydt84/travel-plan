@@ -1,14 +1,13 @@
 "use client";
 import navigationStyles from "../src/styles/navigation.module.css";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { signOut } from "next-auth/react";
+import { signOut } from "../lib/auth-client.mjs";
 import { ADMIN_ROUTES } from "../lib/admin-routes.mjs";
 import { ActionIcon } from "./Icons";
 import { useLocale } from "./LocaleProvider";
-import DisplayNameDialog from "./DisplayNameDialog";
+import { DisplayNameDialog } from "./on-demand-dialogs";
 
 const MENU_ID = "viewer-account-menu";
 
@@ -58,12 +57,14 @@ export default function ViewerMenu({ viewer }) {
         onClick={() => setOpen((current) => !current)}
       >
         {viewer.image ? (
-          <Image
+          // The avatar was never resized (`unoptimized`), so next/image only added its runtime.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={viewer.image}
             alt=""
             width={24}
             height={24}
-            unoptimized
+            decoding="async"
             referrerPolicy="no-referrer"
           />
         ) : (

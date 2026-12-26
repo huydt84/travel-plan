@@ -7,21 +7,27 @@ import { requestJson as api } from "../lib/request-json.mjs";
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { signIn, signOut } from "next-auth/react";
+import { signIn, signOut } from "../lib/auth-client.mjs";
 import { ADMIN_ROUTES } from "../lib/admin-routes.mjs";
 import { normalizeScheduleRefs } from "../lib/schedule-editor-state.mjs";
 import { ActionIcon, TypeIcon } from "./Icons";
 import { useScheduleDraft } from "./admin/useScheduleDraft";
-import { PlaceForm, TripForm, ScheduleForm, SourceForm } from "./admin/EditorForms";
+import {
+  ConfirmDialog,
+  InvitationDialog,
+  PlaceForm,
+  ScheduleForm,
+  SourceForm,
+  TripDateShiftDialog,
+  TripForm,
+} from "./on-demand-dialogs";
 import AdminNav from "./AdminNav";
-import ConfirmDialog from "./ConfirmDialog";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ShareTripButton from "./ShareTripButton";
-import InvitationDialog from "./InvitationDialog";
-import TripDateShiftDialog from "./TripDateShiftDialog";
 import { useLocale } from "./LocaleProvider";
 import { adminErrorMessage } from "../lib/i18n-admin.mjs";
-import { translateActivityType } from "../lib/i18n.mjs";
+import { expandItinerary } from "../lib/itinerary-wire.mjs";
+import { translateActivityType } from "../lib/activity-type-labels.mjs";
 import { ActivityExpenses, ExpenseSummary, useExpenseLedger } from "./tracker/Expenses";
 import {
   addCalendarDays,
@@ -89,7 +95,7 @@ const placeUsageCount = (plan, placeId) =>
 
 export default function AdminApp({
   scope = "admin",
-  viewer,
+  viewer: user,
   initialTrips,
   initialSelectedSlug,
   initialPlan,
@@ -98,98 +104,10 @@ export default function AdminApp({
   pendingTripRequestCount = 0,
   initialCreateOpen = false,
 }) {
-  if (!viewer?.email) return <Login scope={scope} />;
-  if (scope === "admin" && !viewer.isAdmin) return <ContributorOnly user={viewer} />;
-  return (
-    <Dashboard
-      scope={scope}
-      user={viewer}
-      initialTrips={initialTrips}
-      initialSelectedSlug={initialSelectedSlug}
-      initialPlan={initialPlan}
-      initialSuggestions={initialSuggestions}
-      pendingInvitationCount={pendingInvitationCount}
-      pendingTripRequestCount={pendingTripRequestCount}
-      initialCreateOpen={initialCreateOpen}
-    />
-  );
-}
-
-function Login({ scope }) {
-  const { t } = useLocale();
-  return (
-    <main
-      className={`${adminShellStyles["admin-shell"]} ${scheduleEditorStyles["admin-login-shell"]}`}
-    >
-      <section className={scheduleEditorStyles["admin-login-card"]}>
-        <LanguageSwitcher />
-        <Link href="/" className={adminShellStyles["admin-back"]}>
-          {t("common.backToSchedule")}
-        </Link>
-        <h1>{t("admin.loginTitle")}</h1>
-        <p>{t("admin.loginDescription")}</p>
-        <button
-          className={scheduleEditorStyles["google-login"]}
-          type="button"
-          onClick={() => signIn("google", { redirectTo: scope === "personal" ? "/trips/manage" : ADMIN_ROUTES.trips })}
-        >
-          <GoogleIcon />
-          {t("common.loginGoogle")}
-        </button>
-      </section>
-    </main>
-  );
-}
-
-function ContributorOnly({ user }) {
-  const { t } = useLocale();
-  return (
-    <main
-      className={`${adminShellStyles["admin-shell"]} ${scheduleEditorStyles["admin-login-shell"]}`}
-    >
-      <section className={scheduleEditorStyles["admin-login-card"]}>
-        <LanguageSwitcher />
-        <Link href="/" className={adminShellStyles["admin-back"]}>
-          {t("common.backToSchedule")}
-        </Link>
-        <h1>{t("admin.contributorTitle")}</h1>
-        <p>
-          <strong>{user.email}</strong> {t("adminExtra.message001")}
-        </p>
-        <Link
-          className={`${scheduleEditorStyles["google-login"]} ${scheduleEditorStyles["contributor-link"]}`}
-          href="/"
-        >
-          {t("admin.openScheduleFeedback")}
-        </Link>
-        <Button
-          variant="ghost"
-          className={scheduleEditorStyles["contributor-logout"]}
-          type="button"
-          onClick={() => signOut({ redirectTo: "/" })}
-        >
-          {t("adminExtra.message002")}
-        </Button>
-      </section>
-    </main>
-  );
-}
-
-function Dashboard({
-  scope,
-  user,
-  initialTrips,
-  initialSelectedSlug,
-  initialPlan,
-  initialSuggestions,
-  pendingInvitationCount,
-  pendingTripRequestCount,
-  initialCreateOpen,
-}) {
   const { t, intlLocale, locale } = useLocale();
   const [trips, setTrips] = useState(initialTrips);
   const [selectedSlug, setSelectedSlug] = useState(initialSelectedSlug);
-  const [plan, setPlan] = useState(initialPlan);
+  const [plan, setPlan] = useState(() => expandItinerary(initialPlan));
   const [tripEditor, setTripEditor] = useState(initialCreateOpen ? { values: { ...emptyTrip, memberEmails: [] }, originalSlug: null } : null);
   const [sourceEditor, setSourceEditor] = useState(null);
   const [placeEditor, setPlaceEditor] = useState(null);
@@ -2269,28 +2187,5 @@ function PlanSkeleton() {
         ))}
       </div>
     </div>
-  );
-}
-
-function GoogleIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
-      <path
-        fill="#4285F4"
-        d="M21.6 12.2c0-.7-.1-1.5-.2-2.2H12v4.3h5.4a4.6 4.6 0 0 1-2 3v2.8h3.5c2-1.9 3.2-4.6 3.2-7.9Z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 22c2.9 0 5.3-1 7-2.6l-3.5-2.8a6.3 6.3 0 0 1-9.4-3.3H2.5v2.9A10.6 10.6 0 0 0 12 22Z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M6.1 13.3A6.4 6.4 0 0 1 6 9.7v-3H2.5a10 10 0 0 0 0 9.5l3.6-2.9Z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 5.6c1.6 0 3 .5 4.2 1.7l3.1-3A10.5 10.5 0 0 0 2.5 6.7L6 9.7A6.3 6.3 0 0 1 12 5.6Z"
-      />
-    </svg>
   );
 }

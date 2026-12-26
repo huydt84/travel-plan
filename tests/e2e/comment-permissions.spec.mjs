@@ -1,4 +1,4 @@
-import { expect, gotoHealthy, test } from "./fixtures.mjs";
+import { expect, gotoHealthy, test, waitForInteractive } from "./fixtures.mjs";
 
 const localHeaders = (email, name) => ({
   "x-local-viewer-email": email,
@@ -145,6 +145,7 @@ test("owner promotes and demotes an admin without sharing role management", asyn
     expect((await memberContext.request.patch(`/api/admin/users/${encodeURIComponent(adminEmail)}`, { data: { role: "member" } })).status()).toBe(403);
 
     await ownerPage.reload();
+    await waitForInteractive(ownerPage);
     const promotedRow = ownerPage.locator(".admin-users-table tbody tr").filter({ hasText: adminEmail });
     await promotedRow.getByRole("combobox", { name: /Quyền của/ }).selectOption("member");
     await ownerPage.getByRole("alertdialog", { name: "Hạ xuống Member?" }).getByRole("button", { name: "Hạ xuống Member" }).click();

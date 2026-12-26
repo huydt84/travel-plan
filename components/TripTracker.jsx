@@ -1,20 +1,23 @@
 "use client";
 import SavedPlaces from "./tracker/SavedPlaces";
+import TripSelect from "./tracker/TripSelect";
 import trackerStyles from "../src/styles/tracker.module.css";
 import navigationStyles from "../src/styles/navigation.module.css";
 import contributionsStyles from "../src/styles/contributions.module.css";
-import scheduleEditorStyles from "../src/styles/schedule-editor.module.css";
 
-import { AssistantLauncher } from "./v1/AssistantProvider";
-import { ScheduleForm, SourceForm } from "./admin/EditorForms";
+import { AssistantLauncher } from "./v1/AssistantContext";
+import {
+  ConfirmDialog,
+  InvitationDialog,
+  ScheduleForm,
+  SourceEditorDialog,
+  TripMembersPanel,
+} from "./on-demand-dialogs";
 import { useScheduleDraft } from "./admin/useScheduleDraft";
 import Button from "./ui/Button";
-import ConfirmDialog from "./ConfirmDialog";
-import Dialog, { DialogTitle } from "./ui/Dialog";
 import Footer from "./ui/Footer";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
-import * as Select from "@radix-ui/react-select";
+import { signIn } from "../lib/auth-client.mjs";
 import { useRouter } from "next/navigation";
 import {
   useCallback,
@@ -42,15 +45,15 @@ import {
 import { ActionIcon, TypeIcon } from "./Icons";
 import { SuggestionList, useContributions } from "./tracker/Contributions";
 import { ActivityExpenses, ExpenseSummary, useExpenseLedger } from "./tracker/Expenses";
-import InvitationDialog from "./InvitationDialog";
 import NotificationCenter from "./NotificationCenter";
 import ViewerMenu from "./ViewerMenu";
-import TripMembersPanel from "./TripMembersPanel";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ShareTripButton from "./ShareTripButton";
 import { useLocale } from "./LocaleProvider";
-import { translateActivityType } from "../lib/i18n.mjs";
+import { translateActivityType } from "../lib/activity-type-labels.mjs";
 import { adminErrorMessage } from "../lib/i18n-admin.mjs";
+import { fetchIfChanged, responseVersion } from "../lib/fetch-if-changed.mjs";
+import { expandItinerary } from "../lib/itinerary-wire.mjs";
 import { requestJson as api } from "../lib/request-json.mjs";
 import { normalizeScheduleRefs } from "../lib/schedule-editor-state.mjs";
 
@@ -96,6 +99,7 @@ const formatDuration = (milliseconds, t) => {
 
 export default function TripTracker({
   initialData,
+  initialVersion = null,
   initialNow,
   initialInvitationOpen = false,
   initialGmailReturn = false,
@@ -105,7 +109,7 @@ export default function TripTracker({
 }) {
   const router = useRouter();
   const { t, intlLocale, locale } = useLocale();
-  const [data, setData] = useState(initialData);
+  const [data, setData] = useState(() => expandItinerary(initialData));
   const expenseLedger = useExpenseLedger(initialData.trip.slug);
   const [now, setNow] = useState(() => new Date(initialNow));
   const [announcement, setAnnouncement] = useState("");
@@ -157,26 +161,35 @@ export default function TripTracker({
     [data],
   );
 
-  const refreshItinerary = useCallback(
-    (signal) =>
-      fetch(`/api/itinerary?slug=${encodeURIComponent(initialData.trip.slug)}`, { signal })
-        .then((response) =>
-          response.ok
-            ? response.json()
-            : Promise.reject(new Error("API request failed")),
-        )
-        .then(setData)
-        .catch(() => {}),
+  // Resolves to null when the server's plan is still the one identified by
+  // versionRef. Local edits to `data` clear it, so the next read is complete.
+  const versionRef = useRef(initialVersion);
+  const fetchItinerary = useCallback(
+    async (options) => {
+      const response = await fetchIfChanged(
+        `/api/itinerary?slug=${encodeURIComponent(initialData.trip.slug)}&compact=1`,
+        versionRef.current,
+        options,
+      );
+      if (!response) return null;
+      if (!response.ok) throw new Error("API request failed");
+      const nextData = expandItinerary(await response.json());
+      versionRef.current = responseVersion(response);
+      setData(nextData);
+      return nextData;
+    },
     [initialData.trip.slug],
   );
 
-  const loadLatestItinerary = useCallback(async () => {
-    const nextData = await api(
-      `/api/itinerary?slug=${encodeURIComponent(initialData.trip.slug)}`,
-    );
-    setData(nextData);
-    return nextData;
-  }, [initialData.trip.slug]);
+  const refreshItinerary = useCallback(
+    (signal) => fetchItinerary({ signal }).catch(() => {}),
+    [fetchItinerary],
+  );
+
+  const loadLatestItinerary = useCallback(() => {
+    versionRef.current = null;
+    return fetchItinerary();
+  }, [fetchItinerary]);
 
   const saveSchedule = async (values, activityId) => {
     setScheduleBusy(true);
@@ -214,6 +227,7 @@ export default function TripTracker({
       `/api/trips/${encodeURIComponent(data.trip.slug)}/sources`,
       { method: "POST", body: JSON.stringify(values) },
     );
+    versionRef.current = null;
     setData((current) => ({
       ...current,
       sources: [...current.sources, source],
@@ -712,71 +726,25 @@ export default function TripTracker({
         <div className={navigationStyles["trip-picker-group"]}>
           <label className={navigationStyles["trip-picker-label"]} htmlFor="trip-picker-select">{t("nav.selectTrip")}</label>
           <div className={navigationStyles["trip-picker"]}>
-            <Select.Root
-                value={data.trip.slug}
-                onValueChange={(nextSlug) => {
-                  guardScheduleDraft(
-                    () => {
-                      const url = new URL(window.location.href);
-                      url.searchParams.set("trip", nextSlug);
-                      router.push(`/${url.search}`);
-                    },
-                    t("adminExtra.message003", {
-                      value0:
-                        scheduleEditor?.values.title ||
-                        t("adminExtra.message004"),
-                    }),
-                  );
-                }}
-              >
-              <Select.Trigger
-                id="trip-picker-select"
-                data-trip-slug={data.trip.slug}
-                className={navigationStyles["trip-picker-control"]}
-                onKeyDown={(event) => {
-                  // Radix typeahead on a closed trigger commits a value immediately.
-                  // Trip changes require an explicit selection from the open list.
-                  if (event.key.length === 1 && event.key !== " ") event.preventDefault();
-                }}
-              >
-                <span className={navigationStyles["trip-picker-title"]}>
-                  <Select.Value>
-                    {formatTripTitle(data.trip.title, data.trip.startDate, data.trip.timezone, now, data.trip.endDate, locale)}
-                  </Select.Value>
-                </span>
-                <Select.Icon className={navigationStyles["trip-picker-affordance"]}>
-                  <span>{t("nav.change")}</span>
-                  <ActionIcon name="down" />
-                </Select.Icon>
-              </Select.Trigger>
-              <Select.Portal>
-                <Select.Content
-                  className={navigationStyles["trip-picker-popup"]}
-                  position="popper"
-                  side="bottom"
-                  align="end"
-                  sideOffset={7}
-                  collisionPadding={12}
-                >
-                  <Select.Viewport className={navigationStyles["trip-picker-options"]}>
-                    {trips.map((trip) => (
-                      <Select.Item
-                        className={navigationStyles["trip-picker-option"]}
-                        value={trip.slug}
-                        key={trip.slug}
-                      >
-                        <Select.ItemText>
-                          {formatTripTitle(trip.title, trip.startDate, trip.timezone, now, trip.endDate, locale)}
-                        </Select.ItemText>
-                        <Select.ItemIndicator className={navigationStyles["trip-picker-check"]}>
-                          <ActionIcon name="check" />
-                        </Select.ItemIndicator>
-                      </Select.Item>
-                    ))}
-                  </Select.Viewport>
-                </Select.Content>
-              </Select.Portal>
-            </Select.Root>
+            <TripSelect
+              trips={trips}
+              trip={data.trip}
+              formatTitle={(trip) => formatTripTitle(trip.title, trip.startDate, trip.timezone, now, trip.endDate, locale)}
+              onSelect={(nextSlug) => {
+                guardScheduleDraft(
+                  () => {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("trip", nextSlug);
+                    router.push(`/${url.search}`);
+                  },
+                  t("adminExtra.message003", {
+                    value0:
+                      scheduleEditor?.values.title ||
+                      t("adminExtra.message004"),
+                  }),
+                );
+              }}
+            />
           </div>
         </div>
         <div className={navigationStyles["trip-metadata"]}>
@@ -917,27 +885,13 @@ export default function TripTracker({
 
       {contributionDialogs}
       {discardDialog}
-      {sourceEditor && <Dialog
-        onClose={() => setSourceEditor(null)}
-        overlayClassName={`${contributionsStyles["suggestion-overlay"]} ${contributionsStyles["source-editor-overlay"]}`}
-      >
-        <section className={contributionsStyles["source-editor-dialog"]}>
-          <DialogTitle asChild>
-            <span className="sr-only">
-              {sourceEditor.source
-                ? t(sourceEditor.kind === "route" ? "adminRoutes.edit" : "adminExtra.message227", { number: sourceEditor.source.number, value0: sourceEditor.source.number })
-                : t(sourceEditor.kind === "route" ? "adminRoutes.new" : "adminExtra.message228")}
-            </span>
-          </DialogTitle>
-          <SourceForm
-            key={sourceEditor.source?.number ?? `new-${sourceEditor.kind}`}
-            kind={sourceEditor.kind}
-            source={sourceEditor.source}
-            onSave={(values) => savePublicSource(values, sourceEditor.source?.number)}
-            onCancel={() => setSourceEditor(null)}
-          />
-        </section>
-      </Dialog>}
+      {sourceEditor && (
+        <SourceEditorDialog
+          editor={sourceEditor}
+          onSave={(values) => savePublicSource(values, sourceEditor.source?.number)}
+          onClose={() => setSourceEditor(null)}
+        />
+      )}
       {activityToDelete && (
         <ConfirmDialog
           title={t("adminExtra.message021")}
@@ -1146,6 +1100,7 @@ export default function TripTracker({
       const result = await response.json().catch(() => ({}));
       if (!response.ok)
         throw new Error(t("trackerExtra.branchError"));
+      versionRef.current = null;
       setData(result);
       setBranchAction({ id: null, error: "" });
       setAnnouncement(t("trackerExtra.branchSelected", { label: branch.label }));

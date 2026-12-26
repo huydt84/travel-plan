@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "../LocaleProvider";
-import { signIn, signOut } from "next-auth/react";
+import { signIn, signOut } from "../../lib/auth-client.mjs";
 import styles from "./assistant.module.css";
 import LanguageSwitcher from "../LanguageSwitcher";
 

@@ -12,7 +12,7 @@
 }
 .shell *, .inspection *, .accessShell * { box-sizing: border-box; }
 .shell ::selection, .inspection ::selection { background: var(--yellow-soft); color: var(--navy); }
-.shell button, .shell textarea, .shell select, .inspection button, .inspection input { font: inherit; }
+.shell button, .shell textarea, .shell label select, .inspection button, .inspection input { font: inherit; }
 .shell button, .inspection button { cursor: pointer; }
 .shell button:disabled, .inspection button:disabled { cursor: default; opacity: .6; }
 .shell button:focus-visible, .shell a:focus-visible, .shell textarea:focus-visible, .shell select:focus-visible,

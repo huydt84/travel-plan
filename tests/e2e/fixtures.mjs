@@ -39,5 +39,19 @@ export async function gotoHealthy(page, path) {
   const response = await page.goto(path);
   expect(response, `navigation to ${path} should return a response`).not.toBeNull();
   expect(response.status(), `navigation to ${path} should not be an HTTP error`).toBeLessThan(400);
+  await waitForInteractive(page);
   return response;
 }
+
+// Screens load as separate chunks, and the development server compiles them on
+// first use, so controls are visible before React handles them. A `change` made in
+// that window is not replayed.
+export const waitForInteractive = (page) => page.waitForFunction(() =>
+  [...document.querySelectorAll("button, select")].every((control) =>
+    Object.keys(control).some((key) => key.startsWith("__reactProps"))));
+
+/** Fetches a mocked route's real body; a conditional request could answer 304 without one. */
+export const fetchFullBody = (route, options) => {
+  const { "if-none-match": _version, ...headers } = route.request().headers();
+  return route.fetch({ ...options, headers });
+};

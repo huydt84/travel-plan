@@ -40,17 +40,6 @@
   color: var(--muted);
   font-size: 9px;
 }
-.admin-login-card h1 {
-  margin: 8px 0 0;
-  font: 700 clamp(44px, 6vw, 72px) / 0.9 var(--display);
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-.admin-login-card {
-  composes: admin-login-card from global;
-  border: 2px solid var(--navy);
-  background: var(--paper-bright);
-}
 .plan-summary {
   composes: plan-summary from global;
   display: flex;
@@ -357,7 +346,7 @@
 .admin-schedule-time span {
   margin-top: 4px;
   color: var(--muted);
-  font: 500 12px/1 var(--display);
+  font: 500 12px/1 var(--display-medium);
 }
 .admin-day-rail {
   margin: 0 0 18px;
@@ -1168,62 +1157,6 @@
 }
 .admin-plan-skeleton > div > span {
   height: 82px;
-}
-.admin-login-shell {
-  composes: admin-login-shell from global;
-  display: grid;
-  place-items: center;
-}
-.admin-login-card {
-  width: min(100%, 520px);
-  padding: clamp(28px, 6vw, 46px);
-  clip-path: polygon(
-    0 16px,
-    16px 0,
-    100% 0,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    0 100%
-  );
-}
-.admin-login-card > p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
-}
-.admin-login-card code {
-  padding: 2px 4px;
-  background: var(--paper-deep);
-  font-size: 10px;
-}
-.google-login {
-  composes: google-login from global;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  margin-top: 22px;
-  padding: 13px 16px;
-  border: 1px solid var(--navy);
-  border-radius: 3px;
-  color: var(--navy);
-  background: white;
-  font-size: 12px;
-  font-weight: 700;
-}
-.google-login:hover {
-  color: white;
-  background: var(--navy);
-}
-.contributor-link {
-  composes: contributor-link from global;
-  text-decoration: none;
-}
-.contributor-logout {
-  composes: contributor-logout from global;
-  width: 100%;
-  margin-top: 9px;
 }
 .suggestion-admin-heading {
   composes: suggestion-admin-heading from global;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, ViewTransition } from "react";
 import { useRouter } from "next/navigation";
 import Dialog, { DialogTitle } from "../ui/Dialog";
-import { useAssistantNavigation } from "./AssistantProvider";
+import { useAssistantNavigation } from "./AssistantContext";
 import { useConversation } from "./useConversation";
 import { apiJson, notifyAssistantRunsChanged } from "./transport.mjs";
 import BatchReview from "./BatchReview";
@@ -19,8 +19,8 @@ import { localizeAssistantMessage } from "../../lib/i18n-assistant.mjs";
 import { useLocale } from "../LocaleProvider";
 import styles from "./assistant.module.css";
 
-export default function AssistantWorkspace({ initialWorkspace, viewer, tripSlug, companion = false, onClose }) {
-  const chat = useConversation({ initialWorkspace, viewer });
+export default function AssistantWorkspace({ initialWorkspace, initialVersion, viewer, tripSlug, companion = false, onClose }) {
+  const chat = useConversation({ initialWorkspace, initialVersion, viewer });
   const router = useRouter();
   const { t, intlLocale } = useLocale();
   const [pickerOpen, setPickerOpen] = useState(false);

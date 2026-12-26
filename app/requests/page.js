@@ -1,4 +1,4 @@
-import TripRequestApp from "../../components/TripRequestApp";
+import { TripRequestApp } from "../../components/screens";
 import { getViewer } from "../../lib/auth";
 import { listOwnTripRequests } from "../../lib/trip-request-repository";
 import { cookies } from "next/headers";

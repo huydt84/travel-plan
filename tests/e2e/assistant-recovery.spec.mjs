@@ -20,6 +20,7 @@ async function setup(page) {
   await page.setExtraHTTPHeaders({"x-local-viewer-email":email,"x-local-viewer-name":"Assistant recovery"});
   await gotoHealthy(page, `/assistant?trip=${slug}`);
   await page.getByRole("button", { name: "Thêm chuyến đi này" }).click();
+  await expect(page.getByRole("list", { name: "Ngữ cảnh sắp gửi" })).toBeVisible();
   await expect(page.getByLabel("Yêu cầu cho trợ lý")).toBeEnabled();
   return { sql, trip, slug, email, store: createAssistantStore({ sql }), cleanup: async () => {
     try {
@@ -98,7 +99,7 @@ for (const viewport of [{ width: 320, height: 760 }, { width: 1440, height: 900 
       const approve = page.getByRole("button", { name: "Phê duyệt thay đổi" });
       await expect(approve).toBeVisible();
       await expect(page.getByRole("button", { name: "Tạo lại đề xuất" })).toHaveCount(0);
-      const refreshed=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/v1/assistant/workspace" && response.ok());
+      const refreshed=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/v1/assistant/workspace" && response.status() < 400);
       await page.evaluate(()=>window.dispatchEvent(new Event("focus")));
       await refreshed;
       await expect(approve).toBeVisible();

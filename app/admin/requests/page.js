@@ -1,5 +1,4 @@
-import AdminApp from "../../../components/AdminApp";
-import TripRequestAdminApp from "../../../components/TripRequestAdminApp";
+import { AdminApp, TripRequestAdminApp } from "../../../components/screens";
 import { getViewer } from "../../../lib/auth";
 import { countPendingInvitationRequests } from "../../../lib/invitation-permission-repository";
 import { listCachedTrips } from "../../../lib/trip-cache";

@@ -6,10 +6,9 @@ import Button from "./ui/Button";
 
 import Link from "next/link";
 import { useState } from "react";
-import { signOut } from "next-auth/react";
+import { signOut } from "../lib/auth-client.mjs";
 import AdminNav from "./AdminNav";
-import ConfirmDialog from "./ConfirmDialog";
-import DisplayNameDialog from "./DisplayNameDialog";
+import { ConfirmDialog, DisplayNameDialog } from "./on-demand-dialogs";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLocale } from "./LocaleProvider";
 import { adminErrorMessage } from "../lib/i18n-admin.mjs";

@@ -1,14 +1,12 @@
 import { useLocale } from "../LocaleProvider";
-import contributionsStyles from "../../src/styles/contributions.module.css";
-import scheduleEditorStyles from "../../src/styles/schedule-editor.module.css";
-
-import Button from "../ui/Button";
-import Dialog, { DialogTitle, DialogDescription } from "../ui/Dialog";
+import { DiscardChangesDialog } from "../on-demand-dialogs";
 import { useEffect, useRef, useState } from "react";
 import {
   createScheduleEditor,
   scheduleEditorIsDirty,
 } from "../../lib/schedule-editor-state.mjs";
+
+const EDITOR_RENDER_TIMEOUT_MS = 10_000;
 
 // Owns draft protection and focus restoration across all admin schedule entry points.
 export function useScheduleDraft(busy) {
@@ -33,11 +31,17 @@ export function useScheduleDraft(busy) {
 
   useEffect(() => {
     if (!scheduleEditorKey) return undefined;
-    const frame = requestAnimationFrame(() => {
+    // The form's code loads on first use, so wait for it to render.
+    const deadline = performance.now() + EDITOR_RENDER_TIMEOUT_MS;
+    let frame = 0;
+    const reveal = () => {
       const editor = document.getElementById(
         `schedule-editor-${scheduleEditorKey}`,
       );
-      if (!editor) return;
+      if (!editor) {
+        if (performance.now() < deadline) frame = requestAnimationFrame(reveal);
+        return;
+      }
       editor.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
@@ -47,7 +51,8 @@ export function useScheduleDraft(busy) {
       editor
         .querySelector("[data-editor-heading]")
         ?.focus({ preventScroll: true });
-    });
+    };
+    frame = requestAnimationFrame(reveal);
     return () => cancelAnimationFrame(frame);
   }, [scheduleEditorKey]);
 
@@ -136,41 +141,4 @@ export function useScheduleDraft(busy) {
       />
     ),
   };
-}
-
-function DiscardChangesDialog({ message, onKeep, onDiscard }) {
-  const { t } = useLocale();
-  const safeActionRef = useRef(null);
-  return (
-    <Dialog
-      onClose={onKeep}
-      initialFocusRef={safeActionRef}
-      overlayClassName={`${contributionsStyles["suggestion-overlay"]} discard-overlay`}
-      aria-describedby="discard-dialog-copy"
-    >
-      <section className={scheduleEditorStyles["discard-dialog"]}>
-        <DialogTitle asChild>
-          <h2>{t("adminExtra.message230")}</h2>
-        </DialogTitle>
-        <DialogDescription asChild>
-          <p id="discard-dialog-copy">
-            {message} {t("adminExtra.message231")}
-          </p>
-        </DialogDescription>
-        <div className={scheduleEditorStyles["discard-dialog-actions"]}>
-          <Button
-            type="button"
-            variant="primary"
-            onClick={onKeep}
-            ref={safeActionRef}
-          >
-            {t("adminExtra.message232")}
-          </Button>
-          <Button type="button" variant="danger" onClick={onDiscard}>
-            {t("adminExtra.message233")}
-          </Button>
-        </div>
-      </section>
-    </Dialog>
-  );
 }

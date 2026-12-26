@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { conditionalJson } from "../../../../../lib/conditional-json.mjs";
 import { createBackgroundStore } from "../../../../../lib/v1/background-store.mjs";
 import { dispatchAssistantJobs } from "../../../../../lib/v1/dispatch.js";
 import { assistantErrorResponse, requireV1Actor } from "../../../../../lib/v1/http.mjs";
@@ -22,7 +23,7 @@ export async function GET(request) {
       tripSlug: url.searchParams.get("trip"),
       conversationId: url.searchParams.get("conversation"),
     });
-    return Response.json(workspace, { headers: { "cache-control": "no-store" } });
+    return conditionalJson(request, workspace);
   } catch (error) {
     return assistantErrorResponse(error);
   }

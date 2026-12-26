@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { getViewer } from "../../lib/auth";
+import { contentVersion } from "../../lib/conditional-json.mjs";
 import { resolveAgenticV1Config } from "../../lib/v1/config.mjs";
 import { getDefaultTravelAssistant } from "../../lib/v1/travel-assistant.mjs";
-import AssistantAccess from "../../components/v1/AssistantAccess";
-import AssistantWorkspace from "../../components/v1/AssistantWorkspace";
+import { AssistantAccess, AssistantWorkspace } from "../../components/screens";
 import { cookies } from "next/headers";
 import { LOCALE_COOKIE, normalizeLocale, translate } from "../../lib/i18n.mjs";
 
@@ -26,5 +26,7 @@ export default async function AgenticTravelPage({ searchParams }) {
     if (error.status === 404) notFound();
     throw error;
   }
-  return <AssistantWorkspace initialWorkspace={workspace} viewer={viewer} />;
+  // Matches the first API read, which is independent of the trip in the address.
+  const version = contentVersion({ ...workspace, selectedTripSlug: null });
+  return <AssistantWorkspace initialWorkspace={workspace} initialVersion={version} viewer={viewer} />;
 }

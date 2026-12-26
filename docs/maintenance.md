@@ -44,6 +44,21 @@ intervals and citation references before persistence.
   parameters and callbacks. Provider tokens remain in the encrypted JWT, outside
   the browser session.
 
+## What the browser downloads
+
+- `components/screens.jsx` is the entry of every page. Each screen, and each
+  dialog in `components/on-demand-dialogs.jsx`, is its own download.
+- `lib/messages/<locale>/<area>.mjs` holds the texts. A screen or dialog names
+  the areas it needs; `scripts/message-areas.test.mjs` fails when one is missing.
+  Texts in the `server` area never reach the browser. Client code must not import
+  `lib/i18n.mjs`, which contains every language.
+- Pages and `/api/itinerary?compact=1` send a schedule once; the client derives
+  the active one with `expandItinerary`. Repeated reads of the itinerary and the
+  assistant workspace use `lib/fetch-if-changed.mjs`, so unchanged data costs a
+  `304`. Local edits must clear the known version.
+- `bun run bench:payload <label>` measures the result; see
+  [the benchmark](../benchmarks/payload/README.md).
+
 ## Styles
 
 `src/styles.css` imports shared foundation, feedback, and cross-feature shell

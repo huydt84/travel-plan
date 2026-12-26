@@ -1,0 +1,4261 @@
+{
+  "label": "after",
+  "recordedAt": "2026-12-26T11:07:57.259Z",
+  "idleMs": 20000,
+  "cases": [
+    {
+      "name": "signed-out",
+      "path": "/",
+      "coldLoad": {
+        "requests": 27,
+        "wireDown": 223141,
+        "wireUp": 16015,
+        "compressed": 221895,
+        "uncompressed": 630005,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 348,
+            "uncompressed": 51
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 5232,
+            "uncompressed": 16066
+          },
+          "font": {
+            "requests": 6,
+            "compressed": 55772,
+            "uncompressed": 53976
+          },
+          "rsc": {
+            "requests": 1,
+            "compressed": 0,
+            "uncompressed": 2551
+          },
+          "script": {
+            "requests": 13,
+            "compressed": 151630,
+            "uncompressed": 523149
+          },
+          "style": {
+            "requests": 5,
+            "compressed": 8913,
+            "uncompressed": 34212
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1-xhfgop3n31b.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8724,
+            "uncompressed": 29607
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/",
+            "status": 200,
+            "category": "document",
+            "compressed": 5232,
+            "uncompressed": 16066
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0pkk-zhuzu4kd.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1700,
+            "uncompressed": 6426
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3l6d3dcnftnll.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1297,
+            "uncompressed": 1899
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 401,
+            "category": "api",
+            "compressed": 348,
+            "uncompressed": 51
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2551
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "idle": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "interactions": {
+        "language": {
+          "requests": 3,
+          "wireDown": 4849,
+          "wireUp": 1695,
+          "compressed": 4849,
+          "uncompressed": 12562,
+          "webSocket": 0,
+          "byCategory": {
+            "script": {
+              "requests": 3,
+              "compressed": 4849,
+              "uncompressed": 12562
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/37o2mncu3c771.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1027,
+              "uncompressed": 1537
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 3,
+        "wireDown": 6826,
+        "wireUp": 2067,
+        "compressed": 6826,
+        "uncompressed": 18668,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 348,
+            "uncompressed": 51
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 5232,
+            "uncompressed": 16066
+          },
+          "rsc": {
+            "requests": 1,
+            "compressed": 1246,
+            "uncompressed": 2551
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/",
+            "status": 200,
+            "category": "document",
+            "compressed": 5232,
+            "uncompressed": 16066
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1246,
+            "uncompressed": 2551
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 401,
+            "category": "api",
+            "compressed": 348,
+            "uncompressed": 51
+          }
+        ]
+      },
+      "problems": [
+        "401 /api/activity",
+        "401 /api/activity"
+      ]
+    },
+    {
+      "name": "share-large-trip",
+      "path": "/share/<token>",
+      "coldLoad": {
+        "requests": 27,
+        "wireDown": 228306,
+        "wireUp": 15379,
+        "compressed": 228306,
+        "uncompressed": 693785,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 348,
+            "uncompressed": 51
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 13931,
+            "uncompressed": 100945
+          },
+          "font": {
+            "requests": 8,
+            "compressed": 60372,
+            "uncompressed": 57980
+          },
+          "script": {
+            "requests": 12,
+            "compressed": 144715,
+            "uncompressed": 500977
+          },
+          "style": {
+            "requests": 5,
+            "compressed": 8940,
+            "uncompressed": 33832
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/share/payload-benchmark-share-token-0123456789abc",
+            "status": 200,
+            "category": "document",
+            "compressed": 13931,
+            "uncompressed": 100945
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/19pl3j52t7aaw.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3977,
+            "uncompressed": 14119
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_macron.3x9beq9pn5xwp.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 2790,
+            "uncompressed": 2492
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_macron.3h-r1183gaulv.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 1810,
+            "uncompressed": 1512
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1ehex1ni7sic0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1727,
+            "uncompressed": 6046
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0onqmhx8c9o9m.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 823,
+            "uncompressed": 1266
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 401,
+            "category": "api",
+            "compressed": 348,
+            "uncompressed": 51
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "idle": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "interactions": {
+        "language": {
+          "requests": 2,
+          "wireDown": 3822,
+          "wireUp": 1062,
+          "compressed": 3822,
+          "uncompressed": 11025,
+          "webSocket": 0,
+          "byCategory": {
+            "script": {
+              "requests": 2,
+              "compressed": 3822,
+              "uncompressed": 11025
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 2,
+        "wireDown": 14122,
+        "wireUp": 1382,
+        "compressed": 14122,
+        "uncompressed": 100833,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 348,
+            "uncompressed": 51
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 13774,
+            "uncompressed": 100782
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/share/payload-benchmark-share-token-0123456789abc",
+            "status": 200,
+            "category": "document",
+            "compressed": 13774,
+            "uncompressed": 100782
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 401,
+            "category": "api",
+            "compressed": 348,
+            "uncompressed": 51
+          }
+        ]
+      },
+      "problems": [
+        "401 /api/activity",
+        "401 /api/activity"
+      ]
+    },
+    {
+      "name": "member-day-trip",
+      "path": "/?trip=kamakura-2026-08-09",
+      "coldLoad": {
+        "requests": 39,
+        "wireDown": 281777,
+        "wireUp": 44521,
+        "compressed": 281579,
+        "uncompressed": 868762,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1288,
+            "uncompressed": 860
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 11707,
+            "uncompressed": 74942
+          },
+          "font": {
+            "requests": 7,
+            "compressed": 65079,
+            "uncompressed": 62984
+          },
+          "script": {
+            "requests": 16,
+            "compressed": 179848,
+            "uncompressed": 622662
+          },
+          "style": {
+            "requests": 11,
+            "compressed": 23657,
+            "uncompressed": 107314
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/441kcncmhr98q.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 15044,
+            "uncompressed": 60575
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=kamakura-2026-08-09",
+            "status": 200,
+            "category": "document",
+            "compressed": 11707,
+            "uncompressed": 74942
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3tr3ery_zlz97.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9669,
+            "uncompressed": 30131
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_500_core.2bgdzeuylut23.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9307,
+            "uncompressed": 9008
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28y0avjz4syzz.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9236,
+            "uncompressed": 30146
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/13eagjlizlx0_.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 6186,
+            "uncompressed": 38709
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1xpl4qas0im67.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3305,
+            "uncompressed": 17987
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1eg6giukidjjq.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2709,
+            "uncompressed": 7018
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34m27cyhdhk17.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2344,
+            "uncompressed": 10476
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/25q83j_4ihuqi.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2100,
+            "uncompressed": 7733
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1hrsyaxxchcto.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1581,
+            "uncompressed": 3149
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2itdrlpe8a5wn.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1197,
+            "uncompressed": 2920
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28pysgz32arrs.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 773,
+            "uncompressed": 1414
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2_j3s5pnc6gcl.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 539,
+            "uncompressed": 289
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/kamakura-2026-08-09/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 490,
+            "uncompressed": 339
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/kamakura-2026-08-09/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 461,
+            "uncompressed": 467
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 2,
+        "wireDown": 603,
+        "wireUp": 2361,
+        "compressed": 337,
+        "uncompressed": 54,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 2,
+            "compressed": 337,
+            "uncompressed": 54
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/itinerary?slug=kamakura-2026-08-09&compact=1",
+            "status": 304,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          }
+        ]
+      },
+      "idle": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "interactions": {
+        "notifications": {
+          "requests": 4,
+          "wireDown": 17850,
+          "wireUp": 4509,
+          "compressed": 17850,
+          "uncompressed": 49627,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 3,
+              "compressed": 17513,
+              "uncompressed": 49573
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1-s54z5x74qb7.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 11601,
+              "uncompressed": 34082
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/35m7in2p3_os6.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 4171,
+              "uncompressed": 11938
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1e6geqpbi9trw.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1741,
+              "uncompressed": 3553
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        },
+        "language": {
+          "requests": 6,
+          "wireDown": 9240,
+          "wireUp": 6772,
+          "compressed": 9240,
+          "uncompressed": 22940,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 5,
+              "compressed": 8903,
+              "uncompressed": 22886
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1nkrmh7drv7e8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2241,
+              "uncompressed": 6070
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/15k_7db3ezqch.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1468,
+              "uncompressed": 2986
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0g3yc3jlmy30w.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1372,
+              "uncompressed": 2805
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 5,
+        "wireDown": 13215,
+        "wireUp": 5918,
+        "compressed": 13017,
+        "uncompressed": 75802,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1288,
+            "uncompressed": 860
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 11729,
+            "uncompressed": 74942
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/?trip=kamakura-2026-08-09",
+            "status": 200,
+            "category": "document",
+            "compressed": 11729,
+            "uncompressed": 74942
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/kamakura-2026-08-09/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 490,
+            "uncompressed": 339
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/kamakura-2026-08-09/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 461,
+            "uncompressed": 467
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          }
+        ]
+      },
+      "problems": []
+    },
+    {
+      "name": "leader-large-trip",
+      "path": "/?trip=<large-trip>",
+      "coldLoad": {
+        "requests": 44,
+        "wireDown": 293072,
+        "wireUp": 50840,
+        "compressed": 291573,
+        "uncompressed": 896509,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1165,
+            "uncompressed": 857
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 16175,
+            "uncompressed": 95301
+          },
+          "font": {
+            "requests": 9,
+            "compressed": 69663,
+            "uncompressed": 66972
+          },
+          "rsc": {
+            "requests": 3,
+            "compressed": 1065,
+            "uncompressed": 3403
+          },
+          "script": {
+            "requests": 16,
+            "compressed": 179848,
+            "uncompressed": 622662
+          },
+          "style": {
+            "requests": 11,
+            "compressed": 23657,
+            "uncompressed": 107314
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>",
+            "status": 200,
+            "category": "document",
+            "compressed": 16175,
+            "uncompressed": 95301
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/441kcncmhr98q.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 15044,
+            "uncompressed": 60575
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3tr3ery_zlz97.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9669,
+            "uncompressed": 30131
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_500_core.2bgdzeuylut23.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9307,
+            "uncompressed": 9008
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28y0avjz4syzz.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9236,
+            "uncompressed": 30146
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/13eagjlizlx0_.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 6186,
+            "uncompressed": 38709
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1xpl4qas0im67.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3305,
+            "uncompressed": 17987
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_macron.3x9beq9pn5xwp.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 2790,
+            "uncompressed": 2492
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1eg6giukidjjq.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2709,
+            "uncompressed": 7018
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34m27cyhdhk17.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2344,
+            "uncompressed": 10476
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/25q83j_4ihuqi.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2100,
+            "uncompressed": 7733
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_macron.0xwd2p4kj7ewd.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 1794,
+            "uncompressed": 1496
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1hrsyaxxchcto.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1581,
+            "uncompressed": 3149
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2itdrlpe8a5wn.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1197,
+            "uncompressed": 2920
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28pysgz32arrs.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 773,
+            "uncompressed": 1414
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 546,
+            "uncompressed": 351
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2_j3s5pnc6gcl.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 539,
+            "uncompressed": 289
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 519,
+            "uncompressed": 320
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 304,
+            "uncompressed": 18
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2732
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 2,
+        "wireDown": 603,
+        "wireUp": 2379,
+        "compressed": 337,
+        "uncompressed": 54,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 2,
+            "compressed": 337,
+            "uncompressed": 54
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/itinerary?slug=<large-trip>&compact=1",
+            "status": 304,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          }
+        ]
+      },
+      "idle": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "interactions": {
+        "notifications": {
+          "requests": 4,
+          "wireDown": 17850,
+          "wireUp": 4533,
+          "compressed": 17850,
+          "uncompressed": 49627,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 3,
+              "compressed": 17513,
+              "uncompressed": 49573
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1-s54z5x74qb7.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 11601,
+              "uncompressed": 34082
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/35m7in2p3_os6.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 4171,
+              "uncompressed": 11938
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1e6geqpbi9trw.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1741,
+              "uncompressed": 3553
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        },
+        "editor": {
+          "requests": 4,
+          "wireDown": 17122,
+          "wireUp": 4534,
+          "compressed": 17122,
+          "uncompressed": 90515,
+          "webSocket": 0,
+          "byCategory": {
+            "script": {
+              "requests": 2,
+              "compressed": 8467,
+              "uncompressed": 35498
+            },
+            "style": {
+              "requests": 2,
+              "compressed": 8655,
+              "uncompressed": 55017
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/30ll4n-_yo9w9.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 6253,
+              "uncompressed": 30217
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/3sldrqi4_aikn.css",
+              "status": 200,
+              "category": "style",
+              "compressed": 5618,
+              "uncompressed": 40121
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0_hv-hhhuz6nr.css",
+              "status": 200,
+              "category": "style",
+              "compressed": 3037,
+              "uncompressed": 14896
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0o_ici_e7a7pf.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2214,
+              "uncompressed": 5281
+            }
+          ]
+        },
+        "language": {
+          "requests": 7,
+          "wireDown": 11117,
+          "wireUp": 7934,
+          "compressed": 11117,
+          "uncompressed": 27540,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 6,
+              "compressed": 10780,
+              "uncompressed": 27486
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1nkrmh7drv7e8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2241,
+              "uncompressed": 6070
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/3ul7nskltmbpx.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1877,
+              "uncompressed": 4600
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/15k_7db3ezqch.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1468,
+              "uncompressed": 2986
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0g3yc3jlmy30w.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1372,
+              "uncompressed": 2805
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 8,
+        "wireDown": 19911,
+        "wireUp": 9741,
+        "compressed": 18412,
+        "uncompressed": 99561,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1165,
+            "uncompressed": 857
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 16182,
+            "uncompressed": 95301
+          },
+          "rsc": {
+            "requests": 3,
+            "compressed": 1065,
+            "uncompressed": 3403
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>",
+            "status": 200,
+            "category": "document",
+            "compressed": 16182,
+            "uncompressed": 95301
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 546,
+            "uncompressed": 351
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 519,
+            "uncompressed": 320
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 304,
+            "uncompressed": 18
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/trips/manage?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2732
+          }
+        ]
+      },
+      "problems": []
+    },
+    {
+      "name": "admin-trips",
+      "path": "/admin/trips?trip=<large-trip>",
+      "coldLoad": {
+        "requests": 56,
+        "wireDown": 314694,
+        "wireUp": 65973,
+        "compressed": 305541,
+        "uncompressed": 994107,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1428,
+            "uncompressed": 1651
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 17569,
+            "uncompressed": 146400
+          },
+          "font": {
+            "requests": 9,
+            "compressed": 69663,
+            "uncompressed": 66972
+          },
+          "rsc": {
+            "requests": 13,
+            "compressed": 3112,
+            "uncompressed": 20496
+          },
+          "script": {
+            "requests": 19,
+            "compressed": 192152,
+            "uncompressed": 656908
+          },
+          "style": {
+            "requests": 10,
+            "compressed": 21617,
+            "uncompressed": 101680
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>",
+            "status": 200,
+            "category": "document",
+            "compressed": 17569,
+            "uncompressed": 146400
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3osvuum_fyfcg.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 16255,
+            "uncompressed": 57109
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1-s54z5x74qb7.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 11601,
+            "uncompressed": 34082
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2b7oz5ji0c-b3.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 10025,
+            "uncompressed": 42801
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_500_core.2bgdzeuylut23.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9307,
+            "uncompressed": 9008
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3nt4t4jcglg5o.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 6452,
+            "uncompressed": 16760
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3sldrqi4_aikn.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 5618,
+            "uncompressed": 40121
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0_hv-hhhuz6nr.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3037,
+            "uncompressed": 14896
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0br4il6-7pca2.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2805,
+            "uncompressed": 8043
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_macron.3x9beq9pn5xwp.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 2790,
+            "uncompressed": 2492
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/25q83j_4ihuqi.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2100,
+            "uncompressed": 7733
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_macron.0xwd2p4kj7ewd.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 1794,
+            "uncompressed": 1496
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2li0f1k3-x5s4.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1679,
+            "uncompressed": 6810
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1hrsyaxxchcto.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1581,
+            "uncompressed": 3149
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2itdrlpe8a5wn.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1197,
+            "uncompressed": 2920
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/11unv8jl25-de.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 974,
+            "uncompressed": 2498
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/265j5boudwqck.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 850,
+            "uncompressed": 823
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28pysgz32arrs.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 773,
+            "uncompressed": 1414
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/members",
+            "status": 200,
+            "category": "api",
+            "compressed": 591,
+            "uncompressed": 864
+          },
+          {
+            "method": "GET",
+            "url": "/admin/assistant?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 538,
+            "uncompressed": 389
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/admin/invitations?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 520,
+            "uncompressed": 325
+          },
+          {
+            "method": "GET",
+            "url": "/admin/collections?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 518,
+            "uncompressed": 325
+          },
+          {
+            "method": "GET",
+            "url": "/admin/users?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 516,
+            "uncompressed": 319
+          },
+          {
+            "method": "GET",
+            "url": "/admin/requests?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 515,
+            "uncompressed": 322
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 505,
+            "uncompressed": 211
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2551
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2663
+          },
+          {
+            "method": "GET",
+            "url": "/admin/collections?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2680
+          },
+          {
+            "method": "GET",
+            "url": "/admin/requests?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2670
+          },
+          {
+            "method": "GET",
+            "url": "/admin/invitations?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2660
+          },
+          {
+            "method": "GET",
+            "url": "/admin/users?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2658
+          },
+          {
+            "method": "GET",
+            "url": "/admin/assistant?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2723
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 1,
+        "wireDown": 313,
+        "wireUp": 1131,
+        "compressed": 313,
+        "uncompressed": 2,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 313,
+            "uncompressed": 2
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          }
+        ]
+      },
+      "idle": {
+        "requests": 0,
+        "wireDown": 0,
+        "wireUp": 0,
+        "compressed": 0,
+        "uncompressed": 0,
+        "webSocket": 0,
+        "byCategory": {},
+        "requestsDetail": []
+      },
+      "interactions": {
+        "language": {
+          "requests": 6,
+          "wireDown": 8918,
+          "wireUp": 6848,
+          "compressed": 8918,
+          "uncompressed": 22332,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 591,
+              "uncompressed": 864
+            },
+            "script": {
+              "requests": 5,
+              "compressed": 8327,
+              "uncompressed": 21468
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2rrng323gcadj.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2404,
+              "uncompressed": 6958
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0g3yc3jlmy30w.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1372,
+              "uncompressed": 2805
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0nvf20lui0vkg.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 729,
+              "uncompressed": 680
+            },
+            {
+              "method": "GET",
+              "url": "/api/trips/<large-trip>/members",
+              "status": 200,
+              "category": "api",
+              "compressed": 591,
+              "uncompressed": 864
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 18,
+        "wireDown": 31276,
+        "wireUp": 22482,
+        "compressed": 28503,
+        "uncompressed": 168547,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1428,
+            "uncompressed": 1651
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 17578,
+            "uncompressed": 146400
+          },
+          "rsc": {
+            "requests": 13,
+            "compressed": 9497,
+            "uncompressed": 20496
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>",
+            "status": 200,
+            "category": "document",
+            "compressed": 17578,
+            "uncompressed": 146400
+          },
+          {
+            "method": "GET",
+            "url": "/admin/collections?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1299,
+            "uncompressed": 2680
+          },
+          {
+            "method": "GET",
+            "url": "/admin/requests?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1282,
+            "uncompressed": 2670
+          },
+          {
+            "method": "GET",
+            "url": "/admin/invitations?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1282,
+            "uncompressed": 2660
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1276,
+            "uncompressed": 2663
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1246,
+            "uncompressed": 2551
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/members",
+            "status": 200,
+            "category": "api",
+            "compressed": 591,
+            "uncompressed": 864
+          },
+          {
+            "method": "GET",
+            "url": "/admin/assistant?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 538,
+            "uncompressed": 389
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/admin/invitations?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 520,
+            "uncompressed": 325
+          },
+          {
+            "method": "GET",
+            "url": "/admin/collections?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 518,
+            "uncompressed": 325
+          },
+          {
+            "method": "GET",
+            "url": "/admin/users?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 516,
+            "uncompressed": 319
+          },
+          {
+            "method": "GET",
+            "url": "/admin/requests?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 515,
+            "uncompressed": 322
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=xmUZ74PVT2uAI1nJ",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 505,
+            "uncompressed": 211
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/admin/users?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2658
+          },
+          {
+            "method": "GET",
+            "url": "/admin/assistant?_rsc=IF_Zf-Aq-DbnSnkU",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2723
+          }
+        ]
+      },
+      "problems": []
+    },
+    {
+      "name": "assistant-long-chat",
+      "path": "/assistant?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+      "coldLoad": {
+        "requests": 40,
+        "wireDown": 332774,
+        "wireUp": 48878,
+        "compressed": 329677,
+        "uncompressed": 1117961,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 3,
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 17068,
+            "uncompressed": 169183
+          },
+          "font": {
+            "requests": 7,
+            "compressed": 58562,
+            "uncompressed": 56468
+          },
+          "rsc": {
+            "requests": 5,
+            "compressed": 1604,
+            "uncompressed": 6128
+          },
+          "script": {
+            "requests": 18,
+            "compressed": 235712,
+            "uncompressed": 803805
+          },
+          "style": {
+            "requests": 6,
+            "compressed": 16418,
+            "uncompressed": 82375
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3y98g7kff4i79.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 47835,
+            "uncompressed": 166401
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "document",
+            "compressed": 17068,
+            "uncompressed": 169183
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1dh1met8tp8t7.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 12009,
+            "uncompressed": 42483
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1-s54z5x74qb7.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 11601,
+            "uncompressed": 34082
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ttfy8t_b3lhq.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 10104,
+            "uncompressed": 33182
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1sajrnrl0h54i.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 7526,
+            "uncompressed": 47779
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3nt4t4jcglg5o.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 6452,
+            "uncompressed": 16760
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1y-dir7f8w5pp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 5252,
+            "uncompressed": 18431
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_macron.3x9beq9pn5xwp.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 2790,
+            "uncompressed": 2492
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2li0f1k3-x5s4.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1679,
+            "uncompressed": 6810
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/265j5boudwqck.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 850,
+            "uncompressed": 823
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2&chat=1&_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 570,
+            "uncompressed": 299
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 529,
+            "uncompressed": 242
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 505,
+            "uncompressed": 211
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/workspace?allTrips=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 304,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&_rsc=qBF2cSjYMDHn5iF2",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2623
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2&chat=1&_rsc=qBF2cSjYMDHn5iF2",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2753
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 2,
+        "wireDown": 809,
+        "wireUp": 2360,
+        "compressed": 809,
+        "uncompressed": 363,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 2,
+            "compressed": 809,
+            "uncompressed": 363
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/access",
+            "status": 200,
+            "category": "api",
+            "compressed": 496,
+            "uncompressed": 361
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          }
+        ]
+      },
+      "idle": {
+        "requests": 1,
+        "wireDown": 496,
+        "wireUp": 1181,
+        "compressed": 496,
+        "uncompressed": 361,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 496,
+            "uncompressed": 361
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/access",
+            "status": 200,
+            "category": "api",
+            "compressed": 496,
+            "uncompressed": 361
+          }
+        ]
+      },
+      "interactions": {
+        "language": {
+          "requests": 4,
+          "wireDown": 9060,
+          "wireUp": 4740,
+          "compressed": 9060,
+          "uncompressed": 27712,
+          "webSocket": 0,
+          "byCategory": {
+            "script": {
+              "requests": 4,
+              "compressed": 9060,
+              "uncompressed": 27712
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2e6g6puztus-k.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 4509,
+              "uncompressed": 16007
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0nvf20lui0vkg.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 729,
+              "uncompressed": 680
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 9,
+        "wireDown": 22083,
+        "wireUp": 11861,
+        "compressed": 20334,
+        "uncompressed": 175313,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 3,
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 17068,
+            "uncompressed": 169183
+          },
+          "rsc": {
+            "requests": 5,
+            "compressed": 2953,
+            "uncompressed": 6128
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "document",
+            "compressed": 17068,
+            "uncompressed": 169183
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2&chat=1&_rsc=qBF2cSjYMDHn5iF2",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1349,
+            "uncompressed": 2753
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2&chat=1&_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 570,
+            "uncompressed": 299
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 529,
+            "uncompressed": 242
+          },
+          {
+            "method": "GET",
+            "url": "/?_rsc=CXFfwhjoM64xMTwT",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 505,
+            "uncompressed": 211
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/workspace?allTrips=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 304,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&_rsc=qBF2cSjYMDHn5iF2",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2623
+          }
+        ]
+      },
+      "problems": []
+    },
+    {
+      "name": "tracker-with-assistant",
+      "path": "/?trip=<large-trip>&chat=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+      "coldLoad": {
+        "requests": 59,
+        "wireDown": 409862,
+        "wireUp": 71352,
+        "compressed": 407289,
+        "uncompressed": 1400198,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 7,
+            "compressed": 12373,
+            "uncompressed": 138234
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 16071,
+            "uncompressed": 91615
+          },
+          "font": {
+            "requests": 9,
+            "compressed": 69663,
+            "uncompressed": 66972
+          },
+          "rsc": {
+            "requests": 6,
+            "compressed": 2369,
+            "uncompressed": 6650
+          },
+          "script": {
+            "requests": 23,
+            "compressed": 273951,
+            "uncompressed": 934824
+          },
+          "style": {
+            "requests": 13,
+            "compressed": 32862,
+            "uncompressed": 161903
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0agdn91g4xfii.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 67974,
+            "uncompressed": 228844
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3y98g7kff4i79.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 47835,
+            "uncompressed": 166401
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/12svo7i2u4qpp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 39840,
+            "uncompressed": 154019
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_core.p.2j72n1mx67a8v.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 16732,
+            "uncompressed": 16432
+          },
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&chat=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "document",
+            "compressed": 16071,
+            "uncompressed": 91615
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/441kcncmhr98q.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 15044,
+            "uncompressed": 60575
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1dh1met8tp8t7.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 12009,
+            "uncompressed": 42483
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1-s54z5x74qb7.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 11601,
+            "uncompressed": 34082
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_vietnamese.p.2b-k1y6sy9wzo.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 11172,
+            "uncompressed": 10872
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/workspace?allTrips=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "api",
+            "compressed": 10895,
+            "uncompressed": 137375
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ttfy8t_b3lhq.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 10104,
+            "uncompressed": 33182
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3tr3ery_zlz97.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9669,
+            "uncompressed": 30131
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_core.p.00rc0754-oh4n.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9507,
+            "uncompressed": 9208
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_core.p.29q2iupz8qs6y.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9463,
+            "uncompressed": 9164
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_500_core.2bgdzeuylut23.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 9307,
+            "uncompressed": 9008
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28y0avjz4syzz.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 9236,
+            "uncompressed": 30146
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3g9y7169pbonn.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 8599,
+            "uncompressed": 31917
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1sajrnrl0h54i.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 7526,
+            "uncompressed": 47779
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3nt4t4jcglg5o.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 6452,
+            "uncompressed": 16760
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/13eagjlizlx0_.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 6186,
+            "uncompressed": 38709
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1y-dir7f8w5pp.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 5252,
+            "uncompressed": 18431
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/turbopack-3uz9pnrplv620.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4516,
+            "uncompressed": 10877
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_700_vietnamese.p.3evd5vac04f31.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4459,
+            "uncompressed": 4160
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_vietnamese.p.1hug9jd7-2d4o.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 4439,
+            "uncompressed": 4140
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1di1ubjoh9-c6.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 4258,
+            "uncompressed": 10621
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0ehjiuuxbbhq9.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3922,
+            "uncompressed": 14377
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1oiuiyv1cv06v.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 3811,
+            "uncompressed": 12887
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/4412ioo_953f6.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3492,
+            "uncompressed": 14286
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1xpl4qas0im67.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 3305,
+            "uncompressed": 17987
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/noto_sans_macron.3x9beq9pn5xwp.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 2790,
+            "uncompressed": 2492
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/246-zgs99v-r-.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2763,
+            "uncompressed": 10442
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1eg6giukidjjq.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2709,
+            "uncompressed": 7018
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/3ns2-uj3heo34.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2584,
+            "uncompressed": 12543
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/0gtv151x1jsx5.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 2539,
+            "uncompressed": 5859
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34m27cyhdhk17.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2344,
+            "uncompressed": 10476
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/25q83j_4ihuqi.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 2100,
+            "uncompressed": 7733
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/media/barlow_condensed_600_macron.0xwd2p4kj7ewd.woff2",
+            "status": 200,
+            "category": "font",
+            "compressed": 1794,
+            "uncompressed": 1496
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/34j9pudpord_d.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1694,
+            "uncompressed": 6051
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2fjuuklpn91wd.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1693,
+            "uncompressed": 5749
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2li0f1k3-x5s4.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1679,
+            "uncompressed": 6810
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1hrsyaxxchcto.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 1581,
+            "uncompressed": 3149
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1311,
+            "uncompressed": 2677
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2itdrlpe8a5wn.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 1197,
+            "uncompressed": 2920
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/265j5boudwqck.js",
+            "status": 200,
+            "category": "script",
+            "compressed": 850,
+            "uncompressed": 823
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/28pysgz32arrs.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 773,
+            "uncompressed": 1414
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/1vzhf67em6l2y.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 638,
+            "uncompressed": 717
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 542,
+            "uncompressed": 300
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/2_j3s5pnc6gcl.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 539,
+            "uncompressed": 289
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 516,
+            "uncompressed": 269
+          },
+          {
+            "method": "GET",
+            "url": "/_next/static/chunks/07q4nokss58z0.css",
+            "status": 200,
+            "category": "style",
+            "compressed": 499,
+            "uncompressed": 240
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 304,
+            "uncompressed": 18
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 0,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 350
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2735
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 319
+          }
+        ]
+      },
+      "refocus": {
+        "requests": 4,
+        "wireDown": 1412,
+        "wireUp": 4849,
+        "compressed": 1146,
+        "uncompressed": 417,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 4,
+            "compressed": 1146,
+            "uncompressed": 417
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/access",
+            "status": 200,
+            "category": "api",
+            "compressed": 496,
+            "uncompressed": 361
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "GET",
+            "url": "/api/itinerary?slug=<large-trip>&compact=1",
+            "status": 304,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          }
+        ]
+      },
+      "idle": {
+        "requests": 1,
+        "wireDown": 496,
+        "wireUp": 1179,
+        "compressed": 496,
+        "uncompressed": 361,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 1,
+            "compressed": 496,
+            "uncompressed": 361
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/access",
+            "status": 200,
+            "category": "api",
+            "compressed": 496,
+            "uncompressed": 361
+          }
+        ]
+      },
+      "interactions": {
+        "notifications": {
+          "requests": 3,
+          "wireDown": 6249,
+          "wireUp": 3578,
+          "compressed": 6249,
+          "uncompressed": 15545,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 2,
+              "compressed": 5912,
+              "uncompressed": 15491
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/35m7in2p3_os6.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 4171,
+              "uncompressed": 11938
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1e6geqpbi9trw.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1741,
+              "uncompressed": 3553
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        },
+        "language": {
+          "requests": 8,
+          "wireDown": 14478,
+          "wireUp": 9516,
+          "compressed": 14478,
+          "uncompressed": 39627,
+          "webSocket": 0,
+          "byCategory": {
+            "api": {
+              "requests": 1,
+              "compressed": 337,
+              "uncompressed": 54
+            },
+            "script": {
+              "requests": 7,
+              "compressed": 14141,
+              "uncompressed": 39573
+            }
+          },
+          "requestsDetail": [
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2e6g6puztus-k.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 4509,
+              "uncompressed": 16007
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/1nkrmh7drv7e8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2241,
+              "uncompressed": 6070
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/21d1mgf_4kmom.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 2139,
+              "uncompressed": 5314
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/2c4jpnz03eqd8.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1683,
+              "uncompressed": 5711
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/15k_7db3ezqch.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1468,
+              "uncompressed": 2986
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0g3yc3jlmy30w.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 1372,
+              "uncompressed": 2805
+            },
+            {
+              "method": "GET",
+              "url": "/_next/static/chunks/0nvf20lui0vkg.js",
+              "status": 200,
+              "category": "script",
+              "compressed": 729,
+              "uncompressed": 680
+            },
+            {
+              "method": "GET",
+              "url": "/api/notifications?limit=30",
+              "status": 200,
+              "category": "api",
+              "compressed": 337,
+              "uncompressed": 54
+            }
+          ]
+        }
+      },
+      "warmReload": {
+        "requests": 14,
+        "wireDown": 33700,
+        "wireUp": 17833,
+        "compressed": 31878,
+        "uncompressed": 236499,
+        "webSocket": 0,
+        "byCategory": {
+          "api": {
+            "requests": 7,
+            "compressed": 12373,
+            "uncompressed": 138234
+          },
+          "document": {
+            "requests": 1,
+            "compressed": 16072,
+            "uncompressed": 91615
+          },
+          "rsc": {
+            "requests": 6,
+            "compressed": 3433,
+            "uncompressed": 6650
+          }
+        },
+        "requestsDetail": [
+          {
+            "method": "GET",
+            "url": "/?trip=<large-trip>&chat=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "document",
+            "compressed": 16072,
+            "uncompressed": 91615
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/workspace?allTrips=1&conversation=dff0f4f4-8bda-4162-96a0-481a270ba4e2",
+            "status": 200,
+            "category": "api",
+            "compressed": 10895,
+            "uncompressed": 137375
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 1313,
+            "uncompressed": 2735
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 544,
+            "uncompressed": 350
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 542,
+            "uncompressed": 300
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/expenses",
+            "status": 200,
+            "category": "api",
+            "compressed": 524,
+            "uncompressed": 785
+          },
+          {
+            "method": "GET",
+            "url": "/admin/trips?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 518,
+            "uncompressed": 319
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?_rsc=5CB68i4pnAekjehf",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 516,
+            "uncompressed": 269
+          },
+          {
+            "method": "GET",
+            "url": "/api/notifications?limit=30",
+            "status": 200,
+            "category": "api",
+            "compressed": 337,
+            "uncompressed": 54
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 200,
+            "category": "api",
+            "compressed": 313,
+            "uncompressed": 2
+          },
+          {
+            "method": "GET",
+            "url": "/api/trips/<large-trip>/suggestions",
+            "status": 200,
+            "category": "api",
+            "compressed": 304,
+            "uncompressed": 18
+          },
+          {
+            "method": "GET",
+            "url": "/api/v1/assistant/runs",
+            "status": 0,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "POST",
+            "url": "/api/activity",
+            "status": 204,
+            "category": "api",
+            "compressed": 0,
+            "uncompressed": 0
+          },
+          {
+            "method": "GET",
+            "url": "/assistant?trip=<large-trip>&_rsc=tXyZJ52UQVBCVsD3",
+            "status": 200,
+            "category": "rsc",
+            "compressed": 0,
+            "uncompressed": 2677
+          }
+        ]
+      },
+      "problems": []
+    }
+  ]
+}

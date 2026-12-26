@@ -32,6 +32,8 @@
     "test:permissions": "playwright test tests/e2e/trip-permission-matrix.spec.mjs tests/e2e/trip-visibility.spec.mjs",
     "test:permissions:repeat": "pnpm run test:permissions && pnpm run test:permissions",
     "test:personas": "playwright test --config playwright.personas.config.mjs",
+    "bench:payload:setup": "node benchmarks/payload/setup.mjs",
+    "bench:payload": "NEXT_DIST_DIR=.next-payload-bench node benchmarks/payload/run.mjs",
     "test:assistant:live": "node --env-file=.env scripts/assistant-smoke.mjs"
   },
   "dependencies": {

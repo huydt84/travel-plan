@@ -1,4 +1,4 @@
-import { expect, gotoHealthy, test } from "./fixtures.mjs";
+import { expect, fetchFullBody, gotoHealthy, test } from "./fixtures.mjs";
 
 // Presentation-only fixtures keep visual QA independent of model output and trip writes.
 for (const viewport of [{ width: 320, height: 760 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
@@ -8,7 +8,7 @@ for (const viewport of [{ width: 320, height: 760 }, { width: 1440, height: 900 
     await page.route("**/api/v1/assistant/workspace?*", async (route) => {
       const fixtureUrl = new URL(route.request().url());
       fixtureUrl.searchParams.delete("conversation");
-      const response = await route.fetch({ url: fixtureUrl.href });
+      const response = await fetchFullBody(route, { url: fixtureUrl.href });
       const workspace = await response.json();
       const conversation = { id: "00000000-0000-4000-8000-000000000001", title: "Chuẩn bị chuyến đi Odaiba", tripSlug: workspace.selectedTripSlug, updatedAt: "2026-09-05T10:00:00Z", status: "completed" };
       workspace.selectedConversation = state === "empty" ? null : conversation;

@@ -163,6 +163,7 @@ test("unconfirmed submission keeps its identity and does not overwrite a newer d
     await gotoHealthy(page, `/assistant?trip=${f.slug}`);
     const input = page.getByRole("textbox", { name: "Yêu cầu cho trợ lý" });
     await page.getByRole("button", { name: "Thêm chuyến đi này" }).click();
+    await expect(page.getByRole("list", { name: "Ngữ cảnh sắp gửi" })).toBeVisible();
     const bodies = [];
     await page.route("**/api/v1/assistant/turns", async (route) => {
       bodies.push(route.request().postDataJSON());

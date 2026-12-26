@@ -1,4 +1,4 @@
-import { useAssistantNavigation } from "./v1/AssistantProvider";
+import { useAssistantNavigation } from "./v1/AssistantContext";
 import adminShellStyles from "../src/styles/admin-shell.module.css";
 import Link from "next/link";
 import { ADMIN_ROUTES } from "../lib/admin-routes.mjs";

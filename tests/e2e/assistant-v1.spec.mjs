@@ -6,13 +6,14 @@ test("a deleted or inaccessible conversation is a not-found page, not a server f
 });
 
 test("assistant persists a turn, stages a complete diff, and applies only after explicit confirmation", async ({ page, tripSlug }) => {
-  const ready = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/v1/assistant/workspace" && response.ok());
+  const ready = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/v1/assistant/workspace" && response.status() < 400);
   await gotoHealthy(page, `/assistant?trip=${tripSlug}`);
   await ready;
   await expect(page.getByRole("heading", { level: 1, name: "Trợ lý hành trình" })).toBeVisible();
 
   await expect(page.getByLabel("Yêu cầu cho trợ lý")).toBeEnabled();
   await page.getByRole("button", { name: "Thêm chuyến đi này" }).click();
+  await expect(page.getByRole("list", { name: "Ngữ cảnh sắp gửi" })).toBeVisible();
   await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => {}))));
   const request = "Cập nhật hoạt động đầu tiên với một ghi chú thử nghiệm";
   await page.getByLabel("Yêu cầu cho trợ lý").fill(request);

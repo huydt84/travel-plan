@@ -1,6 +1,6 @@
 "use client";
 import adminShellStyles from "../src/styles/admin-shell.module.css";
-import scheduleEditorStyles from "../src/styles/schedule-editor.module.css";
+import loginStyles from "../src/styles/admin-login.module.css";
 import tripRequestsStyles from "../src/styles/trip-requests.module.css";
 
 import Footer from "./ui/Footer";
@@ -9,7 +9,7 @@ import Button from "./ui/Button";
 import { requestJson } from "../lib/request-json.mjs";
 
 import Link from "next/link";
-import { signIn } from "next-auth/react";
+import { signIn } from "../lib/auth-client.mjs";
 import { useEffect, useMemo, useState } from "react";
 import NotificationCenter from "./NotificationCenter";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -37,9 +37,9 @@ function RequestLogin() {
   const { t } = useLocale();
   return (
     <main
-      className={`${adminShellStyles["admin-shell"]} ${scheduleEditorStyles["admin-login-shell"]} request-login-shell`}
+      className={`${adminShellStyles["admin-shell"]} ${loginStyles["admin-login-shell"]} request-login-shell`}
     >
-      <section className={scheduleEditorStyles["admin-login-card"]}>
+      <section className={loginStyles["admin-login-card"]}>
         <LanguageSwitcher />
         <Link href="/" className={adminShellStyles["admin-back"]}>
           {t("common.backToTrip")}

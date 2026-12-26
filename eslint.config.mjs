@@ -9,6 +9,8 @@ export default defineConfig([
     "app/.well-known/workflow/**",
     ".workflow-data/**",
     ".next-playwright/**",
+    ".next-payload-bench*/**",
+    ".payload-bench/**",
     "out/**",
     "build/**",
     "playwright-report/**",

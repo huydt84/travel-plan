@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Dialog, { DialogDescription, DialogTitle } from "./ui/Dialog";
+import { ShareTripDialog } from "./on-demand-dialogs";
 import { useLocale } from "./LocaleProvider";
 import { requestJson } from "../lib/request-json.mjs";
 import styles from "./share-trip.module.css";
@@ -100,36 +100,18 @@ export default function ShareTripButton({ slug, className = "" }) {
     }
   }
 
+  function changeMinutes(value) {
+    setMinutes(value);
+    selectedMinutes.current = value;
+    setCopied(false);
+    setError("");
+  }
+
   return <>
     <button type="button" className={className || styles.trigger} onClick={openDialog}>
       <ActionIcon name="share" />
       <span>{t("share.create")}</span>
     </button>
-    {open && <Dialog onClose={closeDialog} pending={copying} overlayClassName={styles.overlay}>
-      <section className={styles.dialog}>
-        <div className={styles.dialogHead}>
-          <div>
-            <DialogTitle asChild><h2>{t("share.title")}</h2></DialogTitle>
-            <DialogDescription>{t("share.description")}</DialogDescription>
-          </div>
-          <button type="button" className={styles.close} onClick={closeDialog} disabled={copying} aria-label={t("common.close")}>×</button>
-        </div>
-        <form onSubmit={copyLink}>
-          <label className={styles.linkLabel} htmlFor="share-minutes">{t("share.minutesLabel")}</label>
-          <input id="share-minutes" type="number" inputMode="numeric" min="1" max="60" step="1" required value={minutes} onChange={(event) => {
-            setMinutes(event.target.value);
-            selectedMinutes.current = event.target.value;
-            setCopied(false);
-            setError("");
-          }} disabled={copying} />
-          <p className={styles.hint}>{t("share.minutesHint")}</p>
-          <button type="submit" className={`${styles.copy} ${copied ? styles.copySuccess : ""}`} disabled={copying} aria-live="polite">
-            {copying ? <span className={styles.spinner} aria-hidden="true" /> : <ActionIcon name={copied ? "check" : "copy"} />}
-            <span>{copying ? t("share.copying") : copied ? t("share.copied") : t("share.copyLink")}</span>
-          </button>
-        </form>
-        {error && <p role="alert" className={styles.error}>{error}</p>}
-      </section>
-    </Dialog>}
+    {open && <ShareTripDialog minutes={minutes} copying={copying} copied={copied} error={error} onClose={closeDialog} onSubmit={copyLink} onMinutesChange={changeMinutes} />}
   </>;
 }

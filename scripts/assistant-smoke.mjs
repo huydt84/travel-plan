@@ -47,7 +47,7 @@ if (missing.length) {
     phase = "Gemini grounded proposal";
     const store = createAssistantStore({ sql });
     const contextService = createContextService({ sql, research, readSnapshot, maxChars: config.contextMaxChars });
-    const assistant = createTravelAssistant({ config, store, readSnapshot, listTrips: async () => [], researchAdapters: research, contextService, invalidateCache: () => {} });
+    const assistant = createTravelAssistant({ config, store, readSnapshot, researchAdapters: research, contextService, invalidateCache: () => {} });
     const before = await readSnapshot();
     const actor = { email: "local-admin@localhost.invalid", isAdmin: true, isOwner: true };
     const run = await assistant.startTurn({ actor, tripSlug: slug, clientTurnId: randomUUID(),

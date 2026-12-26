@@ -1,0 +1,14 @@
+.jump-button {
+  composes: jump-button from global;
+  padding: 9px 13px;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  color: var(--navy);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+.jump-button:hover {
+  color: white;
+  background: var(--navy);
+}

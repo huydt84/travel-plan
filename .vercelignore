@@ -8,6 +8,8 @@ dist
 node_modules
 .DS_Store
 .next-playwright
+.next-payload-bench*
+.payload-bench
 .impeccable
 playwright-report
 test-results

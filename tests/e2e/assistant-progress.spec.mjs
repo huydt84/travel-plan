@@ -1,4 +1,4 @@
-import { expect, gotoHealthy, test } from "./fixtures.mjs";
+import { expect, gotoHealthy, test, fetchFullBody } from "./fixtures.mjs";
 
 test("running assistant transitions across model stage titles before the readable tool action", async ({ page }) => {
   const runId = "00000000-0000-4000-8000-000000000091";
@@ -7,7 +7,7 @@ test("running assistant transitions across model stage titles before the readabl
   const turn = { id: runId, input, output: "", citations: [], status: "running" };
 
   await page.route("**/api/v1/assistant/workspace?*", async (route) => {
-    const response = await route.fetch();
+    const response = await fetchFullBody(route);
     const workspace = await response.json();
     workspace.selectedConversation = { id: conversationId, title: input, updatedAt: new Date().toISOString(), status: "running" };
     workspace.conversations = [workspace.selectedConversation];

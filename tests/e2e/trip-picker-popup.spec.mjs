@@ -104,3 +104,24 @@ test("trip popup flips above only when the trigger is near the lower edge", asyn
   expect(bounds.popup.bottom).toBeLessThanOrEqual(bounds.trigger.top - 4);
   expect(bounds.popup.top).toBeGreaterThanOrEqual(0);
 });
+
+test("the trip picker keeps its button and focus while its list loads, and Escape cancels", async ({ page, request }) => {
+  const { trips } = await (await request.get("/api/trips")).json();
+  await gotoHealthy(page, `/?trip=${trips[0].slug}`);
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route("**/_next/static/**", async (route) => { await held; await route.continue(); });
+  const trigger = page.getByRole("combobox", { name: "Chọn chuyến đi" });
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Escape");
+  const loaded = page.waitForResponse((response) => response.url().includes("/_next/static/") && response.url().endsWith(".js"));
+  release();
+  await loaded;
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+});

@@ -3,7 +3,7 @@ import Footer from "./ui/Footer";
 import styles from "./InvitationDialog.module.css";
 import Button from "./ui/Button";
 
-import { signIn } from "next-auth/react";
+import { signIn } from "../lib/auth-client.mjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Dialog, { DialogTitle } from "./ui/Dialog";
 import {

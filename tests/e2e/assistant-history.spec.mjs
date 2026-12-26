@@ -1,4 +1,4 @@
-import { expect, gotoHealthy, test } from "./fixtures.mjs";
+import { expect, gotoHealthy, test, fetchFullBody } from "./fixtures.mjs";
 
 async function recordMotion(page) {
   await page.addInitScript(() => {
@@ -14,17 +14,17 @@ async function settle(page) {
 }
 
 for (const viewport of [{ width: 320, height: 760 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
-  test(`left history lists all trips and retains navigation at ${viewport.width}`, async ({ page }, testInfo) => {
+  test(`left history lists all trips and retains navigation at ${viewport.width}`, async ({ page, request }, testInfo) => {
     await page.setViewportSize(viewport);
     await recordMotion(page);
-    let trips;
+    const { trips } = await (await request.get("/api/trips")).json();
     const requests = [];
     await page.route("**/api/v1/assistant/workspace?*", async (route) => {
       const url = new URL(route.request().url());
       requests.push(url.searchParams.get("allTrips"));
       const fetchUrl = new URL(url); fetchUrl.searchParams.delete("conversation");
-      const response = await route.fetch({ url: fetchUrl.href });
-      const data = await response.json(); trips = data.trips;
+      const response = await fetchFullBody(route, { url: fetchUrl.href });
+      const data = await response.json();
       const conversations = trips.slice(0, 2).map((trip, i) => ({ id: `00000000-0000-4000-8000-00000000000${i + 1}`, title: `Hội thoại kiểm thử ${i + 1}`, tripSlug: trip.slug, tripTitle: trip.title, updatedAt: "2026-09-05T10:00:00Z", status: "completed" }));
       data.conversations = conversations; data.historyCursor = null;
       data.selectedConversation = conversations.find((item) => item.id === url.searchParams.get("conversation")) || null;
@@ -138,7 +138,7 @@ test("closing during a pending load stays closed and can immediately reopen", as
   const held = new Promise((resolve) => { release = resolve; });
   const requested = new Promise((resolve) => { started = resolve; });
   await page.route("**/api/v1/assistant/workspace?*", async (route) => {
-    const response = await route.fetch(); started(); await held;
+    const response = await fetchFullBody(route); started(); await held;
     await route.fulfill({ response }).catch(() => {});
   });
   await gotoHealthy(page, "/?chat=1");
