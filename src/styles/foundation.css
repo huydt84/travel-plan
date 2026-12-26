@@ -74,6 +74,16 @@ textarea,
 select {
   font: inherit;
 }
+/* iOS only: its native date and time controls add their padding to `width: 100%`
+   despite border-box, and run off the edge of the form. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"],
+  input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+}
 button,
 a {
   -webkit-tap-highlight-color: transparent;

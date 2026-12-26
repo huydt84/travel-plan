@@ -1,12 +1,14 @@
 "use client";
 
 import * as Primitive from "@radix-ui/react-dialog";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { useVisibleArea } from "./useVisibleArea";
 
 /**
  * Shared modal behavior; the feature owns its content, appearance and open state.
  * `children` is one ref-capable element (including a native form or section).
  * Pending operations can veto every dismissal without closing on submission.
+ * The overlay carries `--covered-top` and `--covered-bottom` for phone keyboards.
  */
 export default function Dialog({
   open = true,
@@ -20,9 +22,11 @@ export default function Dialog({
   ...contentProps
 }) {
   const returnFocusRef = useRef(null);
+  const [overlay, setOverlay] = useState(null);
+  useVisibleArea(overlay);
 
   const content = (
-    <Primitive.Overlay className={overlayClassName}>
+    <Primitive.Overlay ref={setOverlay} className={overlayClassName}>
       <Primitive.Content
         asChild
         aria-describedby={undefined}

@@ -31,6 +31,8 @@ The account disclosure retains link/button semantics and native Tab navigation. 
 
 Confirmation and invitation dialogs veto Escape/backdrop dismissal while pending. The contribution composer and discard prompt retain their existing dismissal policy. Async action errors leave confirmation content mounted for retry. Keep these policies explicit rather than relying on library defaults.
 
+Phone keyboards cover fixed elements without resizing them. `Dialog` therefore sets `--covered-top` and `--covered-bottom` on its overlay (`components/ui/useVisibleArea.js`). A dialog with a text field adds them to its overlay padding and scrolls inside `max-height: 100%`, as the display name and date shift dialogs do; `dialog-keyboard.spec.mjs` checks both.
+
 ## Verification and future changes
 
 Run `pnpm run lint`, `pnpm run test:unit`, `pnpm run test:e2e`, and `pnpm run build`. The responsive audit covers nine public/admin surfaces at 320×760, 1440×900, and 1920×1080. Feature tests cover expanded branches, schedule editing, permissions, draft restoration, and notification navigation.
