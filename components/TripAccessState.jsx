@@ -33,23 +33,14 @@ export default function TripAccessState({ state, viewer = null, localPersonaSwit
               </div>
             )}
           </div>
-          {signedOut ? (
+          {signedOut && (
             <aside className={styles.authPanel} aria-label={t("visibility.privateLabel")}>
-              <div className={styles.authHeading}>
-                <strong>AUTH</strong>
-                <span>{t("visibility.privateLabel")}</span>
-              </div>
               <p>{t("visibility.accessPrivacy")}</p>
               <div className={styles.actions}>
                 <button type="button" onClick={() => signIn("google", { redirectTo: "/" })}>
                   {t("common.loginGoogle")}
                 </button>
               </div>
-            </aside>
-          ) : (
-            <aside className={styles.signal} aria-label={t("visibility.privateLabel")}>
-              <strong>READY</strong>
-              <span>{t("visibility.privateLabel")}</span>
             </aside>
           )}
         </div>

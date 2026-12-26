@@ -17,7 +17,7 @@ export default function ExpenseDialog({ editor, payers, currency, busy, error, o
         <label><FormFieldLabel required>{t("expenses.payer")}</FormFieldLabel><select autoFocus value={values.payerEmail} onChange={(event) => setValues({ ...values, payerEmail: event.target.value })} required>
           {payers.map((payer) => <option key={payer.email} value={payer.email}>{payer.displayName}</option>)}
         </select></label>
-        <label><FormFieldLabel required>{t("expenses.amount")} · {currency}</FormFieldLabel><input type="number" inputMode="decimal" min={currency === "USD" ? "0.01" : "1"} step={currency === "USD" ? "0.01" : "1"} value={values.amount} onChange={(event) => setValues({ ...values, amount: event.target.value })} required /></label>
+        <label><FormFieldLabel required>{t("expenses.amount")} ({currency})</FormFieldLabel><input type="number" inputMode="decimal" min={currency === "USD" ? "0.01" : "1"} step={currency === "USD" ? "0.01" : "1"} value={values.amount} onChange={(event) => setValues({ ...values, amount: event.target.value })} required /></label>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <div className={styles.dialogActions}><Button type="button" variant="ghost" disabled={busy} onClick={onClose}>{t("common.cancel")}</Button><Button variant="primary" disabled={busy}>{busy ? t("common.saving") : t("common.save")}</Button></div>
       </form>

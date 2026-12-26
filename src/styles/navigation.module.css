@@ -45,8 +45,8 @@
   composes: trip-context from global;
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content max-content;
-  grid-template-areas: "label . ." "picker actions clock" "metadata . .";
-  grid-template-rows: auto 40px auto;
+  grid-template-areas: "picker actions clock" "metadata . .";
+  grid-template-rows: 40px auto;
   align-items: center;
   column-gap: 20px;
   row-gap: 5px;
@@ -64,14 +64,6 @@
   grid-area: picker;
   display: grid;
   min-width: 0;
-}
-.trip-picker-label {
-  grid-area: label;
-  align-self: end;
-  color: var(--green-dark);
-  font: 700 10px/1 var(--display);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
 }
 .trip-picker-control {
   composes: trip-picker-control from global;
@@ -471,8 +463,8 @@
   .application-actions { grid-area: app-actions; }
   .trip-context {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "label label" "picker picker" "actions actions" "metadata clock";
-    grid-template-rows: auto 44px auto auto;
+    grid-template-areas: "picker picker" "actions actions" "metadata clock";
+    grid-template-rows: 44px auto auto;
     padding: 9px 12px 12px;
   }
   .trip-picker-control { height: 44px; }

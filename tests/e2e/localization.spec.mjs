@@ -42,7 +42,7 @@ test.describe("localization", () => {
     await page.getByRole("button", { name: /Open notifications/ }).click();
     await expect(page.getByText("Your feedback: Reopened", { exact: true })).toBeVisible();
     await expect(page.getByText("Alex changed the status of your feedback.", { exact: true })).toBeVisible();
-    await expect(page.getByText("旅の記録 · 京都の散歩", { exact: true })).toBeVisible();
+    await expect(page.locator("small").filter({ hasText: "旅の記録" })).toHaveText("旅の記録 京都の散歩");
     await page.keyboard.press("Escape");
     await page.getByTestId("language-switcher").selectOption("ja");
     await page.getByRole("button", { name: /通知を開く/ }).click();

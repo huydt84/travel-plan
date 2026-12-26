@@ -163,7 +163,7 @@ test("expense menu keeps totals and CRUD usable from a collapsed module", async 
   await dialog.getByLabel(/Số tiền/).fill("125");
   await dialog.getByRole("button", { name: "Lưu thay đổi" }).click();
   await expect(section).toContainText(/125.*¥|¥.*125/);
-  await expect(section).toContainText("· 1");
+  await expect(section.locator('[class*="expenseRow"]')).toHaveCount(1);
   const more = section.getByRole("button", { name: /Thêm thao tác với Chi tiêu/ });
   await more.click();
   await page.getByRole("menuitem", { name: "Sửa" }).click();
@@ -180,7 +180,7 @@ test("expense menu keeps totals and CRUD usable from a collapsed module", async 
   await more.click();
   await page.getByRole("menuitem", { name: "Xóa" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Xóa" }).click();
-  await expect(section).toContainText("· 0");
+  await expect(section).not.toContainText("¥");
   await expect(section).toContainText("Chưa có khoản chi cho hoạt động này.");
   await expect(section.getByRole("button", { name: /Thu gọn chi tiêu của Matrix start/ })).toBeFocused();
   await section.getByRole("button", { name: "Thêm khoản chi cho Matrix start" }).click();
@@ -191,7 +191,6 @@ test("expense menu keeps totals and CRUD usable from a collapsed module", async 
   await dialog.getByLabel("Người chi").selectOption({ label: f.people.leader.name });
   await dialog.getByLabel(/Số tiền/).fill("123456789");
   await dialog.getByRole("button", { name: "Lưu thay đổi" }).click();
-  await expect(section).toContainText("· 2");
   await expect(section.locator('[class*="expenseRow"]')).toHaveCount(2);
   await f.sql`UPDATE users SET display_name='A very long payer description that must wrap within the expense row without moving its amount or action' WHERE email=${f.people.member.email}`;
   await page.reload();

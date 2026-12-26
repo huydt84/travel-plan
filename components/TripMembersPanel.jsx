@@ -25,7 +25,7 @@ export default function TripMembersPanel({ trip, access, onClose }) {
         {error && <p role="alert" className={styles.error}>{error}</p>}
         <div className={styles.list}>
           {members.map((member, index) => <div className={styles.row} key={`${member.displayName}-${index}`}>
-            <span>{String(index + 1).padStart(2, "0")}</span><i aria-hidden="true" />
+            <i aria-hidden="true" />
             <strong>{member.displayName}</strong><small>{member.role === "leader" ? t("visibility.leader") : t("visibility.member")}</small>
           </div>)}
         </div>

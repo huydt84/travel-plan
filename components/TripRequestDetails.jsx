@@ -26,7 +26,7 @@ export const formatRequestRange = (request, locale = "vi-VN") =>
     ? formatRequestDate(request.startDate, locale)
     : `${formatRequestDate(request.startDate, locale)} — ${formatRequestDate(request.endDate, locale)}`;
 
-export default function TripRequestDetails({ request, admin = false }) {
+export default function TripRequestDetails({ request }) {
   const { t, intlLocale } = useLocale();
   return (
     <div className={tripRequestsStyles["request-detail-body"]}>
@@ -68,7 +68,7 @@ export default function TripRequestDetails({ request, admin = false }) {
           <ol>
             {request.sources.map((source, index) => (
               <li key={`${source.url}-${index}`}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{index + 1}</span>
                 <a href={source.url} target="_blank" rel="noreferrer">
                   <b>{source.label || new URL(source.url).hostname}</b>
                   <small>{new URL(source.url).hostname}</small>
@@ -101,25 +101,6 @@ export default function TripRequestDetails({ request, admin = false }) {
         </div>
       )}
 
-      {admin && (
-        <dl className={tripRequestsStyles["request-audit"]}>
-          <div>
-            <dt>{t("requests.requester")}</dt>
-            <dd>
-              {request.requester.name}
-              <small>{request.requester.email}</small>
-            </dd>
-          </div>
-          <div>
-            <dt>{t("requests.requestId")}</dt>
-            <dd>#{request.id}</dd>
-          </div>
-          <div>
-            <dt>{t("requests.status")}</dt>
-            <dd>{t(`requests.status.${request.state}`)}</dd>
-          </div>
-        </dl>
-      )}
     </div>
   );
 }

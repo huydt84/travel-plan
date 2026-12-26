@@ -272,8 +272,7 @@ test("user management shows the current owner as recently active", async ({ page
   await gotoHealthy(page, "/admin/users");
 
   const ownerRow = page.getByRole("row").filter({ hasText: "local-admin@localhost.invalid" });
-  await expect(page.getByRole("columnheader", { name: "Hoạt động gần nhất" })).toBeVisible();
-  await expect(ownerRow.getByText("JST").last()).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Hoạt động gần nhất (JST)" })).toBeVisible();
 
   const lastActive = await ownerRow.locator("time").last().getAttribute("datetime");
   expect(Date.now() - new Date(lastActive).getTime()).toBeLessThan(6 * 60 * 1000);

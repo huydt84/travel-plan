@@ -29,7 +29,8 @@ for (const viewport of [
         await expect(page.getByRole("combobox", { name: "Chọn chuyến đi" })).toHaveAttribute("data-trip-slug", trip.slug);
         await expect(page.getByRole("region", { name: `Lịch trình chi tiết ${trip.date}`, exact: true })).toBeVisible();
         await expect(page.getByRole("heading", { name: `${trip.title} activity`, exact: true })).toBeVisible();
-        await expect(page.getByRole("navigation", { name: "Chọn ngày trong chuyến đi" }).getByRole("button")).toHaveAttribute("aria-current", "date");
+        // A one-day trip has no other day to choose.
+        await expect(page.getByRole("navigation", { name: "Chọn ngày trong chuyến đi" })).toHaveCount(0);
         await expect(page.getByRole("heading", { name: "Ngày này chưa có hoạt động", exact: true })).toHaveCount(0);
       };
       await assertTrip(trips[0]);

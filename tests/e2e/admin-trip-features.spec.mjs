@@ -34,8 +34,8 @@ test("admin manages picnic activities, optional details, source CRUD, and visibl
   try {
     expect((await request.post("/api/trips", { data: { slug, title: "Admin features", startDate: "2030-04-01", endDate: "2030-04-01", timezone: "Asia/Tokyo", location: "Kyoto" } })).status()).toBe(201);
     await gotoHealthy(page, `/admin/trips?trip=${slug}`);
-    await expect(page.locator(".trip-list-item.active code")).toHaveText(slug);
-    await expect(page.locator(".plan-summary .plan-slug")).toHaveText(slug);
+    await expect(page.locator(".trip-list-item.active")).toContainText("Admin features");
+    await expect(page.locator(".plan-summary")).toHaveAttribute("data-trip-slug", slug);
 
     await page.getByRole("button", { name: "Thêm hoạt động", exact: true }).click();
     const activityForm = page.locator(".schedule-create-editor");
@@ -74,7 +74,7 @@ test("admin manages picnic activities, optional details, source CRUD, and visibl
     sourceNumber = plan.sources.find((source) => source.title === sourceTitle)?.number;
     expect(sourceNumber).toBeTruthy();
     expect(plan.sources.find((source) => source.number === sourceNumber)?.kind).toBe("reference");
-    await expect(page.getByRole("heading", { name: "1 Nguồn tham khảo" })).toBeVisible();
+    await expect(page.locator(".admin-source-item")).toHaveCount(1);
     await gotoHealthy(page, `/?trip=${slug}`);
     await expect(page.getByRole("heading", { name: "Nguồn tham khảo" })).toBeVisible();
     await expect(page.getByRole("link", { name: new RegExp(sourceTitle) })).toHaveAttribute("href", `https://example.com/source-${runId}`);
@@ -88,7 +88,7 @@ test("admin manages picnic activities, optional details, source CRUD, and visibl
     await editSourceForm.getByLabel("URL").fill(`https://example.org/source-${runId}`);
     await editSourceForm.getByRole("button", { name: "Lưu nguồn" }).click();
     await expect(page.locator(".admin-source-item", { hasText: updatedSourceTitle })).toContainText("example.org");
-    await expect(page.getByRole("heading", { name: "1 Nguồn tham khảo" })).toBeVisible();
+    await expect(page.locator(".admin-source-item")).toHaveCount(1);
 
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator(".admin-source-item", { hasText: updatedSourceTitle }).getByRole("button", { name: "Xoá" }).click();
@@ -119,8 +119,8 @@ test("routes have a separate editor and derive their title from endpoints", asyn
     await expect(routeForm.getByLabel("Tiêu đề")).toHaveValue("");
     await routeForm.getByLabel("Google Maps URL").fill(`https://maps.app.goo.gl/route-${runId}`);
     await routeForm.getByRole("button", { name: "Thêm tuyến đường" }).click();
-    await expect(page.getByRole("heading", { name: "1 Tuyến đường" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "0 Nguồn tham khảo" })).toBeVisible();
+    await expect(page.locator(".admin-source-item")).toHaveCount(1);
+    await expect(page.locator(".admin-source-item")).toContainText("Khách sạn → Shirahama Beach");
 
     let plan = await (await request.get(`/api/trips/${slug}`)).json();
     const route = plan.sources.find((source) => source.kind === "route");

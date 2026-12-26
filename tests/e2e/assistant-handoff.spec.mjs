@@ -132,7 +132,7 @@ for(const [width,height] of [[320,760],[1440,900],[1920,1080]]) test(`owner hand
     await page.getByRole("button",{name:/Mở thông báo/}).click();
     const handoffNotification=page.locator(".notification-list button").filter({hasText:"Người thử bàn giao đã bàn giao cuộc trò chuyện cho bạn"});
     await expect(handoffNotification).toContainText("Chồng iu, giúp em nhé");
-    await expect(handoffNotification).toContainText("Trợ lý hành trình · Cần hỗ trợ");
+    await expect(handoffNotification).toContainText("Trợ lý hành trình Cần hỗ trợ");
     await page.screenshot({path:`.impeccable/review/handoff/${width}-notification.png`,fullPage:false});
     await handoffNotification.click();
     await expect(page).toHaveURL(new RegExp(`/admin/assistant/handoffs/${first.handoff.id}`));

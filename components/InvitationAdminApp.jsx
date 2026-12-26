@@ -121,12 +121,12 @@ export default function InvitationAdminApp({
         <Link
           href="/admin/invitations"
           aria-current={activeView === "requests" ? "page" : undefined}
-        >{t("invitationsExtra.permissionRequests")} <span>{pendingCount}</span>
+        >{t("invitationsExtra.permissionRequests")} {pendingCount > 0 && <span>{pendingCount}</span>}
         </Link>
         <Link
           href="/admin/invitations?view=history"
           aria-current={activeView === "history" ? "page" : undefined}
-        >{t("invitationsExtra.history")} <span>{initialHistory.length}</span>
+        >{t("invitationsExtra.history")}
         </Link>
       </nav>
 
@@ -141,7 +141,6 @@ export default function InvitationAdminApp({
               <p>{t("invitationsExtra.permissionHelp")}
               </p>
             </div>
-            <strong>{t("invitationsExtra.pendingCount", { count: pendingCount })}</strong>
           </div>
           <div className={invitationManagementStyles["permission-controls"]}>
             <label>{t("invitationsExtra.searchUser")}
@@ -165,7 +164,7 @@ export default function InvitationAdminApp({
               </select>
             </label>
             <p aria-live="polite">
-              {t("invitationsExtra.showing", { visible: visiblePermissions.length, total: permissions.length })}
+              {visiblePermissions.length < permissions.length && t("invitationsExtra.showing", { visible: visiblePermissions.length, total: permissions.length })}
             </p>
           </div>
           {error && (
@@ -330,9 +329,8 @@ export default function InvitationAdminApp({
           >
             <div>
               <h2 id="invitation-history-title">{t("invitationsExtra.history")}</h2>
-              <p>{t("invitationsExtra.historyHelp")}</p>
+              {initialHistory.length >= 200 && <p>{t("invitationsExtra.historyHelp")}</p>}
             </div>
-            <strong>{t("invitationsExtra.attemptCount", { count: initialHistory.length })}</strong>
           </div>
           <div
             className={
@@ -358,7 +356,7 @@ export default function InvitationAdminApp({
               </select>
             </label>
             <p>
-              {t("invitationsExtra.showing", { visible: visibleHistory.length, total: initialHistory.length })}
+              {visibleHistory.length < initialHistory.length && t("invitationsExtra.showing", { visible: visibleHistory.length, total: initialHistory.length })}
             </p>
           </div>
           {visibleHistory.length ? (

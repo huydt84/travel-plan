@@ -5,6 +5,7 @@ import { requestJson as api } from "../../lib/request-json.mjs";
 import { useLocale } from "../LocaleProvider";
 import { ConfirmDialog, ExpenseDialog } from "../on-demand-dialogs";
 import { ActionIcon } from "../Icons";
+import MetaList from "../ui/MetaList";
 import styles from "../../src/styles/expenses.module.css";
 
 const money = (amount, currency, locale) => new Intl.NumberFormat(locale, {
@@ -60,15 +61,15 @@ export function ExpenseSummary({ ledger, placement = "default" }) {
     ? `${styles.summary} ${styles.adminSummary}`
     : styles.summary;
   return <section className={summaryClassName} aria-labelledby="expense-summary-title">
-    <header><div><h2 id="expense-summary-title">{t("expenses.summary")}</h2><p>{currency} · {t("expenses.people", { count: summary.participantCount })}</p></div></header>
+    <header><div><h2 id="expense-summary-title">{t("expenses.summary")}</h2></div></header>
     <div className={styles.totals}>
       <div><span>{t("expenses.total")}</span><strong>{money(summary.totalAmount, currency, intlLocale)}</strong></div>
       <div><span>{t("expenses.average")}</span><strong>{money(summary.averageAmount, currency, intlLocale)}</strong></div>
     </div>
     <ol className={styles.people}>
       {summary.members.map((member, index) => <li key={member.email || `${member.displayName}-${index}`}>
-        <div><strong>{member.displayName}</strong><span>{member.role === "leader" ? "Leader" : "Member"}</span></div>
-        <div><strong>{money(member.totalAmount, currency, intlLocale)}</strong><span data-comparison={member.comparison}>{member.comparison === "equal" ? t("expenses.equal") : `${money(member.differenceAmount.replace("-", ""), currency, intlLocale)} ${t(`expenses.${member.comparison}`)}`}</span></div>
+        <div><strong>{member.displayName}</strong></div>
+        <div><strong>{money(member.totalAmount, currency, intlLocale)}</strong>{member.comparison !== "equal" && <span data-comparison={member.comparison}>{`${money(member.differenceAmount.replace("-", ""), currency, intlLocale)} ${t(`expenses.${member.comparison}`)}`}</span>}</div>
       </li>)}
     </ol>
   </section>;
@@ -113,7 +114,7 @@ export function ActivityExpenses({ activity, ledger, defaultOpen = false, placem
       <button ref={toggleRef} className={styles.activityToggle} type="button" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((value) => !value)} aria-label={t(open ? "expenses.closeFor" : "expenses.openFor", { title: activity.title })}>
         <ActionIcon name="down" />
         <span id={headingId} className={styles.activityLabel}>{t("expenses.title")}</span>
-        <span className={styles.activityMeta}>{t("expenses.activityTotal", { amount: money(total, currency, intlLocale) })} · {new Intl.NumberFormat(intlLocale).format(expenses.length)}</span>
+        {expenses.length > 0 && <span className={styles.activityMeta}>{t("expenses.activityTotal", { amount: money(total, currency, intlLocale) })}</span>}
       </button>
       {canManage && <button className={styles.addExpense} type="button" onClick={startCreate} aria-label={t("expenses.addFor", { title: activity.title })}>
         <ActionIcon name="add" /><span>{t("expenses.add")}</span>
@@ -122,7 +123,7 @@ export function ActivityExpenses({ activity, ledger, defaultOpen = false, placem
     <div className={styles.activityBody} id={bodyId} data-empty={!expenses.length} hidden={!open}>
       {!expenses.length && <p className={styles.empty}>{t("expenses.empty")}</p>}
       {expenses.map((expense) => <article className={styles.expenseRow} key={expense.id}>
-        <div className={styles.expenseDetails}><span className={styles.expenseName}>{expense.payer.displayName}</span><small>{t("expenses.recordedBy", { name: expense.createdBy.displayName })} · <time dateTime={expense.createdAt}>{new Intl.DateTimeFormat(intlLocale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(expense.createdAt))}</time></small></div>
+        <div className={styles.expenseDetails}><span className={styles.expenseName}>{expense.payer.displayName}</span><small><MetaList>{t("expenses.recordedBy", { name: expense.createdBy.displayName })}<time dateTime={expense.createdAt}>{new Intl.DateTimeFormat(intlLocale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(expense.createdAt))}</time></MetaList></small></div>
         <strong className={styles.expenseAmount}>{money(expense.amount, currency, intlLocale)}</strong>
         {canManage && <ExpenseActions expense={expense} onEdit={(trigger) => { setError(""); dialogTriggerRef.current = trigger; setEditor({ expenseId: expense.id, payerEmail: expense.payer.email, amount: expense.amount }); }} onDelete={(trigger) => { setError(""); dialogTriggerRef.current = trigger; setDeleting(expense); }} />}
       </article>)}
@@ -137,7 +138,7 @@ export function ActivityExpenses({ activity, ledger, defaultOpen = false, placem
         finally { setBusy(false); }
       }} />}
     {deleting && <ConfirmDialog title={t("expenses.deleteTitle")} description={t("expenses.deleteDescription", { name: deleting.payer.displayName, amount: money(deleting.amount, currency, intlLocale) })}
-      preview={`${deleting.payer.displayName} · ${money(deleting.amount, currency, intlLocale)}`} confirmLabel={t("common.delete")} pendingLabel={t("common.loading")} pending={busy} error={error}
+      preview={`${deleting.payer.displayName}: ${money(deleting.amount, currency, intlLocale)}`} confirmLabel={t("common.delete")} pendingLabel={t("common.loading")} pending={busy} error={error}
       onCancel={() => { if (!busy) { setDeleting(null); setError(""); restoreDialogFocus(); } }} onConfirm={async () => {
         setBusy(true); setError("");
         try { await ledger.remove(deleting.id); setDeleting(null); setNotice(t("expenses.deleted")); restoreDialogFocus(); }

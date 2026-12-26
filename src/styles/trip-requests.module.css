@@ -15,51 +15,17 @@
   border-bottom: 2px solid var(--navy);
 }
 .request-header h1 {
-  max-width: 12ch;
   margin: 8px 0 0;
   font: 700 clamp(48px, 6vw, 76px) / 0.88 var(--display);
   letter-spacing: -0.025em;
   text-transform: uppercase;
   text-wrap: balance;
 }
-.request-header p {
-  max-width: 68ch;
-  margin: 12px 0 0;
-  color: var(--navy-soft);
-  font-size: 12px;
-  line-height: 1.55;
-}
 .request-header-tools {
   composes: request-header-tools from global;
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.request-status-band {
-  composes: request-status-band from global;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 2px solid var(--navy);
-  border-top: 0;
-  background: var(--paper-bright);
-}
-.request-status-band span {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 16px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.request-status-band span + span {
-  border-left: 1px solid var(--navy);
-}
-.request-status-band strong {
-  color: var(--green-dark);
-  font: 700 25px/0.9 var(--display);
 }
 .request-shell > :global(.admin-alert),
 .request-shell > :global(.admin-notice) {
@@ -88,7 +54,7 @@
   display: grid;
   margin-top: 14px;
 }
-.request-rail-list::before {
+.request-rail-list:has(> button)::before {
   content: "";
   position: absolute;
   top: 18px;
@@ -167,9 +133,8 @@
 }
 .request-empty-rail {
   composes: request-empty-rail from global;
-  position: relative;
   margin: 0;
-  padding: 18px 8px 18px 38px;
+  padding: 18px 0;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.55;
@@ -467,36 +432,6 @@
 .request-fulfillment :global(.action-icon) {
   width: 16px;
 }
-.request-audit {
-  composes: request-audit from global;
-  display: grid;
-  grid-template-columns: 1.2fr 0.6fr 0.7fr;
-  margin: 32px 0 0;
-  border: 1px solid var(--navy);
-}
-.request-audit div {
-  padding: 12px 14px;
-}
-.request-audit div + div {
-  border-left: 1px solid var(--navy);
-}
-.request-audit dt {
-  color: var(--muted);
-  font-size: 8px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.request-audit dd {
-  margin: 6px 0 0;
-  overflow-wrap: anywhere;
-  font: 600 18px/1.05 var(--display);
-}
-.request-audit dd small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font: 400 8px/1.4 var(--body);
-}
 .request-stage-empty {
   composes: request-stage-empty from global;
   display: grid;
@@ -526,14 +461,8 @@
   padding: clamp(22px, 4vw, 38px);
   border-bottom: 2px solid var(--navy);
 }
-.request-editor > header span {
-  color: var(--green-dark);
-  font-size: 8px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
 .request-editor > header h2 {
-  margin: 7px 0 0;
+  margin: 0;
   font: 700 clamp(39px, 5vw, 58px) / 0.9 var(--display);
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -589,12 +518,16 @@
   border-bottom: 1px solid var(--navy);
 }
 .request-repeatable legend {
+  float: left;
+  width: 100%;
   padding: 0;
   font: 600 25px/1 var(--display);
   text-transform: uppercase;
 }
 .request-repeatable > p {
-  margin: 7px 0 15px;
+  clear: both;
+  margin: 0 0 15px;
+  padding-top: 7px;
   color: var(--muted);
   font-size: 10px;
 }
@@ -964,14 +897,6 @@
   .request-header-tools :global(.viewer-menu-trigger) {
     width: 44px;
   }
-  .request-status-band span {
-    display: grid;
-    justify-items: center;
-    gap: 3px;
-    padding: 10px 5px;
-    font-size: 8px;
-    text-align: center;
-  }
   .request-workspace {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 10px;
@@ -988,7 +913,7 @@
     scrollbar-color: var(--green) var(--paper-deep);
     scrollbar-width: thin;
   }
-  .request-rail-list::before {
+  .request-rail-list:has(> button)::before {
     top: 14px;
     right: 14px;
     bottom: auto;
@@ -1055,13 +980,6 @@
   .request-fulfillment a {
     justify-content: center;
     min-height: 44px;
-  }
-  .request-audit {
-    grid-template-columns: 1fr;
-  }
-  .request-audit div + div {
-    border-top: 1px solid var(--navy);
-    border-left: 0;
   }
   .request-stage-empty {
     min-height: 470px;

@@ -15,7 +15,7 @@ import {
 } from "./on-demand-dialogs";
 import { useScheduleDraft } from "./admin/useScheduleDraft";
 import Button from "./ui/Button";
-import Footer from "./ui/Footer";
+import MetaList from "./ui/MetaList";
 import Link from "next/link";
 import { signIn } from "../lib/auth-client.mjs";
 import { useRouter } from "next/navigation";
@@ -724,7 +724,7 @@ export default function TripTracker({
       </header>
       <section className={navigationStyles["trip-context"]} aria-label={t("nav.selectTrip")}>
         <div className={navigationStyles["trip-picker-group"]}>
-          <label className={navigationStyles["trip-picker-label"]} htmlFor="trip-picker-select">{t("nav.selectTrip")}</label>
+          <label className="sr-only" htmlFor="trip-picker-select">{t("nav.selectTrip")}</label>
           <div className={navigationStyles["trip-picker"]}>
             <TripSelect
               trips={trips}
@@ -748,7 +748,7 @@ export default function TripTracker({
           </div>
         </div>
         <div className={navigationStyles["trip-metadata"]}>
-          <small>{tripDateLabel} · {data.trip.location}</small>
+          <small><MetaList>{tripDateLabel}{data.trip.location}</MetaList></small>
         </div>
           <div
             className={trackerStyles["live-clock"]}
@@ -851,7 +851,7 @@ export default function TripTracker({
             <div className={contributionsStyles["source-entry"]} key={source.number}>
             <a className={contributionsStyles["source-card"]} href={source.url} target="_blank" rel="noreferrer">
               <span className={contributionsStyles["source-number"]}>
-                {String(source.number).padStart(2, "0")}
+                {source.number}
               </span>
               <span>
                 <strong>{source.title}</strong>
@@ -878,11 +878,6 @@ export default function TripTracker({
           </div>
         </section>;
       })}
-      <Footer>
-        <span>{tripTitle}</span>
-        <span>{t("trackerExtra.footer")}</span>
-      </Footer>
-
       {contributionDialogs}
       {discardDialog}
       {sourceEditor && (
@@ -1000,7 +995,7 @@ export default function TripTracker({
           : t("tracker.day", { number: tripDays.indexOf(selectedDay) + 1 });
     title = state.current.title;
     detail = state.current.detail;
-    range = `${state.current.start} — ${state.current.endDate !== state.current.startDate ? `${formatDateLabel(state.current.endDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)} · ` : ""}${state.current.displayEnd || state.current.end}`;
+    range = `${state.current.start} — ${state.current.endDate !== state.current.startDate ? `${formatDateLabel(state.current.endDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)}, ` : ""}${state.current.displayEnd || state.current.end}`;
   } else if (state.mode === "before") {
     countdown = formatDuration(state.current.startAt - now, t);
     status = t("tracker.status.before");
@@ -1011,9 +1006,7 @@ export default function TripTracker({
     countdownLabel = t("tracker.untilDeparture");
   } else if (state.mode === "after") {
     status = t("tracker.status.after");
-    kicker = t("tracker.tripComplete");
     title = t("tracker.tripCompleted");
-    detail = t("tracker.activitiesPassed", { count: itinerary.length });
     range = t("tracker.completedAt", { time: state.anchor.end });
   } else {
     const item = state.current;
@@ -1029,7 +1022,7 @@ export default function TripTracker({
     kicker = state.mode === "gap" ? t("tracker.nextActivity") : t("tracker.current");
     title = item.title;
     detail = item.detail;
-    range = `${item.start} — ${item.endDate !== item.startDate ? `${formatDateLabel(item.endDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)} · ` : ""}${item.displayEnd || item.end}`;
+    range = `${item.start} — ${item.endDate !== item.startDate ? `${formatDateLabel(item.endDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)}, ` : ""}${item.displayEnd || item.end}`;
     countdownLabel = state.mode === "gap" ? t("tracker.untilActivity") : t("tracker.remaining");
   }
 
@@ -1038,7 +1031,7 @@ export default function TripTracker({
       ? t("tracker.preparation")
       : selectedDay === POST_TRIP_SECTION
         ? t("tracker.postTrip")
-        : `${t("tracker.day", { number: tripDays.indexOf(selectedDay) + 1 })} · ${formatDateLabel(selectedDay, data.trip.timezone, { weekday: "long", day: "2-digit", month: "2-digit" }, intlLocale)}`
+        : `${t("tracker.day", { number: tripDays.indexOf(selectedDay) + 1 })}, ${formatDateLabel(selectedDay, data.trip.timezone, { weekday: "long", day: "2-digit", month: "2-digit" }, intlLocale)}`
     : formatScheduleHeading(
         data.trip.startDate,
         data.trip.timezone,
@@ -1149,7 +1142,7 @@ export default function TripTracker({
     <main className="shell" data-trip-mode={state.mode}>
       {tripHeader}
 
-      <nav
+      {scheduleSections.length > 1 && <nav
         className={trackerStyles["trip-day-selector"]}
         aria-label={t("tracker.chooseDay")}
         ref={daySelectorRef}
@@ -1171,7 +1164,7 @@ export default function TripTracker({
             </button>
           );
         })}
-      </nav>
+      </nav>}
 
       {!selectedItinerary.length && (
         <section className={trackerStyles["empty-trip-day"]} aria-live="polite">
@@ -1231,12 +1224,11 @@ export default function TripTracker({
                       <span className={trackerStyles["route-stop-copy"]}>
                         <strong>{item.title}</strong>
                         <small>
-                          {item.branchLabel
-                            ? `${translateActivityType(locale, item.type)} · ${item.branchLabel}`
-                            : translateActivityType(locale, item.type)}
-                          {branchGroup
-                            ? ` · ${t("trackerExtra.options", { count: branchGroup.branches.length })}`
-                            : ""}
+                          <MetaList>
+                            {translateActivityType(locale, item.type)}
+                            {item.branchLabel}
+                            {branchGroup && t("trackerExtra.options", { count: branchGroup.branches.length })}
+                          </MetaList>
                         </small>
                       </span>
                     </a>
@@ -1255,7 +1247,7 @@ export default function TripTracker({
               data-mode={state.mode}
             >
               <div className={trackerStyles["station-status"]}>
-                <span>{kicker}</span>
+                {kicker && <span>{kicker}</span>}
                 <strong>{status}</strong>
               </div>
               <div className={trackerStyles["station-main"]}>
@@ -1310,13 +1302,6 @@ export default function TripTracker({
                 >
                           {viewer ? stationSuggestionLabel : t("tracker.loginToComment")}
                 </button>
-                <span>
-                  {
-                    (suggestionsByActivity.get(stationSuggestionKey) || [])
-                      .length
-                  }{" "}
-                  {t("trackerExtra.notes")}
-                </span>
               </div>
               <SuggestionList
                 suggestions={
@@ -1340,27 +1325,16 @@ export default function TripTracker({
                 <TypeIcon type={stationNext.type} />
                 <strong>{stationNext.title}</strong>
                 <small>
-                  {stationNext.startDate !== selectedDay
-                    ? `${formatDateLabel(stationNext.startDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)} · `
-                    : ""}
-                  {stationNext.start} ·{" "}
-                  {stationNext.branchLabel || translateActivityType(locale, stationNext.type)}
+                  <MetaList>
+                    {stationNext.startDate !== selectedDay && formatDateLabel(stationNext.startDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)}
+                    {stationNext.start}
+                    {stationNext.branchLabel || translateActivityType(locale, stationNext.type)}
+                  </MetaList>
                 </small>
                 <ActionIcon name="right" />
               </a>
             )}
 
-            <div className={trackerStyles["station-legend"]}>
-              <span>
-                <i className={`${trackerStyles["legend-line"]} active`} /> {t("trackerExtra.current")}
-              </span>
-              <span>
-                <i className={`${trackerStyles["legend-line"]} next`} /> {t("common.next")}
-              </span>
-              <span>
-                <i className={`${trackerStyles["legend-line"]} done`} /> {t("trackerExtra.passed")}
-              </span>
-            </div>
           </div>
         </section>
       )}
@@ -1395,16 +1369,17 @@ export default function TripTracker({
                     <span>
                       <strong>{item.title}</strong>
                       <small>
-                        {item.branchLabel
-                          ? `${translateActivityType(locale, item.type)} · ${item.branchLabel}`
-                          : translateActivityType(locale, item.type)}
+                        <MetaList>
+                          {translateActivityType(locale, item.type)}
+                          {item.branchLabel}
+                        </MetaList>
                       </small>
                     </span>
                   </a>
                   {isFocused && (
                     <section className={trackerStyles["mobile-active-foldout"]}>
                       <div className={trackerStyles["mobile-foldout-status"]}>
-                        <span>{kicker}</span>
+                        {kicker && <span>{kicker}</span>}
                         <strong>{status}</strong>
                       </div>
                       <div className={trackerStyles["mobile-foldout-title"]}>
@@ -1451,15 +1426,12 @@ export default function TripTracker({
                             ? stationSuggestionLabel
                             : t("tracker.loginToComment")}
                         </button>
-                        <span>
-                          {
-                            (
-                              suggestionsByActivity.get(stationSuggestionKey) ||
-                              []
-                            ).length
-                          }{" "}
-                          {t("trackerExtra.notes")}
-                        </span>
+                        {suggestionsByActivity.get(stationSuggestionKey)?.length > 0 && (
+                          <span>
+                            {suggestionsByActivity.get(stationSuggestionKey).length}{" "}
+                            {t("trackerExtra.notes")}
+                          </span>
+                        )}
                       </div>
                       {stationNext && (
                         <a
@@ -1471,14 +1443,12 @@ export default function TripTracker({
                           }}
                         >
                           <span>
-                            {t("common.next")} ·{" "}
-                            {stationNext.startDate !== selectedDay
-                              ? `${formatDateLabel(stationNext.startDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)} · `
-                              : ""}
-                            {stationNext.start}
-                            {stationNext.branchLabel
-                              ? ` · ${stationNext.branchLabel}`
-                              : ""}
+                            <MetaList>
+                              {t("common.next")}
+                              {stationNext.startDate !== selectedDay && formatDateLabel(stationNext.startDate, data.trip.timezone, { weekday: "short", day: "2-digit", month: "2-digit" }, intlLocale)}
+                              {stationNext.start}
+                              {stationNext.branchLabel}
+                            </MetaList>
                           </span>
                           <strong>{stationNext.title}</strong>
                           <ActionIcon name="right" />
@@ -1505,7 +1475,7 @@ export default function TripTracker({
           </span>
           {resolvedState.next && (
             <span>
-              <small>{t("common.next")} · {resolvedState.next.start}</small>
+              <small><MetaList>{t("common.next")}{resolvedState.next.start}</MetaList></small>
               <strong>{resolvedState.next.title}</strong>
             </span>
           )}
@@ -1626,8 +1596,12 @@ export default function TripTracker({
                     <div className={trackerStyles["timeline-card-head"]}>
                       <span className={trackerStyles["type-label"]}>
                         <TypeIcon type={item.type} />
-                        {translateActivityType(locale, item.type)}
-                        {item.branchLabel ? ` · ${item.branchLabel}` : ""}
+                        <span>
+                          <MetaList>
+                            {translateActivityType(locale, item.type)}
+                            {item.branchLabel}
+                          </MetaList>
+                        </span>
                       </span>
                       <div className={trackerStyles["timeline-card-controls"]}>
                         <span className={trackerStyles["done-label"]}>
@@ -1815,8 +1789,10 @@ function BranchJunction({
         />
         <span>
           <small>
-            {startsTrip ? t("trackerExtra.startJunction") : t("trackerExtra.junction")} ·{" "}
-            {t("trackerExtra.options", { count: group.branches.length })}
+            <MetaList>
+              {startsTrip ? t("trackerExtra.startJunction") : t("trackerExtra.junction")}
+              {t("trackerExtra.options", { count: group.branches.length })}
+            </MetaList>
           </small>
           <strong id={`public-branch-${group.id}`}>{group.title}</strong>
           <em>{t("trackerExtra.usingLabel", { label: selected.label })}</em>
@@ -1844,8 +1820,10 @@ function BranchJunction({
                     }}
                   >
                     <span>
-                      {isSelected ? t("trackerExtra.using") : t("trackerExtra.backup")}
-                      {branch.isDefault ? ` · ${t("trackerExtra.default")}` : ""}
+                      <MetaList>
+                        {isSelected ? t("trackerExtra.using") : t("trackerExtra.backup")}
+                        {branch.isDefault && t("trackerExtra.default")}
+                      </MetaList>
                     </span>
                     <strong>{branch.label}</strong>
                     <small>{branch.condition}</small>

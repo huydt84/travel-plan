@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { ActionIcon } from "./Icons";
+import MetaList from "./ui/MetaList";
 import { useLocale } from "./LocaleProvider";
 import Dialog, { DialogTitle } from "./ui/Dialog";
 import Footer from "./ui/Footer";
@@ -170,7 +171,7 @@ export default function NotificationPanel({
                 const target = notification.handoff
                   ? notification.handoff.title
                   : notification.request
-                  ? notification.request.places.join(" · ")
+                  ? notification.request.places.join(", ")
                   : notification.membership
                   ? t("visibility.members")
                   : notification.contribution.activityTitle ||
@@ -209,7 +210,7 @@ export default function NotificationPanel({
                           {copy.detail}
                         </span>
                         <small>
-                          {area} · {target}
+                          <MetaList>{area}{target}</MetaList>
                         </small>
                       </span>
                       <ActionIcon name="right" />
