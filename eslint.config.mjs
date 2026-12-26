@@ -6,6 +6,7 @@ export default defineConfig([
   { rules: { "no-undef": "error" } },
   globalIgnores([
     ".next/**",
+    ".claude/**",
     "app/.well-known/workflow/**",
     ".workflow-data/**",
     ".next-playwright/**",

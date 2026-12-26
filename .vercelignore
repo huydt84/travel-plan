@@ -13,3 +13,5 @@ node_modules
 .impeccable
 playwright-report
 test-results
+.claude
+CLAUDE.local.md

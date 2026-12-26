@@ -21,6 +21,11 @@ test-results
 .DS_Store
 .impeccable
 
+# Claude Code personal settings and session worktrees
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
 # Generated Workflow runtime and local execution state
 app/.well-known/workflow/
 .workflow-data/
