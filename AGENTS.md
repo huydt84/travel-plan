@@ -10,9 +10,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Trip schedule updates
 
-- When the user asks Codex to add or replace a trip schedule, convert their natural-language text, table, or image into the format in `examples/trip-import.example.json`.
+- When the user asks the agent to add or replace a trip schedule, convert their natural-language text, table, or image into the format in `examples/trip-import.example.json`.
 - Keep a schedule item's optional `key` stable across later edits. If omitted, the importer derives it from the title.
-- Run `pnpm run trip:import <file>` first and review the preview. Run the same command with `--apply` only when the user has asked to make the schedule change.
+- Run `bun run trip:import <file>` first and review the preview. Run the same command with `--apply` only when the user has asked to make the schedule change.
 - The importer reads `.env`, validates all fields and citation references, and commits the whole import in one Neon transaction. Do not read or print secret values.
 - Schedule data changes in Neon appear on the live site without a Vercel redeploy only when the deployed code already supports the changed data shape and presentation.
 
@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - In the final response, distinguish what changed in the database, what changed in the local code, and what is actually visible on the production website. Never describe a database-only classification as a completed user-visible UI change.
 - A new data type, label, or UI behavior requires deployment before it can appear on production. State clearly when that deployment has not happened, even if the database migration has already run.
-- Say “verified on production” only after checking the deployed behavior. If the user reports that they deployed it, acknowledge that separately from any verification Codex performed.
+- Say “verified on production” only after checking the deployed behavior. If the user reports that they deployed it, acknowledge that separately from any verification the agent performed.
 - For mixed database-and-code changes, summarize the remaining deployment or verification step explicitly instead of saying only that the change is done.
 
 ## Environment file safety
@@ -33,24 +33,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Package management
 
-- Use pnpm 11.25.0 for all project commands; use `pnpm exec` for installed tools and `pnpm dlx` for one-off tools. Do not use raw npm or npx.
-- Install with `pnpm install --frozen-lockfile`. Keep the pinned package manager, `pnpm-lock.yaml`, and `pnpm-workspace.yaml` security settings in sync. Review dependency scripts before granting narrowly scoped build permissions; never disable protections just to make installation succeed.
+- Use Bun 1.4.4 for package management and all project commands: `bun run <script>`, `bun run --no-install <installed-tool>`, and `bunx <tool>@<version>` for explicitly requested one-off tools. Do not use pnpm, npm, or npx. If Bun is missing from PATH, check `/opt/homebrew/bin/bun` and `~/.bun/bin/bun` and use the available executable.
+- Install with `bun install --frozen-lockfile`. Keep `packageManager`, `engines.bun`, `bun.lock`, and `bunfig.toml` in sync. Commit only the Bun lockfile. Preserve the one-day release delay, disabled automatic installs, `ignoreScripts = true`, and empty `trustedDependencies`; review dependency scripts before changing permissions. See `docs/deployment-toolchain.md` for security differences from pnpm.
+- Use `bun run test` for the repository test pipeline; `bun test` invokes a different test runner. Keep Node.js 22.13+ as the application/script runtime; do not add `--bun` to commands.
 
 ## Local development
 
 - Run project commands directly from the repository. Do not introduce sandbox-specific cache paths, socket allowlists, temporary project copies, or escalation steps.
-- Codex may start `pnpm run dev` in a persistent session, inspect the exact process listening on port 3000, stop a confirmed travel-plan process, and restart it after changes.
+- The agent may start `bun run dev` in a persistent session, inspect the exact process listening on port 3000, stop a confirmed travel-plan process, and restart it after changes.
 - Test the local app at `http://127.0.0.1:3000`. Keep the development server running while using the in-app Browser, and rely on Fast Refresh or reload the page after changes.
-- Manage the isolated Rancher database with `pnpm run db:up:local`, `pnpm run db:migrate:local`, and `pnpm run db:down:local`.
+- Manage the isolated Rancher database with `bun run db:up:local`, `bun run db:migrate:local`, and `bun run db:down:local`.
 
 ## Resource and memory hygiene
 
-- Start development through `pnpm run dev` or `pnpm run dev:admin`; do not bypass the repository wrapper with raw `next dev`. The wrapper disables Next telemetry and removes only orphaned telemetry/esbuild processes scoped to this checkout before and after the server runs.
+- Start development through `bun run dev` or `bun run dev:admin`; do not bypass the repository wrapper with raw `next dev`. The wrapper disables Next telemetry and removes only orphaned telemetry/esbuild processes scoped to this checkout before and after the server runs.
 - Keep the wrapper's 3 GiB development old-space limit and the memory-oriented Next.js settings unless a measured workload proves they are insufficient. Override the heap through an explicit `NODE_OPTIONS=--max-old-space-size=...` only for that run, record the reason and before/after measurements, and do not raise the repository default to mask a leak.
 - Before starting a server, inspect port 3000 and reuse the confirmed travel-plan process when possible. Do not launch overlapping dev servers for independent checks.
-- At the end of work, stop every development or Playwright process started by Codex, run `pnpm run dev:cleanup`, and verify that this checkout has no `detached-flush` process, no orphaned esbuild service, and no listener on test-only ports. Never use broad process-name kills; resolve the project path, parent process, and listening port first.
+- At the end of work, stop every development or Playwright process started by the agent, run `bun run dev:cleanup`, and verify that this checkout has no `detached-flush` process, no orphaned esbuild service, and no listener on test-only ports. Never use broad process-name kills; resolve the project path, parent process, and listening port first.
 - Reuse one browser session for browser verification and close surplus pages, contexts, and test runners after the batched pass. Keep Playwright at the configured single worker unless a measured test requirement justifies a temporary increase.
-- Start Rancher and the local database only for work that needs them. When Codex started the database and no further local database work remains, use `pnpm run db:down:local`; before stopping Rancher itself, verify that no unrelated containers are running.
+- Start Rancher and the local database only for work that needs them. When the agent started the database and no further local database work remains, use `bun run db:down:local`; before stopping Rancher itself, verify that no unrelated containers are running.
 - For builds, full E2E runs, or performance investigations, record project-scoped process counts and resident memory before and after. Treat monotonic growth or repeated Node/esbuild pairs as a failed run that must be diagnosed and cleaned up, not as expected framework overhead.
 
 ## Engineering decision quality
@@ -69,22 +70,22 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Vercel deployment
 
-Use this runbook for a production deploy from Codex desktop.
+Use this runbook for a production deploy from an agent session.
 
 1. Run the normal checks in the repository:
 
    ```sh
-   rtk pnpm test
-   rtk pnpm run build
+   bun run test
+   bun run build
    ```
 
 2. Deploy the linked project directly with the Vercel CLI:
 
    ```sh
-   rtk pnpm run deploy:prod
+   bun run deploy:prod
    ```
 
-   Do not inspect or print environment values. If authentication has expired, ask the user to complete `pnpm exec vercel login` once, then retry the deploy.
+   Do not inspect or print environment values. If authentication has expired, ask the user to complete `bun run --no-install vercel login` once, then retry the deploy.
 
 3. Smoke-check the production alias and expected admin hierarchy:
 
@@ -97,4 +98,4 @@ Use this runbook for a production deploy from Codex desktop.
 
    `/` should be `200`, `/admin` should be `404`, and the trips/users routes should be `200`.
 
-The authorized production command syncs environment configuration, applies pending migrations, then deploys using the locked Vercel CLI. Review pending migrations before running it. Use `pnpm exec vercel --prod --yes` only when intentionally deploying without environment sync or migrations. Schedule data changes in Neon do not require a Vercel redeploy.
+The authorized production command syncs environment configuration, applies pending migrations, then deploys using the locked Vercel CLI. Review pending migrations before running it. Use `bun run --no-install vercel --prod --yes` only when intentionally deploying without environment sync or migrations. Schedule data changes in Neon do not require a Vercel redeploy.

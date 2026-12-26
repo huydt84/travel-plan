@@ -11,8 +11,8 @@ for (const name of variableNames) {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is missing from the process environment.`);
   const child = spawn(
-    "pnpm",
-    ["exec", "vercel", "env", "add", name, "production,preview", "--force", "--sensitive", "--yes"],
+    "bun",
+    ["run", "--no-install", "vercel", "env", "add", name, "production,preview", "--force", "--sensitive", "--yes"],
     { stdio: ["pipe", "inherit", "inherit"] },
   );
   child.stdin.end(value);

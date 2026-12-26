@@ -31,13 +31,13 @@ export function runDevServer({
 } = {}) {
   cleanupStaleDevProcesses({ projectDir });
 
-  // pnpm forwards flags without `--`, but accepting it avoids treating the
+  // Bun forwards flags without `--`, but accepting it avoids treating the
   // separator as a Next.js project directory when developers use npm syntax.
   const nextArgs = args[0] === "--" ? args.slice(1) : args;
 
   const nextCli = join(projectDir, "node_modules", "next", "dist", "bin", "next");
   if (!existsSync(nextCli)) {
-    throw new Error("Next.js is not installed. Run pnpm install --frozen-lockfile first.");
+    throw new Error("Next.js is not installed. Run bun install --frozen-lockfile first.");
   }
 
   const child = spawn(process.execPath, [nextCli, "dev", ...nextArgs], {

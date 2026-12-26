@@ -5,7 +5,7 @@ const migrationsDir = fileURLToPath(new URL("../migrations", import.meta.url));
 
 export function normalizeMigrationName(value) {
   const name = String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  if (!name) throw new Error("Provide a migration name, for example: pnpm run db:migration:new add-trip-status");
+  if (!name) throw new Error("Provide a migration name, for example: bun run db:migration:new add-trip-status");
   return name;
 }
 

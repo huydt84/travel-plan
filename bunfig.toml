@@ -1,0 +1,11 @@
+[install]
+# Preserve the previous one-day delay (Bun uses seconds, not minutes).
+minimumReleaseAge = 86400
+# Published artifacts work without install hooks. Review before allowing any.
+ignoreScripts = true
+# Missing dependencies require an explicit install, never a runtime download.
+auto = "disable"
+
+[run]
+# Bun manages packages/scripts; Next.js and existing scripts keep using Node.
+bun = false

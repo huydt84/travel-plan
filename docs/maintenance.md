@@ -82,9 +82,9 @@ idempotent DDL and the historical data backfills. They do not insert seed trips
 or overwrite trip metadata. `migrations/support.mjs` is frozen historical code;
 it must not import evolving application validation or repositories.
 
-- Use `pnpm run db:migrate:local` for the isolated Docker database.
-- Use `pnpm run db:migrate` intentionally for the configured production database.
-- Create future migrations with `pnpm run db:migration:new <description>`. The
+- Use `bun run db:migrate:local` for the isolated Docker database.
+- Use `bun run db:migrate` intentionally for the configured production database.
+- Create future migrations with `bun run db:migration:new <description>`. The
   generator always chooses an id above the highest existing migration, including
   historical future-dated ids. Never edit an applied migration or manually remove
   its ledger entry.
@@ -96,13 +96,13 @@ it must not import evolving application validation or repositories.
   private query values. Never log connection strings or raw driver errors.
 - `AUTH_OWNER_EMAIL` is needed when legacy invitation/outbox rows lack an owner.
   Local mode supplies its local owner. A missing required owner aborts adoption.
-- `pnpm run db:seed[:local]` is separate and optional. It inserts the seed trip in
+- `bun run db:seed[:local]` is separate and optional. It inserts the seed trip in
   one transaction, or leaves an existing slug completely unchanged, including
   an intentionally empty schedule. Later schedule changes use the importer.
 
 ## Verification
 
-Run `pnpm test` and `pnpm run build` from the repository, with Docker running and
+Run `bun run test` and `bun run build` from the repository, with Docker running and
 local migrations applied. Unit tests check validation, authorization, transport,
 Google consent and invitation workflow behavior. The Neon adapter test uses the
 real installed client with a mocked HTTP transport to verify template and batch
@@ -122,9 +122,9 @@ PostgreSQL and include:
 | Layout and completed trips | `maintenance-ui.spec.mjs` checks geometry, timers, feedback and anonymous heartbeat |
 | Shared CSS | `responsive-audit.spec.mjs` captures every public/admin surface at 320×760, 1440×900 and 1920×1080 |
 
-For focused feedback, use `pnpm run test:quick`, `pnpm run test:db`,
-`pnpm run test:browser:smoke`, or `pnpm run test:visual`. The ordinary `pnpm test`
-and `pnpm run test:full` commands remain the complete release gate.
+For focused feedback, use `bun run test:quick`, `bun run test:db`,
+`bun run test:browser:smoke`, or `bun run test:visual`. The ordinary `bun run test`
+and `bun run test:full` commands remain the complete release gate.
 
 Tests no longer inspect application source files to infer runtime behavior.
 Inspect the complete screenshot batch, fix findings together, then run the
@@ -144,7 +144,7 @@ With the local admin preview running, verify that exact failure and the assistan
 integration on the same server:
 
 ```sh
-E2E_BASE_URL=http://127.0.0.1:3000 pnpm exec playwright test tests/e2e/trip-cache-recovery.spec.mjs
+E2E_BASE_URL=http://127.0.0.1:3000 bun run --no-install playwright test tests/e2e/trip-cache-recovery.spec.mjs
 ```
 
 This regression warms the home page's list without loading the disposable trip's

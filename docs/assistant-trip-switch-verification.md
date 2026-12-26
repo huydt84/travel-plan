@@ -36,7 +36,7 @@ Start the admin preview with `AGENTIC_V1_ENABLED=true` and
 `APP_URL=http://127.0.0.1:3000`. Import the example locally if it is absent. Then:
 
 ```sh
-E2E_BASE_URL=http://127.0.0.1:3000 E2E_LOCAL_TRIP_SWITCH=true pnpm exec playwright test tests/e2e/assistant-companion.spec.mjs tests/e2e/assistant-local-switch.spec.mjs
+E2E_BASE_URL=http://127.0.0.1:3000 E2E_LOCAL_TRIP_SWITCH=true bun run --no-install playwright test tests/e2e/assistant-companion.spec.mjs tests/e2e/assistant-local-switch.spec.mjs
 ```
 
 The explicit local acceptance flag retains its conversations for manual inspection

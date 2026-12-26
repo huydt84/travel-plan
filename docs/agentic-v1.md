@@ -4,14 +4,14 @@ The feature-gated, admin-only assistant opens from **Trợ lý** beside the trac
 
 ## Local development
 
-Use pnpm 11.19.0 and the isolated local database:
+Use Bun 1.4.4 and the isolated local database:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run db:up:local
-pnpm run db:migrate:local
-pnpm run db:seed:local
-AGENTIC_V1_ENABLED=true APP_URL=http://127.0.0.1:3000 pnpm run dev:admin
+bun install --frozen-lockfile
+bun run db:up:local
+bun run db:migrate:local
+bun run db:seed:local
+AGENTIC_V1_ENABLED=true APP_URL=http://127.0.0.1:3000 bun run dev:admin
 ```
 
 Open `http://127.0.0.1:3000` and choose **Trợ lý**. Local admin mode defaults to a clearly labelled deterministic provider. Workflow runs locally through its Next.js integration; keep the development server running. The SDK owns generated `app/.well-known/workflow` routes and `.workflow-data`, both ignored by Git. Do not edit generated workflow routes.
@@ -99,14 +99,14 @@ The feature remains disabled by default. Configure server-side values through th
 
 Intentionally run production migrations before enabling the feature. The new migrations add background jobs, event replay and fenced event publication. Deployment does not migrate the database. Verify Workflow support and a plan/scheduler capable of the configured one-minute retry cadence before rollout. A local Workflow run is not a production deployment smoke test.
 
-Package installation retains the repository’s provenance and build-script protections. Compatible attested transitive versions are pinned in `pnpm-workspace.yaml`; no global provenance exception or unrestricted install script permission is added. Reassess those overrides during dependency upgrades.
+Package installation keeps install hooks disabled. Compatible transitive versions are pinned in `package.json` overrides and `bun.lock`; reassess those overrides during dependency upgrades. Bun's security controls differ from the previous pnpm configuration; see [deployment toolchain decisions](deployment-toolchain.md).
 
 ## Verification
 
 ```sh
-pnpm test
-pnpm run build
-pnpm run test:assistant:live
+bun run test
+bun run build
+bun run test:assistant:live
 ```
 
 The live-provider command is intentional and runs separately from E2E because both use the isolated local database. It consumes configured credentials internally, creates a disposable trip, checks Gemini text deltas plus Search/Places/Routes, validates a proposal, confirms once and replays the receipt, then removes that trip. It prints only safe diagnostics. Missing credentials leave live acceptance outstanding; never read or edit `.env` to troubleshoot.
@@ -128,7 +128,7 @@ Verification on 2026-09-05: the repository check passed 145 unit tests and 106 b
 
 For a low-cost approval check, start a separate local server with `AGENTIC_V1_ENABLED=true`, `AGENTIC_V1_REAL_PROVIDERS=true`, `AGENTIC_V1_SINGLE_REQUEST_SMOKE=true`, and `LOCAL_ADMIN_BYPASS=true` on port 3102, with `APP_URL=http://127.0.0.1:3102`. Next reads provider credentials internally from `.env`; never inspect that file. Keep the normal simulated preview separate.
 
-Run `pnpm exec node scripts/assistant-live-browser.mjs`. The local-only smoke budget permits one generation attempt, caps output at 1024 tokens, blocks generation retries and paid research tools, and leaves production behavior unchanged. The browser requests one new trip and one saved place, opens their inline review, verifies no domain writes, then rejects the batch. It never approves or triggers a continuation. The script removes its disposable local account/conversation and writes screenshots under `.impeccable/review/live-gemini`. Stop the live-provider server when finished.
+Run `bun run --no-install node scripts/assistant-live-browser.mjs`. The local-only smoke budget permits one generation attempt, caps output at 1024 tokens, blocks generation retries and paid research tools, and leaves production behavior unchanged. The browser requests one new trip and one saved place, opens their inline review, verifies no domain writes, then rejects the batch. It never approves or triggers a continuation. The script removes its disposable local account/conversation and writes screenshots under `.impeccable/review/live-gemini`. Stop the live-provider server when finished.
 
 Verified on 2026-09-06 with real `gemini-3.6-flash`: one generation, 5491 reported total tokens, two operations awaiting approval, inline rejection, zero domain writes. This check covers proposal generation and rejection; successful execution/continuation remains covered by the local database/browser suite, not by this deliberately limited live run.
 
@@ -141,6 +141,6 @@ Migration `1789171200000_assistant-failure-diagnostics` stores `error_diagnostic
 
 The 45-second budget was too small for a multi-round research response: the reported production Hakone turn failed with `TURN_INTERRUPTED` 49.149 seconds after acceptance while a model call was active. Replaying the two-message sequence locally reproduced the interruption. The background budget is now 270 seconds, with a matching 280-second worker lease and the current sixteen-tool/two-concurrent-tool caps. The pinned Workflow Next builder emits `steps.maxDuration: 'max'`; deployment must use Fluid compute, whose Hobby ceiling is [300 seconds](https://vercel.com/docs/functions/limitations). The 30-second margin accommodates step startup and finalization; exceeding this single-step budget requires durable step boundaries, not a timeout above the hosting ceiling. Acceptance remains a short request and queued dispatch retains its 60-second lease. General travel requests avoid scanning saved trips unless relevant; ambiguous edit targets require clarification.
 
-Opt-in verification: start local development with `AGENTIC_V1_ENABLED=true AGENTIC_V1_REAL_PROVIDERS=true APP_URL=http://127.0.0.1:3000 pnpm run dev:admin`, then run `pnpm exec node scripts/assistant-scenarios.mjs --confirmation`. It uses an isolated local admin with the incident's `gemini-3.8-flash` model, rejects any proposed writes, and retains its local conversations for owner review. It never changes production schedules. Restore the ordinary local provider mode afterward. `scripts/assistant-inspect.mjs <conversation-uuid>` is a read-only incident lookup; `--turn` accepts a turn UUID instead. Only repository scripts consume credentials internally.
+Opt-in verification: start local development with `AGENTIC_V1_ENABLED=true AGENTIC_V1_REAL_PROVIDERS=true APP_URL=http://127.0.0.1:3000 bun run dev:admin`, then run `bun run --no-install node scripts/assistant-scenarios.mjs --confirmation`. It uses an isolated local admin with the incident's `gemini-3.8-flash` model, rejects any proposed writes, and retains its local conversations for owner review. It never changes production schedules. Restore the ordinary local provider mode afterward. `scripts/assistant-inspect.mjs <conversation-uuid>` is a read-only incident lookup; `--turn` accepts a turn UUID instead. Only repository scripts consume credentials internally.
 
 Verification on 2026-09-06: seven real-provider confirmation turns completed, covering the exact two-message sequence, a fresh Hakone request, an eight-tool detailed Hakone route, an ambiguous edit, an unverifiable museum, and Japanese translation. The detailed request took 56.588 seconds from acceptance to completion, demonstrating why a 45-second cap is insufficient. Before the changes, five of nine diagnostic attempts failed at the old deadline; one ambiguous edit prepared a proposal, which the harness rejected. The confirmation ambiguous edit asked which trip and prepared no changes. Results and browser captures are under `.impeccable/review/assistant-scenarios-confirmation/`. These are local real-provider observations, not a production deployment or a guarantee of future model output.

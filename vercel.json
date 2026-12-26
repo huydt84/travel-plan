@@ -10,6 +10,6 @@
       "schedule": "17 0 * * *"
     }
   ],
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build"
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build"
 }

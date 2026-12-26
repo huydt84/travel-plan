@@ -35,7 +35,7 @@ Phone keyboards cover fixed elements without resizing them. `Dialog` therefore s
 
 ## Verification and future changes
 
-Run `pnpm run lint`, `pnpm run test:unit`, `pnpm run test:e2e`, and `pnpm run build`. The responsive audit covers nine public/admin surfaces at 320×760, 1440×900, and 1920×1080. Feature tests cover expanded branches, schedule editing, permissions, draft restoration, and notification navigation.
+Run `bun run lint`, `bun run test:unit`, `bun run test:e2e`, and `bun run build`. The responsive audit covers nine public/admin surfaces at 320×760, 1440×900, and 1920×1080. Feature tests cover expanded branches, schedule editing, permissions, draft restoration, and notification navigation.
 
 Dialog behavior lives in the feature tests: `invitation-owner.spec.mjs` covers draft restoration, focus wrapping, and Escape; `notifications.spec.mjs` covers dismissal and focus restoration; `comment-permissions.spec.mjs` covers confirmation focus, pending dismissal, and error recovery. `maintenance-ui.spec.mjs` checks activity-description typography and alignment at all three canonical viewports. Migration-only screenshot baselines were retired after verification, so intentional design changes do not require updating those reference images.
 

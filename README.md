@@ -4,54 +4,54 @@ Next.js app backed by Neon Postgres.
 
 ## Package management
 
-Use Node.js 22.13+ and pnpm 11.25.0 (pinned in `package.json`). Install pnpm using the [official installation instructions](https://pnpm.io/installation), then run `pnpm install --frozen-lockfile` before starting development. Commit `pnpm-lock.yaml` with dependency changes; do not generate an npm lockfile.
+Use Node.js 22.13+ and Bun 1.4.4 (pinned in `package.json`). Install Bun using the [official installation instructions](https://bun.sh/docs/installation), then run `bun install --frozen-lockfile` before starting development. Commit `bun.lock` with dependency changes; do not generate pnpm or npm lockfiles.
 
-`pnpm-workspace.yaml` enforces a one-day release delay, blocks exotic transitive dependency sources and trust downgrades, and fails on unreviewed dependency install scripts. The current install hooks are explicitly disabled because published artifacts work without them. Review any new hook before changing `allowBuilds`; do not enable all builds or bypass the security settings to make an install pass. These controls reduce supply-chain risk but cannot guarantee safe packages. See [pnpm security guidance](https://pnpm.io/supply-chain-security).
+`bunfig.toml` enforces a one-day release delay, disables install hooks and automatic dependency downloads, and keeps Node as the script runtime. `trustedDependencies` is explicitly empty. Review any required hook before changing these settings. Bun does not reproduce pnpm's provenance downgrade and exotic transitive-source checks; see [deployment toolchain decisions](docs/deployment-toolchain.md) for the migration trade-offs and preserved overrides.
 
-The existing locked versions `next-auth@5.0.0-beta.32`, `eslint-import-resolver-typescript@3.10.1`, and `semver@6.3.1` have explicitly accepted, exact-version trust exceptions because their publications lack provenance present in earlier releases. Other versions remain subject to the trust policy.
+The dependency versions and integrity hashes were migrated from the existing lockfile without dependency upgrades. Continue reviewing dependency changes, particularly package sources and publisher provenance.
 
-Use `pnpm run <script>`, `pnpm exec <installed-tool>`, and `pnpm dlx <tool>` for one-off tools. Import arguments follow the script name directly, without npm's `--` separator.
+Use `bun run <script>`, `bun run --no-install <installed-tool>`, and `bunx <tool>@<version>` for explicitly requested one-off tools. Use `bun run test` for the project test pipeline; `bun test` is a different runner. Import arguments follow the script name directly, without a `--` separator.
 
 ## Local setup
 
 1. Copy `.env.template` to `.env` and fill in the Neon and Google OAuth values.
 2. Set `AUTH_OWNER_EMAIL` to the private email address for the owner account. Every other verified Google account starts with the `member` role; the owner can promote members to `admin` from the user management screen.
-3. Run `pnpm run db:migrate` to upgrade the schema. Run `pnpm run db:seed` separately if you want the sample trip.
-4. Run `pnpm run dev`.
+3. Run `bun run db:migrate` to upgrade the schema. Run `bun run db:seed` separately if you want the sample trip.
+4. Run `bun run dev`.
 
 ## Local admin mode
 
 Coding agents can exercise the complete admin UI and CRUD flow locally without a Google session or access to Neon. The local adapter uses PostgreSQL in Docker while production keeps the Neon HTTP adapter.
 
 ```bash
-pnpm run db:up:local
-pnpm run db:migrate:local
-pnpm run db:seed:local
-pnpm run dev:admin
+bun run db:up:local
+bun run db:migrate:local
+bun run db:seed:local
+bun run dev:admin
 ```
 
 Open `http://127.0.0.1:3000/dev/personas` to switch among Owner, Admin, Leader, Member, Outsider, and Anonymous. The fixed Leader and Member belong to the isolated `local-permission-lab` trip; Admin and Owner can override it only from admin surfaces. The persona cookie selects an identity only: global and trip roles are always read back from the local database. `db:seed:local` recreates this catalog and the two demo memberships idempotently without modifying other local trips.
 
 The admin header identifies this session as **Local admin · Docker Postgres**. The default database is `postgresql://travel:travel@127.0.0.1:55432/travel_local`; `LOCAL_POSTGRES_URI` may override it, but local admin rejects non-loopback hosts and never falls back to `POSTGRES_URI`. Its read cache is also namespaced away from normal data. The persona page and cookie require both local admin mode and `LOCAL_PERSONA_SWITCHER=true`; `dev:admin` enables them, while the normal Playwright server and production do not.
 
-Run the permission harness twice against the same local database with `pnpm run test:permissions:repeat`. Run the dedicated browser switcher and responsive checks with `pnpm run test:personas`; the normal `pnpm test` includes both the complete E2E suite and this local-only check.
+Run the permission harness twice against the same local database with `bun run test:permissions:repeat`. Run the dedicated browser switcher and responsive checks with `bun run test:personas`; the normal `bun run test` includes both the complete E2E suite and this local-only check.
 
 Stop the container without deleting its data with:
 
 ```bash
-pnpm run db:down:local
+bun run db:down:local
 ```
 
-The named Docker volume persists across restarts. To intentionally erase all local trip data, run `docker compose down --volumes`, start the database again, and rerun `pnpm run db:migrate:local` followed by `pnpm run db:seed:local`.
+The named Docker volume persists across restarts. To intentionally erase all local trip data, run `docker compose down --volumes`, start the database again, and rerun `bun run db:migrate:local` followed by `bun run db:seed:local`.
 
 To preview or apply a trip import against the same local database:
 
 ```bash
-pnpm run trip:import:local examples/trip-import.example.json
-pnpm run trip:import:local examples/trip-import.example.json --apply
+bun run trip:import:local examples/trip-import.example.json
+bun run trip:import:local examples/trip-import.example.json --apply
 ```
 
-Local imports do not revalidate the production site. Regular `pnpm run dev`, `pnpm run db:migrate`, and `pnpm run trip:import` retain Google authentication and Neon through the normal `POSTGRES_URI`. `LOCAL_ADMIN_BYPASS` is intentionally set only by local pnpm scripts; do not add it to Vercel or a shared environment file.
+Local imports do not revalidate the production site. Regular `bun run dev`, `bun run db:migrate`, and `bun run trip:import` retain Google authentication and Neon through the normal `POSTGRES_URI`. `LOCAL_ADMIN_BYPASS` is intentionally set only by local Bun scripts; do not add it to Vercel or a shared environment file.
 
 The compatibility read API is available at `GET /api/itinerary` after membership authorization. Any authenticated user can create a trip and becomes its Leader. Members can comment, suggest changes, and select schedule branches; Leaders manage their trip, schedule, and registered membership.
 
@@ -129,27 +129,27 @@ This feature adds database tables. The `deploy:prod` command applies pending mig
 Run one command after changing code or local environment configuration:
 
 ```bash
-pnpm run deploy:prod
+bun run deploy:prod
 ```
 
-The Vercel CLI is a pinned development dependency invoked with `pnpm exec`; deployment does not resolve a new CLI through `dlx`. See [deployment toolchain decisions](docs/deployment-toolchain.md) for version and supply-chain review details.
+The Vercel CLI is a pinned development dependency invoked with `bun run --no-install vercel`; deployment uses the installed CLI without downloading another version. See [deployment toolchain decisions](docs/deployment-toolchain.md) for version and supply-chain review details.
 
 This runs three steps in order: `vercel:env` syncs every non-`LOCAL_` variable declared in `.env.template` from the local `.env` into Vercel Production and Preview; `db:migrate` applies pending migrations to the database configured by `POSTGRES_URI`; then Vercel deploys to Production. A failed sync or migration stops the remaining steps. Already-applied migrations are skipped, and seed data is not imported. The template is the deployment allowlist; adding a deployable variable never requires editing the sync script. Environment sync only upserts declared variables and does not remove unrelated Vercel configuration.
 
-## Import a trip with Codex
+## Import a trip with a coding agent
 
-Codex can turn a rough Vietnamese itinerary, table, or image into the JSON format shown in `examples/trip-import.example.json`.
+Codex or Claude Code can turn a rough Vietnamese itinerary, table, or image into the JSON format shown in `examples/trip-import.example.json`.
 
 Preview and validate without changing Neon:
 
 ```bash
-pnpm run trip:import examples/trip-import.example.json
+bun run trip:import examples/trip-import.example.json
 ```
 
 Apply the reviewed import atomically:
 
 ```bash
-pnpm run trip:import examples/trip-import.example.json --apply
+bun run trip:import examples/trip-import.example.json --apply
 ```
 
 An import upserts the trip, citations, and schedule by stable item key, then removes entries omitted from the imported schedule. New imports assign the configured Owner as Leader; updates preserve membership. Suggestions attached to a removed entry are preserved as trip-level notes, and imports are audited.
