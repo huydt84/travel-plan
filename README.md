@@ -152,4 +152,4 @@ Apply the reviewed import atomically:
 bun run trip:import examples/trip-import.example.json --apply
 ```
 
-An import upserts the trip, citations, and schedule by stable item key, then removes entries omitted from the imported schedule. New imports assign the configured Owner as Leader; updates preserve membership. Suggestions attached to a removed entry are preserved as trip-level notes, and imports are audited.
+An import upserts the trip, citations, and schedule by stable item key, then removes entries omitted from the imported schedule. Listed `places` are matched by Google Maps URL and are never removed; an omitted `placeKey`, address, or note keeps the saved value. New imports assign the configured Owner as Leader; updates preserve membership. Suggestions attached to a removed entry are preserved as trip-level notes, and imports are audited.

@@ -78,6 +78,27 @@ export function normalizeTripImport(raw) {
       url,
     };
   });
+  const rawPlaces = raw.places ?? [];
+  if (!Array.isArray(rawPlaces)) fail("places must be an array");
+  const placeKeys = new Set();
+  const placeUrls = new Set();
+  const places = rawPlaces.map((value, index) => {
+    const place = object(value, `places[${index}]`);
+    const key = text(place.key, `places[${index}].key`, 120);
+    if (!slugPattern.test(key) || placeKeys.has(key)) fail(`places[${index}].key must be a unique lowercase slug`);
+    placeKeys.add(key);
+    const googleMapsUrl = text(place.googleMapsUrl, `places[${index}].googleMapsUrl`, 2000);
+    if (!isGoogleMapsUrl(googleMapsUrl)) fail(`places[${index}].googleMapsUrl must be a Google Maps URL`);
+    if (placeUrls.has(googleMapsUrl)) fail(`places[${index}].googleMapsUrl must be unique`);
+    placeUrls.add(googleMapsUrl);
+    return {
+      key,
+      name: text(place.name, `places[${index}].name`, 240),
+      address: place.address == null || place.address === "" ? place.address ?? null : text(place.address, `places[${index}].address`, 1000),
+      googleMapsUrl,
+      notes: place.notes == null || place.notes === "" ? place.notes ?? null : text(place.notes, `places[${index}].notes`, 2000),
+    };
+  });
   const parseActivity = (value, field, { allowBranch = true } = {}) => {
     const item = object(value, field);
     if (!allowBranch && item.branchGroup != null) fail(`${field}.branchGroup cannot be nested`);
@@ -121,6 +142,7 @@ export function normalizeTripImport(raw) {
       icon: text(item.icon, `${field}.icon`, 16),
       title: text(item.title, `${field}.title`, 240),
       detail: text(item.detail, `${field}.detail`, 2000),
+      placeKey: item.placeKey == null || item.placeKey === "" ? null : text(item.placeKey, `${field}.placeKey`, 120),
       reservationContacts,
       refs: [...new Set(refs)],
       branchGroup: allowBranch && item.branchGroup ? parseBranchGroup(item.branchGroup, `${field}.branchGroup`) : null,
@@ -188,6 +210,15 @@ export function normalizeTripImport(raw) {
   } : null;
   const keyedSchedule = schedule.map(withStableKey);
 
+  const allActivities = [
+    ...keyedSchedule,
+    ...keyedSchedule.flatMap((item) => item.branchGroup?.branches.flatMap((branch) => branch.schedule) || []),
+    ...(keyedStartBranchGroup?.branches.flatMap((branch) => branch.schedule) || []),
+  ];
+  for (const item of allActivities) {
+    if (item.placeKey && !placeKeys.has(item.placeKey)) fail(`activity ${item.key}.placeKey must match a place key in places`);
+  }
+
   for (let index = 1; index < keyedSchedule.length; index += 1) {
     if (compareActivityDateTime(keyedSchedule[index], keyedSchedule[index - 1]) < 0) fail("schedule must be ordered by start date and time");
   }
@@ -206,5 +237,5 @@ export function normalizeTripImport(raw) {
       catch (error) { fail(`start branch ${branch.key}: ${error.message}`); }
     }
   }
-  return { trip, sources, schedule: keyedSchedule, startBranchGroup: keyedStartBranchGroup };
+  return { trip, sources, places, schedule: keyedSchedule, startBranchGroup: keyedStartBranchGroup };
 }

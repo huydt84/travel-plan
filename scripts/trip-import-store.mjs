@@ -26,7 +26,8 @@ export function flattenTripImport(payload) {
 
 export async function applyTripImport(sql, payload, { createOnly = false, ownerEmail = "local-admin@localhost.invalid" } = {}) {
   const { importGroups, importActivities } = flattenTripImport(payload);
-  const { trip, sources, schedule } = payload;
+  const { trip, sources, places = [], schedule } = payload;
+  const placeUrls = new Map(places.map((place) => [place.key, place.googleMapsUrl]));
   const itemKeys = importActivities.map((item) => item.key);
   const groupKeys = importGroups.map((group) => group.key);
   const sourceNumbers = sources.map((source) => source.number);
@@ -67,6 +68,30 @@ export async function applyTripImport(sql, payload, { createOnly = false, ownerE
       `);
     }
 
+    for (const place of places) {
+      queries.push(tx`
+        WITH target_trip AS (
+          SELECT id FROM trips WHERE slug = ${trip.slug}
+        ), updated AS (
+          UPDATE saved_places
+          SET name = ${place.name}, address = COALESCE(${place.address}, address), notes = COALESCE(${place.notes}, notes)
+          WHERE trip_id = (SELECT id FROM target_trip) AND google_maps_url = ${place.googleMapsUrl}
+          RETURNING id
+        ), inserted AS (
+          INSERT INTO saved_places (trip_id, name, address, google_maps_url, notes)
+          SELECT target_trip.id, ${place.name}, ${place.address ?? ""}, ${place.googleMapsUrl}, ${place.notes ?? ""}
+          FROM target_trip
+          WHERE NOT EXISTS (SELECT 1 FROM updated)
+            AND NOT EXISTS (
+              SELECT 1 FROM saved_places existing
+              WHERE existing.trip_id = target_trip.id AND existing.google_maps_url = ${place.googleMapsUrl}
+            )
+          RETURNING id
+        )
+        SELECT id FROM updated UNION ALL SELECT id FROM inserted
+      `);
+    }
+
     queries.push(tx`
       UPDATE activities
       SET sort_order = sort_order + 1000000
@@ -76,7 +101,7 @@ export async function applyTripImport(sql, payload, { createOnly = false, ownerE
     for (const [index, item] of schedule.entries()) {
       queries.push(executeQuery(tx, insertActivity(query`
         SELECT id AS trip_id, ${item.key}::TEXT AS item_key, NULL::BIGINT AS branch_id, ${index}::INTEGER AS sort_order
-        FROM trips WHERE slug = ${trip.slug}`, item, { upsert: true })));
+        FROM trips WHERE slug = ${trip.slug}`, { ...item, placeUrl: item.placeKey ? placeUrls.get(item.placeKey) : undefined }, { upsert: true })));
     }
 
     for (const group of importGroups) {
@@ -163,7 +188,7 @@ export async function applyTripImport(sql, payload, { createOnly = false, ownerE
             FROM trips trip_row
             JOIN schedule_branch_groups branch_group ON branch_group.trip_id = trip_row.id AND branch_group.item_key = ${group.key}
             JOIN schedule_branches branch ON branch.group_id = branch_group.id AND branch.item_key = ${branch.key}
-            WHERE trip_row.slug = ${trip.slug}`, item, { upsert: true })));
+            WHERE trip_row.slug = ${trip.slug}`, { ...item, placeUrl: item.placeKey ? placeUrls.get(item.placeKey) : undefined }, { upsert: true })));
         }
       }
     }

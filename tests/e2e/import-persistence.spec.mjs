@@ -38,3 +38,34 @@ test("imports preserve keys, selected branches and notes; failed replacements an
     await sql.end();
   }
 });
+
+test("imports add and link saved places, and keep whatever a later file leaves out", async () => {
+  const input = JSON.parse(await readFile(new URL("../../examples/trip-import.example.json", import.meta.url), "utf8"));
+  input.trip.slug = `import-places-${Date.now()}`;
+  const [place] = input.places;
+  place.address = "1 Station Street";
+  const sql = createPostgresSql(DEFAULT_LOCAL_POSTGRES_URI);
+  const saved = () => sql`SELECT place.name,place.address,place.notes,activity.item_key FROM trips trip
+    JOIN saved_places place ON place.trip_id=trip.id LEFT JOIN activities activity ON activity.place_id=place.id
+    WHERE trip.slug=${input.trip.slug} ORDER BY place.id`;
+  try {
+    await applyTripImport(sql, normalizeTripImport(input), { createOnly: true });
+    const linked = { name: place.name, address: place.address, notes: place.notes, item_key: "lunch" };
+    expect(await saved()).toEqual([linked]);
+
+    input.places = [{ key: place.key, name: "Renamed restaurant", googleMapsUrl: place.googleMapsUrl }];
+    for (const item of input.schedule) delete item.placeKey;
+    await applyTripImport(sql, normalizeTripImport(input));
+    expect(await saved()).toEqual([{ ...linked, name: "Renamed restaurant" }]);
+
+    delete input.places;
+    await applyTripImport(sql, normalizeTripImport(input));
+    expect(await saved()).toEqual([{ ...linked, name: "Renamed restaurant" }]);
+
+    input.schedule[0].placeKey = "missing-place";
+    expect(() => normalizeTripImport(input)).toThrow(/must match a place key/);
+  } finally {
+    await sql`DELETE FROM trips WHERE slug = ${input.trip.slug}`;
+    await sql.end();
+  }
+});

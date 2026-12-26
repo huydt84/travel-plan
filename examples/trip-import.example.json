@@ -15,6 +15,15 @@
       "url": "https://example.com/place"
     }
   ],
+  "places": [
+    {
+      "key": "sample-restaurant",
+      "name": "Sample restaurant",
+      "address": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sample+restaurant",
+      "notes": "Place-directory entry; optionally link it to an activity with placeKey."
+    }
+  ],
   "schedule": [
     {
       "key": "restaurant-reservation",
@@ -45,6 +54,7 @@
       "icon": "🍜",
       "title": "Ăn trưa",
       "detail": "Nghỉ và ăn gần ga.",
+      "placeKey": "sample-restaurant",
       "refs": [1],
       "branchGroup": {
         "key": "afternoon-weather",
