@@ -28,7 +28,7 @@
 .admin-user {
   composes: admin-user from global;
   display: block;
-  margin-top: 8px;
+  margin-top: 18px;
   color: var(--muted);
   font-size: 9px;
 }
@@ -81,7 +81,7 @@
   display: grid;
   margin-top: 14px;
 }
-.ownership-filter { display: grid; gap: 5px; padding: 8px 0 14px; border-bottom: 1px solid var(--navy); color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.ownership-filter { display: grid; gap: 5px; padding-top: 14px; color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; }
 .ownership-filter select { min-height: 40px; padding: 0 9px; border: 1px solid var(--navy); border-radius: 3px; color: var(--navy); background: white; font-size: 11px; }
 .trip-list-item {
   composes: trip-list-item from global;
@@ -94,22 +94,11 @@
   text-align: left;
 }
 .trip-list-item strong,
-.trip-list-item span,
-.trip-list-item code {
+.trip-list-item span {
   display: block;
 }
 .trip-list-item strong {
   font: 600 18px/1 var(--display);
-}
-.trip-list-item code {
-  margin-top: 6px;
-  overflow-wrap: anywhere;
-  color: var(--green-dark);
-  font:
-    700 9px/1.35 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
 }
 .trip-list-item span {
   margin-top: 5px;
@@ -123,8 +112,7 @@
   color: white;
   background: var(--green);
 }
-.trip-list-item:global(.active) span,
-.trip-list-item:global(.active) code {
+.trip-list-item:global(.active) span {
   color: white;
 }
 .trip-list-item:disabled {
@@ -198,7 +186,7 @@
 .member-identity strong { overflow: hidden; font-size: 15px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
 .member-identity small { overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .member-role { grid-area: role; justify-self: start; padding: 6px 8px; border: 1px solid var(--line); color: var(--navy); background: var(--paper); font-size: 9px; line-height: 1; text-transform: uppercase; }
-.member-actions { display: grid; grid-area: actions; grid-template-columns: 1fr auto; justify-content: end; gap: 6px; }
+.member-actions { position: relative; background: var(--paper-bright); display: grid; grid-area: actions; grid-template-columns: 1fr auto; justify-content: end; gap: 6px; }
 .member-actions button { min-height: 40px; white-space: nowrap; }
 .audit-list article { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .audit-list time,.audit-list small { color: var(--muted); font-size: 10px; }
@@ -319,6 +307,7 @@
   }
   .admin-header .admin-user {
     grid-column: 1 / -1;
+    margin-top: 8px;
     grid-row: 3;
     overflow-wrap: anywhere;
   }
@@ -339,11 +328,10 @@
     padding: 12px 7px;
     font-size: clamp(16px, 5vw, 21px);
   }
-  .admin-nav a:nth-child(3) {
-    border-top: 1px solid var(--navy);
+  .admin-nav a:nth-child(odd) {
     border-left: 0;
   }
-  .admin-nav a:nth-child(4) {
+  .admin-nav a:nth-child(n + 3) {
     border-top: 1px solid var(--navy);
   }
   .admin-nav-badge {
@@ -391,12 +379,11 @@
 }
 .member-expense-permission{align-items:center;display:flex;grid-area:permission;max-width:320px;min-height:44px;position:relative}
 .member-expense-permission input{height:44px;left:0;margin:0;opacity:0;position:absolute;top:0;width:44px}
-.member-expense-permission span{display:grid;gap:2px;min-height:44px;padding:5px 0 5px 35px;position:relative}
+.member-expense-permission span{align-items:center;display:grid;min-height:44px;padding:5px 0 5px 35px;position:relative}
 .member-expense-permission span::before{background:white;border:1px solid var(--navy);border-radius:3px;content:"";height:20px;left:0;position:absolute;top:12px;width:20px}
 .member-expense-permission input:checked+span::before{background:var(--green);border-color:var(--green)}
 .member-expense-permission input:checked+span::after{border:solid white;border-width:0 2px 2px 0;content:"";height:9px;left:7px;position:absolute;top:16px;transform:rotate(45deg);width:5px}
 .member-expense-permission input:focus-visible+span::before{outline:3px solid var(--yellow);outline-offset:2px}
 .member-expense-permission input:disabled+span{cursor:wait;opacity:.55}
 .member-expense-permission span>strong{font-size:12px;line-height:1.25}
-.member-expense-permission small{color:var(--muted,#586473);font-weight:400;line-height:1.35}
 @media(max-width:680px){.member-expense-permission{max-width:none;min-height:44px;padding:6px 8px;background:var(--paper)}}

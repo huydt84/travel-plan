@@ -63,14 +63,6 @@
   color: var(--muted);
   font-size: 11px;
 }
-.permission-board-head > strong {
-  flex: 0 0 auto;
-  padding: 9px 11px;
-  color: var(--navy);
-  background: var(--yellow);
-  font: 600 15px/1 var(--display);
-  text-transform: uppercase;
-}
 .permission-controls {
   composes: permission-controls from global;
   display: grid;
@@ -805,14 +797,6 @@
   color: var(--muted);
   font-size: 12px;
 }
-.invitation-history-head > strong {
-  flex: 0 0 auto;
-  padding: 9px 11px;
-  color: var(--paper-bright);
-  background: var(--navy);
-  font: 600 15px/1 var(--display);
-  text-transform: uppercase;
-}
 .invitation-history-controls {
   composes: invitation-history-controls from global;
   display: grid;
@@ -1050,21 +1034,9 @@
 .admin-users-table time {
   display: flex;
   align-items: baseline;
-  gap: 6px;
   color: var(--navy);
-  font: 600 24px/1 var(--display);
+  font: 600 18px/1 var(--display);
   font-variant-numeric: tabular-nums;
-}
-.admin-users-table time small {
-  color: var(--green-dark);
-  font: 700 9px/1 var(--body);
-  letter-spacing: 0.05em;
-}
-.admin-users-table td:last-child time {
-  color: var(--green-dark);
-}
-.admin-users-table td:nth-child(4) time {
-  color: var(--green-dark);
 }
 .admin-users-table th:nth-child(1) {
   width: 17%;
@@ -1126,11 +1098,6 @@
   color: var(--paper-bright);
   background: var(--navy);
 }
-.user-role-badge small {
-  color: inherit;
-  font-size: 8px;
-  font-weight: 400;
-}
 .user-role-error {
   composes: user-role-error from global;
   margin: 7px 0 0;
@@ -1144,6 +1111,9 @@
   padding: 18px 22px;
   color: var(--muted);
   font-size: 12px;
+}
+.admin-users td button {
+  white-space: nowrap;
 }
 @media (max-width: 900px) {
   .permission-row {
@@ -1453,11 +1423,6 @@
     display: block;
     font-size: 20px;
     line-height: 1.2;
-  }
-  .admin-users-table time small {
-    display: block;
-    margin-top: 5px;
-    white-space: nowrap;
   }
   .admin-users-table td:first-child :global(.admin-ghost) {
     min-height: 44px;

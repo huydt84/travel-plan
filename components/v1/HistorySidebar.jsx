@@ -1,6 +1,5 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
-import LanguageSwitcher from "../LanguageSwitcher";
 import AssistantIcon from "./AssistantIcon";
 import ConversationHistory from "./ConversationHistory";
 import styles from "./assistant.module.css";
@@ -13,7 +12,6 @@ export default function HistorySidebar({ open, wide, container, triggerRef, onCl
     <div className={styles.historyTopbar}>
       <div className={styles.historyUtilities}>
       <button type="button" className={styles.iconButton} onClick={close} aria-label={t("assistant.closeHistory")} title={t("assistant.closeHistory")}><AssistantIcon name="history" /></button>
-      <LanguageSwitcher />
       </div>
       <button type="button" className={styles.historyNew} onClick={() => { onNew(); if (!wide) onClose(); }}><AssistantIcon name="new" />{t("assistant.newConversation")}</button>
     </div>

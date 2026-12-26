@@ -5,6 +5,7 @@ import scheduleEditorStyles from "../src/styles/schedule-editor.module.css";
 
 import Footer from "./ui/Footer";
 import Button from "./ui/Button";
+import MetaList from "./ui/MetaList";
 
 import { requestJson } from "../lib/request-json.mjs";
 
@@ -203,10 +204,6 @@ export default function TripRequestAdminApp({
               <option value="all">{t("adminExtra.message144")}</option>
             </select>
           </label>
-          <p>
-            <strong>{openCount}</strong> {t("adminExtra.message145")}{" "}
-            {visible.length}/{requests.length}
-          </p>
         </div>
 
         <div className={tripRequestsStyles["request-admin-workspace"]}>
@@ -225,12 +222,14 @@ export default function TripRequestAdminApp({
                   className={tripRequestsStyles["request-rail-node"]}
                   aria-hidden="true"
                 />
-                <b>{request.places.join(" · ")}</b>
+                <b>{request.places.join(", ")}</b>
                 <small>
-                  {request.requester.name} ·{" "}
-                  {formatRequestRange(request, intlLocale)}
+                  <MetaList>
+                    {request.requester.name}
+                    {formatRequestRange(request, intlLocale)}
+                  </MetaList>
                 </small>
-                <em>{requestStateLabels[request.state]}</em>
+                {filter === "all" && <em>{requestStateLabels[request.state]}</em>}
               </button>
             ))}
             {!visible.length && (
@@ -250,9 +249,9 @@ export default function TripRequestAdminApp({
                 >
                   <div>
                     <span>{requestStateLabels[selected.state]}</span>
-                    <h2>{selected.places.join(" · ")}</h2>
+                    <h2>{selected.places.join(", ")}</h2>
                     <p>
-                      {selected.requester.name} · {selected.requester.email}
+                      <MetaList>{selected.requester.name}{selected.requester.email}</MetaList>
                     </p>
                   </div>
                   <div className={tripRequestsStyles["request-admin-actions"]}>
@@ -348,8 +347,7 @@ export default function TripRequestAdminApp({
                       >
                         {trips.map((trip) => (
                           <option value={trip.slug} key={trip.slug}>
-                            {trip.title} ·{" "}
-                            {formatRequestDate(trip.startDate, intlLocale)}
+                            {trip.title} ({formatRequestDate(trip.startDate, intlLocale)})
                           </option>
                         ))}
                       </select>
@@ -556,7 +554,7 @@ export default function TripRequestAdminApp({
                   </form>
                 )}
 
-                <TripRequestDetails request={selected} admin />
+                <TripRequestDetails request={selected} />
               </article>
             ) : (
               <div className={tripRequestsStyles["request-stage-empty"]}>

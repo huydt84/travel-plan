@@ -5,7 +5,7 @@ import adminShellStyles from "../../src/styles/admin-shell.module.css";
 
 import Button from "../ui/Button";
 import FormFieldLabel from "../ui/FormFieldLabel";
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { calendarDayDifference } from "../../lib/trip-dates.mjs";
 import { normalizeScheduleRefs } from "../../lib/schedule-editor-state.mjs";
 import { EDITOR_ACTIVITY_ICONS, EDITOR_ACTIVITY_TYPES } from "../../lib/activity-types.mjs";
@@ -251,14 +251,6 @@ export function ScheduleForm({
               })
             : t("adminExtra.message202")}
         </h2>
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={onCancel}
-          disabled={busy}
-        >
-          {t("adminExtra.message082")}
-        </Button>
       </div>
       <div
         className={`${scheduleEditorStyles["form-grid"]} ${scheduleEditorStyles["schedule-form-grid"]}`}
@@ -330,7 +322,7 @@ export function ScheduleForm({
           <select {...field("icon")} required>
             {iconOptions.map((option) => (
               <option value={option.value} key={option.value}>
-                {option.value} · {option.label}
+                {option.label}
               </option>
             ))}
           </select>
@@ -508,7 +500,7 @@ function SourcePicker({ sources, selectedRefs, onChange, onCreateSource }) {
                   disabled={creatingSource}
                 />
                 <span className={scheduleEditorStyles["source-option-number"]}>
-                  {String(source.number).padStart(2, "0")}
+                  {source.number}
                 </span>
                 <span className={scheduleEditorStyles["source-option-copy"]}>
                   <strong>{source.title}</strong>
@@ -560,8 +552,6 @@ export function SourceForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const fieldsRef = useRef(null);
-  const hintId = useId();
-  const titleHintId = useId();
   const field = (name) => ({
     value: values[name],
     onChange: (event) => setValues({ ...values, [name]: event.target.value }),
@@ -622,10 +612,8 @@ export function SourceForm({
               ? `${values.routeStart.trim()} → ${values.routeEnd.trim()}`
               : t("adminRoutes.titlePlaceholder"))
             : t("adminExtra.message222")}
-          aria-describedby={isRoute ? titleHintId : undefined}
           required={!isRoute}
         />
-        {isRoute && <small id={titleHintId}>{t("adminRoutes.titleHint")}</small>}
       </label>
       <label className={compact ? "" : "wide"}>
         <FormFieldLabel required>{isRoute ? t("adminRoutes.mapsUrl") : t("adminExtra.message223")}</FormFieldLabel>
@@ -637,10 +625,8 @@ export function SourceForm({
           {...field("url")}
           maxLength={2000}
           placeholder={isRoute ? "https://maps.app.goo.gl/…" : "https://example.com/lien-ket"}
-          aria-describedby={hintId}
           required
         />
-        <small id={hintId}>{isRoute ? t("adminRoutes.urlHint") : t("adminExtra.message224")}</small>
       </label>
     </div>
   );
@@ -754,7 +740,6 @@ export function PlaceForm({ place = null, onSave, onCancel }) {
       <label className="wide">
         <FormFieldLabel>{t("adminPlaces.googleMapsUrl")}</FormFieldLabel>
         <input {...field("googleMapsUrl")} type="url" inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={2000} placeholder="https://maps.app.goo.gl/..." />
-        <small>{t("adminPlaces.googleMapsUrlHint")}</small>
       </label>
       <label className="wide">
         <FormFieldLabel>{t("adminPlaces.website")}</FormFieldLabel>

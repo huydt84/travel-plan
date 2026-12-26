@@ -10,8 +10,8 @@ const viewports = [
 // These are interface labels, never authored trip titles or assistant messages.
 const untranslatedLabels = new Set([
   "Quyền gửi lời rủ", "Lịch sử gửi", "Tìm người dùng", "Trạng thái", "Tất cả",
-  "Tên", "Lần đầu đăng nhập", "Hoạt động gần nhất", "Quyền", "Cố định",
-  "Thêm hoạt động", "Nguồn mới", "Sửa trip", "Trip mới", "Lưu hoạt động",
+  "Tên", "Lần đầu đăng nhập (JST)", "Hoạt động gần nhất (JST)", "Quyền",
+  "Thêm hoạt động", "Nguồn mới", "Sửa chuyến", "Chuyến đi mới", "Lưu hoạt động",
   "Tìm người hoặc địa điểm", "Tạo lịch mới", "Gắn lịch có sẵn", "Không thực hiện",
   "Chỉnh sửa", "Cài đặt chung", "Cách tính hạn mức", "Quản trị viên", "Hạn mức",
   "Mô hình và suy nghĩ", "Mức suy nghĩ", "Yêu cầu/ngày", "Yêu cầu/tuần",
@@ -108,7 +108,7 @@ for (const locale of ["en", "ja"]) {
             await composer.fill("");
             await page.getByRole("button", { name: t("assistant.history"), exact: true }).click();
             await expect(page.getByRole("navigation", { name: t("assistant.conversationHistory") })).toBeVisible();
-            await auditTranslatedSurface(page, viewport, testInfo, "assistant-history");
+            await auditTranslatedSurface(page, viewport, testInfo, "assistant-history", viewport.width >= 1440); // The phone drawer covers the header switcher.
           }
           if (name === "tracker") {
             await page.getByRole("button", { name: t("nav.invite"), exact: true }).click();

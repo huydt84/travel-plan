@@ -3,6 +3,7 @@ import adminShellStyles from "../src/styles/admin-shell.module.css";
 import scheduleEditorStyles from "../src/styles/schedule-editor.module.css";
 
 import Button from "./ui/Button";
+import MetaList from "./ui/MetaList";
 import { requestJson as api } from "../lib/request-json.mjs";
 
 import Link from "next/link";
@@ -779,16 +780,16 @@ export default function AdminApp({
               {t("adminExtra.message029")}
             </Button>
           </div>
+          {scope === "admin" && <label className={adminShellStyles["ownership-filter"]}>
+            <span>{t("visibility.ownershipFilter")}</span>
+            <select value={ownershipFilter} onChange={(event) => {
+              const next = event.target.value; setOwnershipFilter(next);
+              loadTrips(null, next).then(refreshPlan).catch((requestError) => setError(adminErrorMessage(requestError, t, locale)));
+            }}>
+              <option value="all">{t("visibility.allTrips")}</option><option value="mine">{t("visibility.myLedTrips")}</option><option value="others">{t("visibility.otherTrips")}</option>
+            </select>
+          </label>}
           <div className={adminShellStyles["trip-list"]}>
-            {scope === "admin" && <label className={adminShellStyles["ownership-filter"]}>
-              <span>{t("visibility.ownershipFilter")}</span>
-              <select value={ownershipFilter} onChange={(event) => {
-                const next = event.target.value; setOwnershipFilter(next);
-                loadTrips(null, next).then(refreshPlan).catch((requestError) => setError(adminErrorMessage(requestError, t, locale)));
-              }}>
-                <option value="all">{t("visibility.allTrips")}</option><option value="mine">{t("visibility.myLedTrips")}</option><option value="others">{t("visibility.otherTrips")}</option>
-              </select>
-            </label>}
             {trips.map((trip) => (
               <button
                 className={`${adminShellStyles["trip-list-item"]}${selectedSlug === trip.slug ? " active" : ""}`}
@@ -797,12 +798,10 @@ export default function AdminApp({
                 key={trip.slug}
               >
                 <strong>{trip.title}</strong>
-                <code>{trip.slug}</code>
                 <span>
-                  {formatTripDateRange(trip, {}, intlLocale)} ·{" "}
-                  {trip.scheduleCount} {t("adminExtra.message030")}
+                  {formatTripDateRange(trip, {}, intlLocale)}
                 </span>
-                <span>{trip.leader?.displayName || t("visibility.leader")} · {trip.memberCount} {t("visibility.people")}</span>
+                <span>{trip.leader?.displayName || t("visibility.leader")}</span>
               </button>
             ))}
             {!trips.length && (
@@ -825,15 +824,14 @@ export default function AdminApp({
           {!tripEditor && loadingPlan && <PlanSkeleton />}
           {!tripEditor && !loadingPlan && plan && (
             <>
-              <div className={scheduleEditorStyles["plan-summary"]}>
+              <div className={scheduleEditorStyles["plan-summary"]} data-trip-slug={plan.trip.slug}>
                 <div>
                   <h2>{plan.trip.title}</h2>
-                  <code className={scheduleEditorStyles["plan-slug"]}>
-                    {plan.trip.slug}
-                  </code>
                   <p>
-                    {formatTripDateRange(plan.trip, {}, intlLocale)} ·{" "}
-                    {plan.trip.location} · {plan.trip.timezone} · {plan.trip.currency}
+                    <MetaList>
+                      {formatTripDateRange(plan.trip, {}, intlLocale)}
+                      {plan.trip.location}
+                    </MetaList>
                   </p>
                   <div
                     className={scheduleEditorStyles["trip-date-controls"]}
@@ -940,7 +938,7 @@ export default function AdminApp({
                 return (
                   <section className={scheduleEditorStyles["admin-sources"]} aria-labelledby={headingId} key={kind}>
                     <div className={`${adminShellStyles["admin-section-head"]} ${scheduleEditorStyles["source-heading"]}`}>
-                      <h2 id={headingId}>{sources.length} {t(isRoute ? "adminSources.route" : "adminSources.reference")}</h2>
+                      <h2 id={headingId}>{t(isRoute ? "adminSources.route" : "adminSources.reference")}</h2>
                       <Button
                         variant="primary"
                         type="button"
@@ -969,7 +967,7 @@ export default function AdminApp({
                             key={source.number}
                           >
                             <span className={scheduleEditorStyles["admin-source-number"]}>
-                              {String(source.number).padStart(2, "0")}
+                              {source.number}
                             </span>
                             <a className={scheduleEditorStyles["admin-source-link"]} href={source.url} target="_blank" rel="noreferrer">
                               <span className={scheduleEditorStyles["admin-source-copy"]}>
@@ -1007,8 +1005,7 @@ export default function AdminApp({
               >
                 <div className={`${adminShellStyles["admin-section-head"]} ${scheduleEditorStyles["place-heading"]}`}>
                   <div>
-                    <h2 id="admin-places-title">{t("adminPlaces.title")} · {plan.places.length}</h2>
-                    <p>{t("adminPlaces.description")}</p>
+                    <h2 id="admin-places-title">{t("adminPlaces.title")}</h2>
                   </div>
                   <Button
                     variant="primary"
@@ -1049,13 +1046,7 @@ export default function AdminApp({
                 className={`${adminShellStyles["admin-section-head"]} ${scheduleEditorStyles["schedule-heading"]}`}
               >
                 <div>
-                  <h2>
-                    {plan.itinerary.length} {t("adminExtra.message039")}
-                  </h2>
-                  <p>
-                    {plan.branchGroups?.length || 0}{" "}
-                    {t("adminExtra.message040")}
-                  </p>
+                  <h2>{t("adminExtra.message039")}</h2>
                 </div>
                 <div
                   className={scheduleEditorStyles["schedule-heading-actions"]}
@@ -1420,7 +1411,7 @@ export default function AdminApp({
                         >
                           <small>
                             {activity
-                              ? `${activity.start} · ${activity.title}`
+                              ? `${activity.start} ${activity.title}`
                               : t("adminExtra.message055")}
                           </small>
                           <p>{suggestion.body}</p>
@@ -1545,7 +1536,7 @@ function MemberManager({ members, email, busy, error, onEmailChange, onAdd, onRe
   return (
     <section className={adminShellStyles["member-section"]} aria-labelledby="trip-members-title">
       <div className={adminShellStyles["admin-section-head"]}>
-        <div><h2 id="trip-members-title">{t("visibility.members")}</h2><p>{t("visibility.memberHelp")}</p></div>
+        <div><h2 id="trip-members-title">{t("visibility.members")}</h2></div>
         <button className={adminShellStyles["member-email-action"]} type="button" onClick={onInvite}>
           <ActionIcon name="invite" />
           <span>{t("visibility.emailMembers")}</span>
@@ -1563,10 +1554,10 @@ function MemberManager({ members, email, busy, error, onEmailChange, onAdd, onRe
             <span className={adminShellStyles["member-stop"]} aria-hidden="true" />
             <span className={adminShellStyles["member-identity"]}><strong>{member.displayName}</strong><small>{member.email}</small></span>
             <strong className={adminShellStyles["member-role"]}>{member.role === "leader" ? t("visibility.leader") : t("visibility.member")}</strong>
-            {member.role !== "leader" && <label className={adminShellStyles["member-expense-permission"]}>
+            {member.role !== "leader" && <label className={adminShellStyles["member-expense-permission"]} title={t("expenses.permissionHelp")}>
               <input type="checkbox" checked={Boolean(member.canManageExpenses)} disabled={busy}
                 onChange={(event) => onExpensePermission(member.email, event.target.checked)} />
-              <span><strong>{t("expenses.permission")}</strong><small>{t("expenses.permissionHelp")}</small></span>
+              <span><strong>{t("expenses.permission")}</strong></span>
             </label>}
             {member.role !== "leader" && <span className={adminShellStyles["member-actions"]}>
               <Button type="button" variant="ghost" disabled={busy} onClick={() => onTransfer(member.email)}>{t("visibility.makeLeader")}</Button>
@@ -1587,7 +1578,7 @@ function AuditTimeline({ events }) {
       <div className={adminShellStyles["audit-list"]}>
         {events.map((event) => <article key={event.id}>
           <time>{new Intl.DateTimeFormat(intlLocale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(event.createdAt))}</time>
-          <div><strong>{event.actor.name}</strong><p>{event.action}</p><small>{event.source} · {event.entity.type}{event.entity.id ? ` · ${event.entity.id}` : ""}</small></div>
+          <div><strong>{event.actor.name}</strong><p>{event.action}</p><small><MetaList>{event.source}{event.entity.type}{event.entity.id}</MetaList></small></div>
         </article>)}
         {!events.length && <p className={scheduleEditorStyles["admin-empty"]}>{t("visibility.noAudit")}</p>}
       </div>
@@ -1681,9 +1672,7 @@ function ScheduleRow({
       <div className={scheduleEditorStyles["admin-schedule-copy"]}>
         <span>
           <TypeIcon type={item.type} />{" "}
-          {locale === "vi"
-            ? item.type
-            : translateActivityType(locale, item.type)}
+          {translateActivityType(locale, item.type)}
         </span>
         <h3>{item.title}</h3>
         {item.detail && <p>{item.detail}</p>}
@@ -1887,13 +1876,11 @@ function BranchGroupAdmin({
           <span>
             {startsTrip
               ? t("adminExtra.message094")
-              : t("adminExtra.message095")}{" "}
-            · {group.branches.length} {t("adminExtra.message096")}
+              : t("adminExtra.message095")}
           </span>
           <h3 id={`branch-group-${group.id}`}>{group.title}</h3>
           <p>
-            {t("adminExtra.message097")} <strong>{selected.label}</strong> ·{" "}
-            {selected.condition}
+            {t("adminExtra.message097")} <strong>{selected.label}</strong>
           </p>
         </div>
         <Button
@@ -2027,7 +2014,7 @@ function BranchOptionAdmin({
         <div>
           <span>
             {selected ? t("adminExtra.message103") : t("adminExtra.message104")}
-            {branch.isDefault ? t("adminExtra.message105") : ""}
+            {branch.isDefault ? ` ${t("adminExtra.message105")}` : ""}
           </span>
           <h4>{branch.label}</h4>
           <p>{branch.condition}</p>

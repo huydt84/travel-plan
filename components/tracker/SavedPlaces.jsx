@@ -34,7 +34,6 @@ export default function SavedPlaces({ places = [], activities = [], canManage = 
             {editor && !editor.place ? t("adminPlaces.cancel") : t("adminPlaces.add")}
           </Button>}
         </div>
-        <p>{t("trackerExtra.savedPlacesDescription")}</p>
       </header>
       {editor && !editor.place && <PlaceForm key="new-place" onSave={save} onCancel={() => setEditor(null)} />}
       {error && <p className="form-error" role="alert">{error}</p>}
@@ -44,7 +43,7 @@ export default function SavedPlaces({ places = [], activities = [], canManage = 
           return (
             <li key={place.id}>
               {editor?.place?.id === place.id ? <PlaceForm key={place.id} place={place} onSave={save} onCancel={() => setEditor(null)} /> : <article id={`place-${place.id}`} tabIndex={-1}>
-                <span className={styles["saved-place-number"]} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles["saved-place-number"]} aria-hidden="true">{index + 1}</span>
                 <div className={styles["saved-place-identity"]}>
                   <h3>{place.name}</h3>
                   {place.address && <address>{place.address}</address>}

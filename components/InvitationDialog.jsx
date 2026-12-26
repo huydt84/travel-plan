@@ -1,5 +1,6 @@
 "use client";
 import Footer from "./ui/Footer";
+import MetaList from "./ui/MetaList";
 import styles from "./InvitationDialog.module.css";
 import Button from "./ui/Button";
 
@@ -715,7 +716,7 @@ export default function InvitationDialog({
               <h2>{t("invitationsExtra.inviteLocation", { location: trip.location })}</h2>
             </DialogTitle>
             <p>
-              {trip.title} · {formatInvitationTripDate(trip, intlLocale)}
+              <MetaList>{trip.title}{formatInvitationTripDate(trip, intlLocale)}</MetaList>
             </p>
           </div>
           <button

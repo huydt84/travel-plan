@@ -14,7 +14,7 @@ export default function ShareTripDialog({ minutes, copying, copied, error, onClo
           <DialogTitle asChild><h2>{t("share.title")}</h2></DialogTitle>
           <DialogDescription>{t("share.description")}</DialogDescription>
         </div>
-        <button type="button" className={styles.close} onClick={onClose} disabled={copying} aria-label={t("common.close")}>×</button>
+        <button type="button" className={styles.close} onClick={onClose} disabled={copying} aria-label={t("common.close")}><ActionIcon name="close" /></button>
       </div>
       <form onSubmit={onSubmit}>
         <label className={styles.linkLabel} htmlFor="share-minutes">{t("share.minutesLabel")}</label>

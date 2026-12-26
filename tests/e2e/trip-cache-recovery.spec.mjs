@@ -22,12 +22,12 @@ test(`home recovers a deleted cached trip at ${viewport.width}`, async ({ page, 
     await page.getByRole("combobox", { name: "Chọn chuyến đi" }).click();
     await expect(page.getByRole("option", { name: /Disposable cache regression/ })).toHaveCount(1);
     await page.goto(`/admin/trips?trip=${slug}`);
-    await expect(page.locator(".plan-summary .plan-slug")).toHaveText(slug);
+    await expect(page.locator(".plan-summary")).toHaveAttribute("data-trip-slug", slug);
     await sql`DELETE FROM trips WHERE slug=${slug}`;
     const adminResponse = await page.goto(`/admin/trips?trip=${slug}`);
     expect(adminResponse.status()).toBe(200);
-    await expect(page.locator(".plan-summary .plan-slug")).not.toHaveText(slug);
-    await expect(page.locator(".trip-list-item code").filter({ hasText: slug })).toHaveCount(0);
+    await expect(page.locator(".plan-summary")).not.toHaveAttribute("data-trip-slug", slug);
+    await expect(page.locator(".trip-list-item").filter({ hasText: "Disposable cache regression" })).toHaveCount(0);
     const response = await page.goto("/");
     expect(response.status()).toBe(200);
     await expect(page.getByRole("combobox", { name: "Chọn chuyến đi" })).toBeVisible();

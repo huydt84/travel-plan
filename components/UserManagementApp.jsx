@@ -24,15 +24,14 @@ const loginTimeOptions = {
 };
 
 function LoginTime({ value }) {
-  const { t, intlLocale } = useLocale();
+  const { intlLocale } = useLocale();
   const loginTimeFormatter = new Intl.DateTimeFormat(
     intlLocale,
     loginTimeOptions,
   );
   return (
     <time dateTime={value}>
-      <span>{loginTimeFormatter.format(new Date(value))}</span>
-      <small>{t("adminExtra.message114")}</small>
+      {loginTimeFormatter.format(new Date(value))}
     </time>
   );
 }
@@ -120,9 +119,6 @@ export default function UserManagementApp({
         <div className={invitationManagementStyles["admin-users-head"]}>
           <div>
             <h2 id="admin-users-title">{t("admin.userActivity")}</h2>
-            <p>
-              {userRows.length} {t("adminExtra.message116")}
-            </p>
           </div>
         </div>
         {userRows.length ? (
@@ -132,8 +128,8 @@ export default function UserManagementApp({
                 <tr>
                   <th scope="col">{t("profile.displayName")}</th>
                   <th scope="col">{t("adminExtra.message117")}</th>
-                  <th scope="col">{t("adminExtra.message118")}</th>
-                  <th scope="col">{t("adminExtra.message119")}</th>
+                  <th scope="col">{t("adminExtra.message118")} (JST)</th>
+                  <th scope="col">{t("adminExtra.message119")} (JST)</th>
                   <th scope="col">{t("adminExtra.message120")}</th>
                 </tr>
               </thead>
@@ -156,10 +152,10 @@ export default function UserManagementApp({
                     <td data-label={t("adminExtra.message117")}>
                       {loginUser.email}
                     </td>
-                    <td data-label={t("adminExtra.message118")}>
+                    <td data-label={`${t("adminExtra.message118")} (JST)`}>
                       <LoginTime value={loginUser.first_login} />
                     </td>
-                    <td data-label={t("adminExtra.message119")}>
+                    <td data-label={`${t("adminExtra.message119")} (JST)`}>
                       <LoginTime value={loginUser.last_active_at} />
                     </td>
                     <td
@@ -172,8 +168,7 @@ export default function UserManagementApp({
                         <span
                           className={`${invitationManagementStyles["user-role-badge"]} is-owner`}
                         >
-                          {t("adminExtra.message121")}{" "}
-                          <small>{t("adminExtra.message122")}</small>
+                          {t("adminExtra.message121")}
                         </span>
                       ) : viewer.isOwner ? (
                         <>

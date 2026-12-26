@@ -10,7 +10,7 @@ import { requestJson } from "../lib/request-json.mjs";
 
 import Link from "next/link";
 import { signIn } from "../lib/auth-client.mjs";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import NotificationCenter from "./NotificationCenter";
 import LanguageSwitcher from "./LanguageSwitcher";
 import TripRequestDetails, {
@@ -186,15 +186,6 @@ function RequestWorkspace({ viewer, initialRequests }) {
     }
   };
 
-  const counts = useMemo(
-    () => ({
-      open: requests.filter((request) => request.state === "open").length,
-      fulfilled: requests.filter((request) => request.state === "fulfilled")
-        .length,
-    }),
-    [requests],
-  );
-
   return (
     <main className={tripRequestsStyles["request-shell"]}>
       <header className={tripRequestsStyles["request-header"]}>
@@ -203,7 +194,6 @@ function RequestWorkspace({ viewer, initialRequests }) {
             {t("common.backToTrip")}
           </Link>
           <h1>{t("requests.title")}</h1>
-          <p>{t("requests.description")}</p>
         </div>
         <div className={tripRequestsStyles["request-header-tools"]}>
           <LanguageSwitcher />
@@ -211,20 +201,6 @@ function RequestWorkspace({ viewer, initialRequests }) {
           <ViewerMenu viewer={viewer} />
         </div>
       </header>
-      <div
-        className={tripRequestsStyles["request-status-band"]}
-        aria-label={t("requests.summary")}
-      >
-        <span>
-          <strong>{counts.open}</strong> {t("requests.open")}
-        </span>
-        <span>
-          <strong>{counts.fulfilled}</strong> {t("requests.fulfilled")}
-        </span>
-        <span>
-          <strong>{requests.length}</strong>{t("invitationsExtra.totalRequests")}
-        </span>
-      </div>
       {error && (
         <p className={adminShellStyles["admin-alert"]} role="alert">
           {t(error.suffix, { error: invitationErrorText(t, locale, error, "invitationsExtra.updateRequestError") })}
@@ -300,7 +276,7 @@ function RequestWorkspace({ viewer, initialRequests }) {
               <header className={tripRequestsStyles["request-ticket-head"]}>
                 <div>
                   <span>{t(`requests.status.${selected.state}`)}</span>
-                  <h2>{selected.places.join(" · ")}</h2>
+                  <h2>{selected.places.join(", ")}</h2>
                 </div>
                 <div className={tripRequestsStyles["request-ticket-actions"]}>
                   {selected.state === "open" && (
@@ -372,14 +348,8 @@ function TripRequestForm({ editor, busy, onChange, onSave, onCancel }) {
     >
       <header>
         <div>
-          <span>
-            {editor.mode === "new" ? t("requests.new") : t("requests.editing")}
-          </span>
-          <h2>{t("requests.whereToGo")}</h2>
+          <h2>{editor.mode === "new" ? t("requests.new") : t("requests.editing")}</h2>
         </div>
-        <Button variant="ghost" type="button" onClick={onCancel}>
-          {t("common.close")}
-        </Button>
       </header>
       <div className={tripRequestsStyles["request-date-fields"]}>
         <label>
@@ -410,7 +380,7 @@ function TripRequestForm({ editor, busy, onChange, onSave, onCancel }) {
             className={tripRequestsStyles["request-place-field"]}
             key={index}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{index + 1}</span>
             <label>
               <span className="sr-only">{t("requests.placeNumber", { number: index + 1 })}</span>
               <input
@@ -461,7 +431,7 @@ function TripRequestForm({ editor, busy, onChange, onSave, onCancel }) {
             className={tripRequestsStyles["request-source-field"]}
             key={index}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{index + 1}</span>
             <label>
               {t("requests.sourceLabel")}
               <input

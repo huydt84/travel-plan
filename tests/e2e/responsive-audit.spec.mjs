@@ -160,6 +160,7 @@ for (const viewport of authViewports) {
       await expect(intro).toBeVisible();
       await expect(privacy).toBeVisible();
       await expect(button).toBeVisible();
+      await expect(panel).not.toContainText("AUTH");
       const boxes = await Promise.all([heading, intro, panel, privacy, button].map((locator) => locator.boundingBox()));
       const [headingBox, introBox, panelBox, privacyBox, buttonBox] = boxes;
       const layout = await heading.evaluate((element) => {
@@ -230,6 +231,31 @@ for (const viewport of viewports) {
         await surface.setup?.(page);
         await expect(surface.ready(page)).toBeVisible();
         if (["admin source editor", "admin route editor"].includes(surface.name)) await surface.ready(page).scrollIntoViewIfNeeded();
+        if (surface.name === "assistant history") {
+          await expect(page.getByTestId("language-switcher").filter({ visible: true })).toHaveCount(1);
+        }
+        if (surface.name === "member trip requests") {
+          // Section headings used to sit on the fieldset's top border.
+          const offsets = await page.locator(".request-repeatable").evaluateAll((sections) => sections.map((section) =>
+            section.querySelector("legend").getBoundingClientRect().top - section.getBoundingClientRect().top));
+          expect(offsets).toHaveLength(2);
+          for (const offset of offsets) expect(offset).toBeGreaterThanOrEqual(20);
+        }
+        if (surface.name === "admin trips") {
+          const geometry = await page.evaluate(() => {
+            const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+            return {
+              filterBottom: box('[class*="ownership-filter"]').bottom,
+              firstTripTop: box(".trip-list-item").top,
+              titleBottom: box(".admin-header h1").bottom,
+              userTop: box(".admin-user").top,
+            };
+          });
+          // Trip cards used to share the filter's scroll row on phones and cover it.
+          expect(geometry.firstTripTop).toBeGreaterThanOrEqual(geometry.filterBottom);
+          // Vietnamese dots below the title used to touch the account line.
+          expect(geometry.userTop - geometry.titleBottom).toBeGreaterThanOrEqual(16);
+        }
         if (surface.name === "assistant management") {
           await expect(page.getByRole("button", { name: "Trợ lý", exact: true })).toHaveCount(0);
         }
@@ -347,7 +373,7 @@ for (const viewport of viewports) {
             expect(control.left).toBeGreaterThanOrEqual(control.groupLeft - 1);
             expect(control.right).toBeLessThanOrEqual(control.groupRight + 1);
           }
-          const memberDelete = page.getByRole("button", { name: "Xóa", exact: true });
+          const memberDelete = page.getByRole("button", { name: "Xóa", exact: true }).first();
           await expect(memberDelete).toBeVisible();
           const memberLayout = await memberDelete.evaluate((button) => {
             const row = button.closest("li");

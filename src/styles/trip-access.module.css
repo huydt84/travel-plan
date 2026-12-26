@@ -3,7 +3,7 @@
 .brand { display: flex; align-items: center; gap: 11px; align-self: stretch; padding: 12px 18px; border-right: 1px solid var(--navy); color: var(--navy); font: 700 23px/1 var(--display); letter-spacing: .015em; text-decoration: none; text-transform: uppercase; }
 .brand :global(.type-icon) { width: 27px; height: 27px; color: var(--green); }
 .utilities { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
-.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 180px; min-height: 570px; margin-top: 18px; overflow: hidden; border: 2px solid var(--navy); background: var(--paper-bright); }
+.stage { position: relative; display: grid; min-height: 570px; margin-top: 18px; overflow: hidden; border: 2px solid var(--navy); background: var(--paper-bright); }
 .contentRow { display: contents; }
 .signedOutStage { display: flex; flex-direction: column; align-items: center; gap: 48px; min-height: 0; padding: 64px clamp(28px, 5vw, 72px); }
 .signedOutStage .contentRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); align-items: center; gap: clamp(48px, 5vw, 80px); width: min(100%, 1100px); }
@@ -19,16 +19,10 @@
 .actions button:hover,.primary:hover { background: var(--green-dark); transform: translateY(-1px); }
 .secondary:hover { background: var(--paper); }
 .actions :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.signal { display: grid; align-content: space-between; padding: 24px 18px; border-left: 1px solid var(--navy); color: white; background: var(--green); writing-mode: vertical-rl; }
-.signal strong { font: 700 48px/1 var(--display); letter-spacing: -.02em; }
-.signal span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.authPanel { position: relative; z-index: 1; border: 2px solid var(--navy); background: var(--paper-bright); }
-.authHeading { display: grid; gap: 10px; padding: 24px; color: white; background: var(--green); }
-.authHeading strong { font: 700 48px/1 var(--display); letter-spacing: -.02em; }
-.authHeading span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.authPanel p { margin: 0; padding: 28px 24px 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
-.authPanel .actions { margin: 28px 24px 24px; }
-.routeLine { position: absolute; right: 178px; bottom: 72px; left: 0; display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--navy); }
+.authPanel { position: relative; z-index: 1; }
+.authPanel p { margin: 0; padding: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.authPanel .actions { margin: 24px 0 0; }
+.routeLine { position: absolute; right: 0; bottom: 72px; left: 0; display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--navy); }
 .routeLine span { width: 14px; height: 14px; margin-top: -8px; border: 2px solid var(--navy); border-radius: 50%; background: var(--yellow); }
 .signedOutStage .routeLine { position: relative; inset: auto; width: min(100%, 1100px); }
 @media (max-width: 1000px) {
@@ -50,10 +44,6 @@
   .signedOutStage { min-height: 0; }
   .signedOutStage .copy h1 { font-size: clamp(48px, 17vw, 68px); }
   .authPanel { width: 100%; }
-  .authHeading { padding: 20px; }
-  .authPanel p { padding: 22px 20px 0; font-size: 15px; }
-  .authPanel .actions { margin: 22px 20px 20px; }
-  .signal { position: absolute; right: 0; bottom: 0; left: 0; display: flex; min-height: 70px; align-items: center; justify-content: space-between; border-top: 1px solid var(--navy); border-left: 0; writing-mode: horizontal-tb; }
-  .signal strong { font-size: 34px; }
-  .routeLine { right: 0; bottom: 68px; }
+  .authPanel p { font-size: 15px; }
+  .routeLine { bottom: 68px; }
 }

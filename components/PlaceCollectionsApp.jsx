@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import AdminNav from "./AdminNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Button from "./ui/Button";
+import MetaList from "./ui/MetaList";
 import { useLocale } from "./LocaleProvider";
 import { requestJson } from "../lib/request-json.mjs";
 import { localizeCollectionError } from "../lib/i18n-collections.mjs";
@@ -91,8 +92,8 @@ export default function PlaceCollectionsApp({ viewer, initialCollections, initia
         <Button variant="primary" className="small" onClick={() => { setImporting(true); setPreview(null); setSelected(null); setError(""); }}>{t("collections.new")}</Button></div>
         <div className={shell["trip-list"]}>{collections.map((collection) => <button key={collection.id} disabled={busy === "load"}
           className={`${shell["trip-list-item"]}${selected?.id === collection.id && !importing ? " active" : ""}`} onClick={() => choose(collection)}>
-          <strong>{collection.name}</strong><span>{collection.activeCount} {t("collections.active")} / {collection.removedCount} {t("collections.removed")}</span>
-          {collection.archived && <code>{t("collections.archive")}</code>}</button>)}
+          <strong>{collection.name}</strong><span>{collection.activeCount} {t("collections.active")}</span>
+          {collection.archived && <span>{t("collections.archive")}</span>}</button>)}
           {!collections.length && <p className={styles.sidebarEmpty}>{t("collections.empty")}</p>}</div></aside>
       <section className={shell["admin-content"]}>
         {importing && !preview && <ImportForm t={t} url={url} setUrl={setUrl} busy={busy === "preview"} onSubmit={() => check()} />}
@@ -109,13 +110,12 @@ export default function PlaceCollectionsApp({ viewer, initialCollections, initia
 
 function ImportForm({ t, url, setUrl, busy, onSubmit }) {
   return <form className={styles.importForm} onSubmit={(event) => { event.preventDefault(); onSubmit(); }}><h2>{t("collections.new")}</h2><p>{t("collections.description")}</p>
-    <label>{t("collections.url")}<input type="url" required autoFocus value={url} onChange={(event) => setUrl(event.target.value)} placeholder={t("collections.urlPlaceholder")} />
-      <small>{t("collections.urlHelp")}</small></label><Button variant="primary" disabled={busy}>{busy ? t("collections.checking") : t("collections.check")}</Button></form>;
+    <label>{t("collections.url")}<input type="url" required autoFocus value={url} onChange={(event) => setUrl(event.target.value)} placeholder={t("collections.urlPlaceholder")} /></label><Button variant="primary" disabled={busy}>{busy ? t("collections.checking") : t("collections.check")}</Button></form>;
 }
 function Search({ t, value, onChange }) { return <label className={styles.search}>{t("collections.search")}<input type="search" value={value} onChange={(event) => onChange(event.target.value)} /></label>; }
 function Preview({ preview, items, query, setQuery, t, busy, onApply, onCancel, onMore }) {
-  return <section className={styles.preview} aria-labelledby="collection-preview-title"><div className={styles.heading}><div><h2 id="collection-preview-title">{preview.title}</h2><p>{preview.summary.total} {t("collections.totalPlaces")}</p><p>{t("collections.notSaved")}</p></div><a href={preview.publicUrl} target="_blank" rel="noreferrer">{t("collections.openMaps")}</a></div>
-    <dl className={styles.counts}>{changeKeys.map((key) => <div key={key} data-change={key}><dt>{t(`collections.${key}`)}</dt><dd>{preview.summary[key]}</dd></div>)}</dl>
+  return <section className={styles.preview} aria-labelledby="collection-preview-title"><div className={styles.heading}><div><h2 id="collection-preview-title">{preview.title}</h2><p>{t("collections.notSaved")}</p></div><a href={preview.publicUrl} target="_blank" rel="noreferrer">{t("collections.openMaps")}</a></div>
+    <p className={styles.changes}><MetaList>{changeKeys.filter((key) => preview.summary[key] > 0).map((key) => `${t(`collections.${key}`)}: ${preview.summary[key]}`)}</MetaList></p>
     {preview.summary.warnings?.length > 0 && <div className={styles.warnings} role="status"><strong>{t("collections.warnings")}</strong><ul>{preview.summary.warnings.map((warning,index) => <li key={`${warning.code}-${index}`}>{warning.code === "DUPLICATE_PLACES" ? t("collections.warningDuplicates", { count: warning.count }) : warning.code}</li>)}</ul></div>}
     <div className={styles.toolbar}><Search t={t} value={query} onChange={setQuery} /><div><Button variant="ghost" onClick={onCancel}>{t("collections.cancel")}</Button><Button variant="primary" disabled={Boolean(busy)} onClick={onApply}>{busy === "apply" ? t("collections.applying") : t("collections.apply")}</Button></div></div>
     <PlaceRows items={items} t={t} preview />
@@ -125,8 +125,8 @@ function Preview({ preview, items, query, setQuery, t, busy, onApply, onCancel, 
 function Collection({ collection, items, query, setQuery, t, locale, busy, displayName, setDisplayName, onRename, onSync, onArchive, onHide, onMore }) {
   return <section aria-labelledby="collection-title"><div className={styles.heading}><div><h2 id="collection-title">{collection.name}</h2><p>{collection.description}</p>
     {collection.name !== collection.sourceTitle && <p className={styles.meta}>{t("collections.sourceTitle")}: {collection.sourceTitle}</p>}
-    <p className={styles.meta}>{collection.activeCount} {t("collections.active")} / {collection.removedCount} {t("collections.removed")} / {collection.hiddenCount} {t("collections.hidden")}</p>
-    <p className={styles.meta}>{t("collections.lastSync")}: {formatDate(collection.lastSyncedAt, locale)} / {t("collections.parser")}: {collection.parserVersion}</p></div>
+    <p className={styles.meta}><MetaList>{["active", "removed", "hidden"].filter((key) => collection[`${key}Count`] > 0).map((key) => `${collection[`${key}Count`]} ${t(`collections.${key}`)}`)}</MetaList></p>
+    <p className={styles.meta}>{t("collections.lastSync")}: {formatDate(collection.lastSyncedAt, locale)}</p></div>
     <a href={collection.publicUrl} target="_blank" rel="noreferrer">{t("collections.openMaps")}</a></div>
     <form className={styles.rename} onSubmit={(event) => { event.preventDefault(); onRename(); }}><label>{t("collections.localName")}<input value={displayName} maxLength={160} onChange={(event) => setDisplayName(event.target.value)} /></label><Button variant="ghost" disabled={Boolean(busy) || displayName === collection.name}>{t("collections.saveName")}</Button></form>
     <div className={styles.toolbar}><Search t={t} value={query} onChange={setQuery} /><div><Button variant="ghost" disabled={Boolean(busy) || collection.archived} onClick={onSync}>{busy === "preview" ? t("collections.checking") : t("collections.resync")}</Button>
@@ -138,9 +138,8 @@ function Collection({ collection, items, query, setQuery, t, locale, busy, displ
 function PlaceRows({ items, t, preview = false, busy, onHide }) {
   if (!items.length) return <p className={styles.emptyRows}>{t("collections.noPlaces")}</p>;
   return <ol className={styles.places}>{items.map((item) => <li key={`${item.id || item.position}-${item.change || "saved"}`} data-change={item.change} data-removed={Boolean(item.sourceRemovedAt)} data-hidden={Boolean(item.hiddenAt)}>
-    <div className={styles.placeIndex}>{String(item.position + 1).padStart(2,"0")}</div><div className={styles.placeBody}><div><h3>{item.name}</h3>
-      {preview && item.change && <strong className={styles.change}>{t(`collections.${item.change}`)}</strong>}</div>{item.address && <p>{item.address}</p>}{item.note && <p><strong>{t("collections.note")}:</strong> {item.note}</p>}
-      <details><summary>{t("collections.identifiers")}</summary><code>{(item.externalIds || []).map((id) => `${id.kind}: ${id.value}`).join(" / ") || item.id}</code></details></div>
+    <div className={styles.placeIndex}>{item.position + 1}</div><div className={styles.placeBody}><div><h3>{item.name}</h3>
+      {preview && item.change && <strong className={styles.change}>{t(`collections.${item.change}`)}</strong>}</div>{item.address && <p>{item.address}</p>}{item.note && <p><strong>{t("collections.note")}:</strong> {item.note}</p>}</div>
     <div className={styles.placeActions}><a href={item.mapsUrl} target="_blank" rel="noreferrer">{t("collections.openMaps")}</a>
       {!preview && !item.sourceRemovedAt && <Button variant="ghost" disabled={busy === `place-${item.id}`} onClick={() => onHide(item,!item.hiddenAt)}>{item.hiddenAt ? t("collections.show") : t("collections.hide")}</Button>}</div>
   </li>)}</ol>;

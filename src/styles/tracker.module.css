@@ -708,34 +708,6 @@
 .next-station:hover :global(.type-icon) {
   color: var(--yellow);
 }
-.station-legend {
-  composes: station-legend from global;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.station-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.legend-line {
-  composes: legend-line from global;
-  width: 27px;
-  height: 5px;
-  background: var(--line);
-}
-.legend-line:global(.active) {
-  background: var(--green);
-}
-.legend-line:global(.next) {
-  background: var(--yellow);
-}
 .mobile-route-board,
 .mobile-live-dock {
   display: none;

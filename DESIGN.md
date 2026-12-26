@@ -240,6 +240,8 @@ The palette is deliberately small and operational: navy establishes station auth
 
 **The Platform Voice Rule.** Use condensed type for destinations, status, and time; use the neutral sans for explanation, provenance, authorship, form entry, and conversation structure.
 
+**The Quiet Metadata Rule.** Separate short facts with space through `MetaList`, never with `·`, `|`, or `/`. State each fact once per screen: no counts beside a visible list, no zero-value badges or totals, and no internal identifiers such as slugs.
+
 **The Vietnamese Legibility Rule.** Never tighten Noto Sans body copy to mimic the condensed display face; preserve generous line-height and complete diacritics.
 
 ## Layout
@@ -315,7 +317,7 @@ Circles are semantic and scarce: route nodes, live indicators, and user avatars 
 
 ### Navigation
 
-The trip-control band is one ruled strip containing trip selector, member access, viewer actions, and local clock. Desktop cells are separated by 1px navy rules. At compact widths actions form a horizontally recoverable control rail. The Leader trip list and membership roster use timetable rows—never card grids—and the active trip becomes a solid route-green field. Signed-out and no-trip states retain the same route geometry without exposing trip data.
+The day selector appears only when a trip has more than one day or section. The trip-control band is one ruled strip containing trip selector, member access, viewer actions, and local clock. Desktop cells are separated by 1px navy rules. At compact widths actions form a horizontally recoverable control rail. The Leader trip list and membership roster use timetable rows—never card grids—and the active trip becomes a solid route-green field. Signed-out and no-trip states retain the same route geometry without exposing trip data.
 
 ### Route Spine and Nodes
 

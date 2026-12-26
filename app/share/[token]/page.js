@@ -7,6 +7,7 @@ import { resolveTripShareLink } from "../../../lib/trip-share-repository";
 import SharedTripActions from "../../../components/SharedTripActions";
 import SharedExpiryTime from "../../../components/SharedExpiryTime";
 import LanguageSwitcher from "../../../components/LanguageSwitcher";
+import MetaList from "../../../components/ui/MetaList";
 import styles from "../../../components/shared-trip.module.css";
 
 export const dynamic = "force-dynamic";
@@ -27,15 +28,15 @@ export default async function SharedTripPage({ params }) {
   const sources = new Map(data.sources.map((source) => [source.number, source]));
 
   return <main className={styles.shell}>
-    <header className={styles.topbar}><span className={styles.brand}>TRAVEL PLAN / {t("share.kicker")}</span><LanguageSwitcher /></header>
+    <header className={styles.topbar}><span className={styles.brand}>Travel Plan</span><LanguageSwitcher /></header>
     <div className={styles.hero}>
-      <div><span className={styles.kicker}>{t("share.readOnly")}</span><h1>{data.trip.title}</h1><p>{data.trip.location} · {dayLabel(data.trip.startDate)}{data.trip.endDate !== data.trip.startDate && ` – ${dayLabel(data.trip.endDate)}`}</p></div>
+      <div><h1>{data.trip.title}</h1><p><MetaList>{data.trip.location}{`${dayLabel(data.trip.startDate)}${data.trip.endDate !== data.trip.startDate ? ` – ${dayLabel(data.trip.endDate)}` : ""}`}</MetaList></p></div>
       <aside><strong>{t("share.duration", { minutes: link.minutes })}</strong><SharedExpiryTime expiresAt={link.expiresAt} intlLocale={LOCALE_META[locale].intl} label={t("share.expiresAt", { time: "{time}" })} /></aside>
     </div>
     <SharedTripActions itinerary={data} />
     <div className={styles.schedule}>
       {days.length ? days.map((day, index) => <section key={day} className={styles.day} aria-labelledby={`day-${index}`}>
-        <div className={styles.dayHeading}><span>{String(index + 1).padStart(2, "0")}</span><h2 id={`day-${index}`}>{dayLabel(day)}</h2></div>
+        <div className={styles.dayHeading}><span>{index + 1}</span><h2 id={`day-${index}`}>{dayLabel(day)}</h2></div>
         <ol>{data.itinerary.filter((item) => item.startDate === day).map((item, itemIndex) => <li key={`${day}-${itemIndex}`} className={styles.activity}>
           <time>{item.start}<small>{item.displayEnd || `${item.endDate !== item.startDate ? `${item.endDate} ` : ""}${item.end}`}</small></time>
           <div><h3>{item.title}</h3>{item.detail && <p>{item.detail}</p>}{item.refs.length > 0 && <div className={styles.refs}>{item.refs.map((number) => sources.has(number) && <a key={number} href={sources.get(number).url} target="_blank" rel="noreferrer" referrerPolicy="no-referrer">[{number}] {sources.get(number).title}</a>)}</div>}</div>
