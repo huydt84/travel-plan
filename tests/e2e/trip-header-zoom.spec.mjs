@@ -39,7 +39,7 @@ test("application and trip controls retain their actions on a narrow screen", as
   const appHeader = page.locator("header#top");
   const tripSection = page.locator(".trip-context");
   await expect(appHeader.getByRole("button", { name: "Trợ lý", exact: true })).toBeVisible();
-  await expect(appHeader.getByRole("link", { name: "Quản lý", exact: true })).toHaveAttribute("href", /\/trips\/manage/);
+  await expect(appHeader.getByRole("link", { name: "Quản trị", exact: true })).toHaveAttribute("href", /\/admin\/trips\?trip=/);
   const shareButton = tripSection.getByRole("button", { name: "Chia sẻ" });
   await expect(shareButton).toBeVisible();
   await expect(shareButton.locator("svg.action-icon")).toBeVisible();
@@ -75,7 +75,7 @@ test("application and trip controls retain their actions on a narrow screen", as
   }
 
   await appHeader.locator("nav a").click();
-  await expect(page).toHaveURL(new RegExp(`/trips/manage\\?trip=${tripSlug}`));
+  await expect(page).toHaveURL(new RegExp(`/admin/trips\\?trip=${tripSlug}`));
 });
 
 test("trip controls share the selector centerline and remain compact with a long title", async ({ page }) => {

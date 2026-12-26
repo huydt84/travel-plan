@@ -446,10 +446,6 @@
   color: var(--paper-bright);
   background: var(--navy);
 }
-.mobile-manage-link {
-  composes: mobile-manage-link from global;
-  display: none;
-}
 @media (max-width: 1280px) {
   .viewer-menu-trigger {
     min-width: 44px;
@@ -507,9 +503,6 @@
     grid-area: utilities;
     gap: 2px;
     padding: 0;
-  }
-  .mobile-manage-link {
-    display: flex;
   }
   .viewer-menu-trigger {
     min-width: 44px;

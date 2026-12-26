@@ -696,12 +696,12 @@ export default function TripTracker({
         <div className={navigationStyles["application-tools"]}>
         <nav className={navigationStyles["application-actions"]} aria-label={t("app.title")}>
           <AssistantLauncher tripSlug={data.trip.slug} />
-          {access?.canManage && (
+          {(viewer?.isAdmin || access?.canManage) && (
             <Link
               className={navigationStyles["admin-link"]}
-              href={`/trips/manage?trip=${encodeURIComponent(data.trip.slug)}`}
+              href={`${viewer?.isAdmin ? ADMIN_ROUTES.trips : "/trips/manage"}?trip=${encodeURIComponent(data.trip.slug)}`}
             >
-              {t("common.manage")}
+              {t(viewer?.isAdmin ? "nav.admin" : "common.manage")}
             </Link>
           )}
         </nav>

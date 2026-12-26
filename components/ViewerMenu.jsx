@@ -21,9 +21,6 @@ export default function ViewerMenu({ viewer }) {
   const localDev = viewer.authMode === "local-dev";
   const label = localDev && viewer.isOwner ? "Local admin" : displayName;
   const initial = label?.trim().charAt(0).toLocaleUpperCase(locale) || "T";
-  const manageClassName = localDev
-    ? navigationStyles["viewer-menu-item"]
-    : `${navigationStyles["viewer-menu-item"]} ${navigationStyles["mobile-manage-link"]}`;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -111,11 +108,11 @@ export default function ViewerMenu({ viewer }) {
           </button>
           {viewer.isAdmin && (
             <Link
-              className={manageClassName}
+              className={navigationStyles["viewer-menu-item"]}
               href={ADMIN_ROUTES.trips}
               onClick={() => setOpen(false)}
             >
-              {t("common.manage")}
+              {t("nav.adminArea")}
             </Link>
           )}
           {viewer.localPersonaSwitcher && (

@@ -53,20 +53,33 @@ test("owner invitation access contract is available to the sheet", async ({ page
   });
 });
 
-test("mobile owner opens management from the account disclosure", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+for (const viewport of [
+  { width: 320, height: 760 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+]) test(`owner can reach admin from the account menu at ${viewport.width}px`, async ({ page }, testInfo) => {
+  await page.setViewportSize(viewport);
   await gotoHealthy(page, "/");
 
-  await expect(page.locator(".desktop-manage-link")).toBeHidden();
   const accountButton = page.getByRole("button", { name: /Mở menu tài khoản/ });
   await accountButton.click();
 
   const accountGroup = page.getByRole("group", { name: "Tài khoản" });
-  await expect(accountGroup.getByRole("link", { name: "Quản lý", exact: true })).toBeVisible();
+  const adminLink = accountGroup.getByRole("link", { name: "Khu vực quản lý", exact: true });
+  await expect(adminLink).toBeVisible();
+  await expect(adminLink).toHaveAttribute("href", "/admin/trips");
+  const box = await adminLink.boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+  await page.screenshot({ path: testInfo.outputPath("account-admin-link.png") });
 
   await page.keyboard.press("Escape");
   await expect(accountGroup).toHaveCount(0);
   await expect(accountButton).toBeFocused();
+  await accountButton.click();
+  await accountGroup.getByRole("link", { name: "Khu vực quản lý", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/trips$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Quản lý lịch" })).toBeVisible();
 });
 
 test("invitation permission states gate the composer and recover after access errors", async ({ page, runtimeHealth }, testInfo) => {
