@@ -34,17 +34,18 @@ test("leader creates a short-lived public read-only link", async ({ request, bro
       expect(new Date(result.expiresAt).getTime() - Date.now()).toBeGreaterThan((minutes - 0.1) * 60_000);
       expect(await (await request.get(result.path)).text()).toContain(`${minutes} PHÚT`);
     }
-    for (const [viewport, timeZone] of [
-      [{ width: 320, height: 760 }, "Pacific/Honolulu"],
-      [{ width: 1440, height: 900 }, "Asia/Tokyo"],
-      [{ width: 1920, height: 1080 }, "America/New_York"],
+    for (const [viewport, timeZone, title, filename] of [
+      [{ width: 320, height: 760 }, "Pacific/Honolulu", "Shared Kyoto", "shared-kyoto"],
+      [{ width: 1440, height: 900 }, "Asia/Tokyo", "Đà Nẵng / 京都: 旅?", "đà-nẵng-京都-旅"],
+      [{ width: 1920, height: 1080 }, "America/New_York", "東京旅行", "東京旅行"],
     ]) {
+      expect((await request.patch(`/api/trips/${slug}`, { headers: asUser(leader), data: { title } })).status()).toBe(200);
       const context = await browser.newContext({ viewport, timezoneId: timeZone, permissions: ["clipboard-read", "clipboard-write"] });
       const page = await context.newPage();
       try {
         const response = await page.goto(path);
         expect(response.status()).toBe(200);
-        await expect(page.getByRole("heading", { name: "Shared Kyoto" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: title })).toBeVisible();
         const localExpiry = new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short", timeZone }).format(new Date(expiresAt));
         await expect(page.locator("main aside span")).toHaveText(`Hết hạn lúc ${localExpiry}`);
         await expect(page.getByText("Temple visit")).toBeVisible();
@@ -58,17 +59,30 @@ test("leader creates a short-lived public read-only link", async ({ request, bro
         expect(width, `shared page must fit ${viewport.width}px`).toBeLessThanOrEqual(viewport.width);
         await page.getByRole("button", { name: "Sao chép toàn bộ lịch trình" }).click();
         expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("09:00–10:00  Temple visit");
+        await page.clock.setFixedTime(new Date("2030-04-01T02:03:04.005Z"));
         const downloadPromise = page.waitForEvent("download");
         await page.getByRole("button", { name: "Xuất Markdown" }).click();
         const download = await downloadPromise;
-        expect(download.suggestedFilename()).toBe("shared-kyoto.md");
+        expect(download.suggestedFilename()).toBe(`${filename}_2030-04-01T02-03-04-005Z.md`);
         const markdown = await readFile(await download.path(), "utf8");
-        expect(markdown).toContain("# Shared Kyoto");
+        expect(markdown).toContain(`# ${title}`);
         expect(markdown).toContain("**09:00–10:00** Temple visit");
         expect(markdown).toContain("East gate");
-        await page.evaluate(() => { window.print = () => { window.__printCalled = true; }; });
+        await page.clock.setFixedTime(new Date("2030-04-01T02:03:04.006Z"));
+        const secondDownloadPromise = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Xuất Markdown" }).click();
+        expect((await secondDownloadPromise).suggestedFilename()).toBe(`${filename}_2030-04-01T02-03-04-006Z.md`);
+        const originalTitle = await page.title();
+        await page.evaluate(() => {
+          window.addEventListener("beforeprint", () => { window.__printTitle = document.title; });
+          window.print = () => {
+            window.dispatchEvent(new Event("beforeprint"));
+            window.dispatchEvent(new Event("afterprint"));
+          };
+        });
         await page.getByRole("button", { name: "Xuất PDF" }).click();
-        expect(await page.evaluate(() => window.__printCalled)).toBe(true);
+        expect(await page.evaluate(() => window.__printTitle)).toBe(`${filename}_2030-04-01T02-03-04-006Z`);
+        await expect(page).toHaveTitle(originalTitle);
         const actionBoxes = await page.locator('button').filter({ hasText: /Sao chép toàn bộ lịch trình|Xuất Markdown|Xuất PDF/ }).evaluateAll((buttons) => buttons.map((button) => {
           const box = button.getBoundingClientRect();
           return { left: box.left, right: box.right, width: box.width, height: box.height };
@@ -83,8 +97,11 @@ test("leader creates a short-lived public read-only link", async ({ request, bro
         if (viewport.width === 1440) {
           await page.emulateMedia({ media: "print" });
           await expect(page.getByRole("button", { name: "Xuất PDF" })).toBeHidden();
-          await expect(page.getByRole("heading", { name: "Shared Kyoto" })).toBeVisible();
+          await expect(page.getByRole("heading", { name: title })).toBeVisible();
+          await page.clock.setFixedTime(new Date("2030-04-01T02:03:05.007Z"));
           const pdf = await page.pdf({ format: "A4", printBackground: true });
+          expect(await page.evaluate(() => window.__printTitle)).toBe(`${filename}_2030-04-01T02-03-05-007Z`);
+          await expect(page).toHaveTitle(originalTitle);
           expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
           expect(pdf.length).toBeGreaterThan(1000);
           await writeFile(testInfo.outputPath("shared-itinerary.pdf"), pdf);
