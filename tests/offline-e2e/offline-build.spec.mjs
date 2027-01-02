@@ -32,6 +32,8 @@ for (const [locale, latest, mapName] of [["vi", "Mở lịch mới nhất", "M�
       await navigator.serviceWorker.ready;
     }, [library, { plan, suggestions, locale }]);
 
+    // Loading took real time; hold the clock so the countdown is exact.
+    await page.clock.pauseAt(new Date("2032-04-01T00:40:00Z"));
     await context.setOffline(true);
     // The tracker has already loaded the extra alphabets its trip needs. This page has not,
     // and the system font stands in for them.
@@ -40,9 +42,9 @@ for (const [locale, latest, mapName] of [["vi", "Mở lịch mới nhất", "M�
     await expect(page).toHaveURL(/\/offline$/);
     await expect(page.getByRole("heading", { level: 1, name: plan.trip.title })).toBeVisible();
     const now = page.locator("section").filter({ has: page.getByRole("heading", { level: 2, name: "Chùa Sensō-ji" }) });
-    await expect(now.getByText("30:00")).toBeVisible();
+    await expect(now.getByText("20:00")).toBeVisible();
     await page.clock.runFor(60_000);
-    await expect(now.getByText("29:00")).toBeVisible();
+    await expect(now.getByText("19:00")).toBeVisible();
     await expect(page.getByRole("link", { name: /\+81 3 1234 5678/ })).toHaveAttribute("href", "tel:+81312345678");
     await expect(page.getByText("Mang tiền mặt")).toBeVisible();
     await expect(page.getByRole("link", { name: mapName }).first()).toBeVisible();
