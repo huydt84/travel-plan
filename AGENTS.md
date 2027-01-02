@@ -68,6 +68,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - After a visual fix, rerun `tests/e2e/responsive-audit.spec.mjs` and the relevant feature E2E test. Add a geometry or behavior assertion for the exact reported symptom so the regression can fail deterministically.
 - Perform a batched screenshot pass across the complete matrix, fix the findings together, then run one confirmation pass. Do not treat unit tests, builds, DOM presence, or a single viewport as visual sign-off.
 
+## Paid provider checks
+
+- `bun run test:assistant:plan`, `bun run test:assistant:live`, and `scripts/assistant-scenarios.mjs` call paid Gemini and Google Maps APIs. Run them only when the user asks for that live check in the current conversation. A general request to test, verify, or deploy is not enough; use the unit and E2E tests, which make no paid calls.
+- `test:assistant:plan` refuses to start without `--paid`. Do not add the flag to scripts, hooks, or CI.
+
 ## Vercel deployment
 
 Use this runbook for a production deploy from an agent session.

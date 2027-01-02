@@ -92,7 +92,7 @@ Current limits are: sixteen requested tools, at most two concurrent read-only ca
 The feature remains disabled by default. Configure server-side values through the project’s normal deployment settings:
 
 - `AGENTIC_V1_ENABLED=true` enables assistant routes and the entries for admins and Leaders.
-- `GEMINI_API_KEY` and pinned `GEMINI_MODEL` enable Gemini/Search; the model default remains `gemini-3.6-flash`.
+- `GEMINI_API_KEY` and pinned `GEMINI_MODEL` enable Gemini/Search; the model default is `gemini-helium`.
 - `GOOGLE_MAPS_PLATFORM_API_KEY` is restricted to Places API (New) and Routes API.
 - `AUTH_SECRET` signs proposal confirmations.
 - `CRON_SECRET` authenticates the existing and assistant retry schedules.
@@ -144,3 +144,11 @@ The 45-second budget was too small for a multi-round research response: the repo
 Opt-in verification: start local development with `AGENTIC_V1_ENABLED=true AGENTIC_V1_REAL_PROVIDERS=true APP_URL=http://127.0.0.1:3000 bun run dev:admin`, then run `bun run --no-install node scripts/assistant-scenarios.mjs --confirmation`. It uses an isolated local admin with the incident's `gemini-3.8-flash` model, rejects any proposed writes, and retains its local conversations for owner review. It never changes production schedules. Restore the ordinary local provider mode afterward. `scripts/assistant-inspect.mjs <conversation-uuid>` is a read-only incident lookup; `--turn` accepts a turn UUID instead. Only repository scripts consume credentials internally.
 
 Verification on 2026-09-06: seven real-provider confirmation turns completed, covering the exact two-message sequence, a fresh Hakone request, an eight-tool detailed Hakone route, an ambiguous edit, an unverifiable museum, and Japanese translation. The detailed request took 56.588 seconds from acceptance to completion, demonstrating why a 45-second cap is insufficient. Before the changes, five of nine diagnostic attempts failed at the old deadline; one ambiguous edit prepared a proposal, which the harness rejected. The confirmation ambiguous edit asked which trip and prepared no changes. Results and browser captures are under `.impeccable/review/assistant-scenarios-confirmation/`. These are local real-provider observations, not a production deployment or a guarantee of future model output.
+
+## Plan checks before approval
+
+After a proposal compiles, `lib/v1/plan-verifier.mjs` checks the stops it changes against Google Maps: opening hours, closed businesses, and whether the travel time fits the gap. Findings are saved in `preview.warnings` and `preview.checks`, shown above the approval buttons, and recorded as `verify_plan` in the execution trace. They never block approval. Editing a proposal runs the checks again. The local simulated mode skips them.
+
+Google returned no public transport routes for the Tokyo journeys tested in January 2027, so a driving time of up to 60 km stands in and is labelled. Anything Google cannot answer is listed as not checked.
+
+`bun run test:assistant:plan --paid` runs one real planning request with the model in the local assistant settings, for a Monday when the requested museum is closed. It needs the local database and makes paid provider calls, so it refuses to start without `--paid` and agents run it only when asked. Nothing is approved, and its trip and conversation are deleted.

@@ -34,7 +34,7 @@ const snapshot = (overrides = {}) => ({
 test("v1 remains disabled by default and uses a pinned model name", () => {
   const config = resolveAgenticV1Config({});
   assert.equal(config.enabled, false);
-  assert.equal(config.geminiModel, "gemini-3.6-flash");
+  assert.equal(config.geminiModel, "gemini-helium");
 });
 
 test("proposal compiler preserves stable keys and emits a complete before/after diff", () => {

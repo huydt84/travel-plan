@@ -633,6 +633,10 @@
 @media(max-width: 600px) { .batchField dd { grid-template-columns: 1fr; } .batchApproval > div, .batchEditActions { display: grid; grid-template-columns: 1fr; } }
 @container assistant (max-width: 600px) { .batchApproval > div, .batchEditActions { grid-template-columns: 1fr; } }
 
+.planChecks { padding-block: 18px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.planChecks ul { margin: 0; padding-left: 20px; }
+.planChecks li { margin-block: 8px; line-height: 1.6; }
+.planChecks p { margin: 10px 0 0; }
 .batchDetails > summary { min-height: 44px; padding-block: 12px; cursor: pointer; font-weight: 600; }
 .batchReview summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .batchSummary p:last-child { margin-bottom: 0; }

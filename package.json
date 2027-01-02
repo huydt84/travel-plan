@@ -35,7 +35,8 @@
     "test:personas": "playwright test --config playwright.personas.config.mjs",
     "bench:payload:setup": "node benchmarks/payload/setup.mjs",
     "bench:payload": "NEXT_DIST_DIR=.next-payload-bench node benchmarks/payload/run.mjs",
-    "test:assistant:live": "node --env-file=.env scripts/assistant-smoke.mjs"
+    "test:assistant:live": "node --env-file=.env scripts/assistant-smoke.mjs",
+    "test:assistant:plan": "node --env-file=.env scripts/assistant-plan-check.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.17.1",

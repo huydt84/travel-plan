@@ -10,7 +10,7 @@ import { useLocale } from "./LocaleProvider";
 
 function useManagementLocale() {
   const { t, intlLocale } = useLocale();
-const effortLabel = { default: t("assistantExtra.effort.auto"), minimal: t("assistantExtra.effort.minimal"), low: t("assistantExtra.effort.low"), medium: t("assistantExtra.effort.medium"), high: t("assistantExtra.effort.high") };
+const effortLabel = { default: t("assistantExtra.effort.auto"), minimal: t("assistantExtra.effort.minimal"), low: t("assistantExtra.effort.low"), medium: t("assistantExtra.effort.medium"), high: t("assistantExtra.effort.high"), xhigh: t("assistantExtra.effort.xhigh") };
 const date = (value) => new Intl.DateTimeFormat(intlLocale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tokyo", hour12: false }).format(new Date(value));
 const quota = (value) => value === null ? t("assistantExtra.unlimited") : value;
 const status = (turn) => turn.status === "handoff" ? t("assistantExtra.status.handoff") : turn.status === "awaiting_approval" ? t("assistantExtra.status.awaiting") : turn.status === "awaiting_input" ? t("assistantExtra.status.awaitingInput") : turn.status === "running" ? t("assistantExtra.status.running") : turn.status === "completed" ? t("assistantExtra.status.completed") : turn.status === "failed" ? turn.errorCode === "TURN_CANCELLED" ? t("assistantExtra.status.cancelled") : t("assistantExtra.status.failed") : t("assistantExtra.status.empty");

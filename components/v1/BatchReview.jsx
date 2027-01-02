@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "../LocaleProvider";
 import { formatBatchSummary } from "../../lib/i18n-assistant.mjs";
+import PlanChecks from "./PlanChecks";
 import styles from "./assistant.module.css";
 
 export const batchStatus = { pending: "assistantExtra.batch.pending", applied: "assistantExtra.batch.applied", rejected: "assistantExtra.batch.rejected", expired: "assistantExtra.batch.expired", conflicted: "assistantExtra.batch.conflicted", cancelled: "assistantExtra.status.cancelled", failed: "assistantExtra.batch.failed", superseded: "assistantExtra.batch.superseded" };
@@ -76,6 +77,7 @@ export default function BatchReview({ action, busy = false, readOnly = false, on
       {pending && <p>{t("assistantExtra.batch.pendingHelp")}</p>}
       {action.status === "failed" && <p>{t("assistantExtra.batch.failedHelp")}</p>}
     </div>
+    {!editing && <PlanChecks preview={action.preview} />}
     {editing && canEdit ? <div className={styles.batchEditor} aria-label={t("assistantExtra.batch.editing")}>
       <p className={styles.batchEditHelp}>{t("assistantExtra.batch.editHelp")}</p>
       {action.preview.changes.map((change) => <fieldset className={styles.batchEditGroup} key={change.targetKey}>

@@ -20,9 +20,10 @@ async function fixture() {
     ...Array.from({ length: 5 }, (_, i) => ({ kind: "activity.create", draftId: `visit${i}`, trip: { draftId: "trip" }, value: { title: `Tham quan ${i+1}`, detail: "Hoạt động thử nghiệm", type: "Visit", icon: "pin", startDate: "2030-04-01", endDate: "2030-04-01", start: `${String(9+i).padStart(2,"0")}:00`, end: `${String(10+i).padStart(2,"0")}:00`, sources: [{ draftId: "official" }], place: { draftId: "museum" } } })),
   ] };
   const citations = [{ id: "E1", kind: "web", title: "Japan Travel", url: "https://www.japan.travel/" }];
-  const stage = async (input = args, snapshots = [], evidence = citations) => {
+  const stage = async (input = args, snapshots = [], evidence = citations, findings = {}) => {
     const accepted = await store.acceptRequest({ ownerEmail: email, clientTurnId: randomUUID(), input: "Tạo chuyến đi với hoạt động, nguồn và địa điểm", title: "Batch approval", leaseMs: 60000, maxTurnsPerHour: 100, background: true });
     const compiled = compileBatch(input, snapshots, evidence);
+    Object.assign(compiled.preview, findings);
     const action = await batches.stage({ turnId: accepted.turn.id, call: { id: randomUUID(), arguments: input }, compiled, citations: evidence, usedContext: [], lifetimeMs: 1800000, email });
     return { ...accepted, action };
   };
@@ -554,4 +555,27 @@ for (const [width,height] of [[320,760],[1440,900],[1920,1080]]) test(`batch rev
     await page.locator(`#place-${snapshot.places[0].id}`).scrollIntoViewIfNeeded();
     await page.screenshot({path:testInfo.outputPath(`captures/saved-place-${width}.png`)});
   } finally {await f.close();}
+});
+
+for (const [width, height] of [[320, 760], [1440, 900], [1920, 1080]]) test(`plan check results show before approval at ${width}`, async ({ page }, testInfo) => {
+  await page.setViewportSize({ width, height });
+  const f = await fixture();
+  try {
+    await page.setExtraHTTPHeaders({ "x-local-viewer-email": f.email });
+    const initial = await f.stage(undefined, undefined, undefined, { checks: { hours: 4, travel: 3 }, warnings: [
+      { code: "CLOSED_ALL_DAY", values: { title: "Tham quan 1", place: "Bảo tàng Kyoto", date: "2030-04-01" } },
+      { code: "TRAVEL_SHORT", mode: "drive", values: { from: "Tham quan 1", to: "Tham quan 2", needed: 45, available: 10 } },
+      { code: "HOURS_UNCHECKED", values: { items: "Tham quan 5" } },
+    ] });
+    await gotoHealthy(page, `/assistant?conversation=${initial.conversation.id}`);
+    const review = page.getByRole("region", { name: "Yêu cầu thay đổi" });
+    await expect(review.getByRole("heading", { name: "Cần xem trước khi phê duyệt" })).toBeVisible();
+    await expect(review.getByText("Bảo tàng Kyoto đóng cửa cả ngày 2030-04-01", { exact: false })).toBeVisible();
+    await expect(review.getByText("cần khoảng 45 phút bằng ô tô", { exact: false })).toBeVisible();
+    await expect(review.getByText("Chưa kiểm tra được giờ mở cửa: Tham quan 5.")).toBeVisible();
+    await expect(review.getByRole("button", { name: "Phê duyệt", exact: false })).toBeEnabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await review.getByRole("heading", { name: "Cần xem trước khi phê duyệt" }).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: testInfo.outputPath(`plan-checks-${width}.png`) });
+  } finally { await f.close(); }
 });
