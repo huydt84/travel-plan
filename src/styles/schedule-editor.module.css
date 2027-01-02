@@ -695,6 +695,7 @@
 .schedule-editor > .schedule-form-grid {
   grid-column: 1;
 }
+.schedule-editor > .fixed-time,
 .schedule-editor > .booking-date-hint,
 .schedule-editor > .reservation-contacts,
 .schedule-editor > .overnight-note {
@@ -785,6 +786,30 @@
 .schedule-time-field input {
   cursor: pointer;
   font-variant-numeric: tabular-nums;
+}
+.fixed-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.fixed-time input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--green-dark);
+}
+.fixed-time strong,
+.fixed-time small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.fixed-time small {
+  color: var(--muted);
+  font-weight: 400;
 }
 .booking-date-hint {
   margin: -5px 0 0;
@@ -1290,6 +1315,7 @@
   }
   .schedule-editor > .schedule-form-grid,
   .schedule-editor > .source-picker,
+  .schedule-editor > .fixed-time,
   .schedule-editor > .booking-date-hint,
   .schedule-editor > .reservation-contacts,
   .schedule-editor > .overnight-note {

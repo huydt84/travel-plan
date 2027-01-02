@@ -1,6 +1,6 @@
 # Integrated trip assistant
 
-The feature-gated, admin-only assistant opens from **Trợ lý** beside the tracker’s trip controls or in admin navigation. It inherits the selected trip. At 1200px and above it accompanies the itinerary; smaller screens use a full-screen dialog. `/assistant` provides an expanded destination using the same conversation components. `/v1` redirects there, preserving `trip` and `conversation` parameters. Internal API and module names retain `v1` to avoid unrelated domain churn.
+The feature-gated assistant is for admins and trip Leaders. Leaders reach only the trips they lead and have a lower default limit; see [group trip features](group-trip-features.md). It opens from **Trợ lý** beside the tracker’s trip controls or in admin navigation. It inherits the selected trip. At 1200px and above it accompanies the itinerary; smaller screens use a full-screen dialog. `/assistant` provides an expanded destination using the same conversation components. `/v1` redirects there, preserving `trip` and `conversation` parameters. Internal API and module names retain `v1` to avoid unrelated domain churn.
 
 ## Local development
 
@@ -36,7 +36,7 @@ Assistant URL observation has its own Suspense boundary. It must never duplicate
 
 ## Acceptance, execution and recovery
 
-Submission and observation are separate. `POST /api/v1/trips/:slug/assistant/turns` accepts `{clientTurnId, conversationId?, message, retryOfTurnId?}` and returns HTTP 202 with `runId`, `conversationId`, `status`, authoritative `turn` and `replayed`. It requires authenticated admin identity and same-origin browser context. The browser saves request identity and input before submission. An ambiguous response is recovered through actor-scoped request lookup; retries use the same identity and cannot create a second turn. A retry after a terminal failure uses a new identity.
+Submission and observation are separate. `POST /api/v1/trips/:slug/assistant/turns` accepts `{clientTurnId, conversationId?, message, retryOfTurnId?}` and returns HTTP 202 with `runId`, `conversationId`, `status`, authoritative `turn` and `replayed`. It requires an authenticated admin, or the Leader of that trip, and same-origin browser context. The browser saves request identity and input before submission. An ambiguous response is recovered through actor-scoped request lookup; retries use the same identity and cannot create a second turn. A retry after a terminal failure uses a new identity.
 
 `accept_assistant_background_request` atomically saves actor-scoped acceptance, the execution record and queued event. Submission attempts dispatch once, with a 15-second acknowledgement timeout. Failure atomically marks an unclaimed turn `DISPATCH_FAILED`; a worker that already claimed it continues. A late worker cannot claim a failed turn. There is no assistant cron or scheduled redispatch. The daily notification-email retry remains compatible with Vercel Hobby.
 
@@ -85,13 +85,13 @@ Research tools execute automatically. The `apply_changes` tool pauses before exe
 
 Continuation reconstructs context from persisted messages, calls and receipts, preserving captured model settings and attribution. Segment-fenced workers and replay checkpoints prevent stale workers or earlier waiting events from interrupting the next response. Closing, reloading and reconnecting preserve pending reviews and questions. Stop cancels the pending blocker. Owner oversight remains read-only and never receives approval credentials.
 
-Current limits are: sixteen requested tools, at most two concurrent read-only calls, one retry for transient provider failures within the turn deadline, and 30 turns per actor per hour. The tool ceiling and the remaining count are included in every model interaction's system instruction. Approval and question continuations share an eight-segment ceiling per original request, but waiting for either user decision has no timeout. A generation may contain at most one blocking call and cannot combine `ask_question` with `apply_changes`. Search, Places and Routes retain normalized evidence and safe audit metadata; raw pages, full provider responses and hidden reasoning are excluded. Stored conversation text and replay events are private user content. Retention/export/deletion policy must be finalized before access expands beyond admins; no automatic retention purge is introduced here.
+Current limits are: sixteen requested tools, at most two concurrent read-only calls, one retry for transient provider failures within the turn deadline, and 30 turns per actor per hour. The tool ceiling and the remaining count are included in every model interaction's system instruction. Approval and question continuations share an eight-segment ceiling per original request, but waiting for either user decision has no timeout. A generation may contain at most one blocking call and cannot combine `ask_question` with `apply_changes`. Search, Places and Routes retain normalized evidence and safe audit metadata; raw pages, full provider responses and hidden reasoning are excluded. Stored conversation text and replay events are private user content. Access now includes trip Leaders, but a retention, export and deletion policy is still to be decided; there is no automatic purge.
 
 ## Production rollout (separate from implementation)
 
 The feature remains disabled by default. Configure server-side values through the project’s normal deployment settings:
 
-- `AGENTIC_V1_ENABLED=true` enables assistant routes and admin entries.
+- `AGENTIC_V1_ENABLED=true` enables assistant routes and the entries for admins and Leaders.
 - `GEMINI_API_KEY` and pinned `GEMINI_MODEL` enable Gemini/Search; the model default remains `gemini-3.6-flash`.
 - `GOOGLE_MAPS_PLATFORM_API_KEY` is restricted to Places API (New) and Routes API.
 - `AUTH_SECRET` signs proposal confirmations.

@@ -32,14 +32,14 @@ function AssistantLocation({ onChange }) {
   }, [pathname, query, onChange]);
   return null;
 }
-// Runs, unread count and the docked panel. Admins only; see AssistantProvider.
+// Runs, unread count and the docked panel. Admins and Leaders only; see AssistantProvider.
 export default function AssistantCompanion({ viewer, children }) {
   const { t } = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [{ query }, setLocation] = useState({ pathname: "", query: "" });
   const params = new URLSearchParams(query);
-  const enabled = !!viewer?.isAdmin;
+  const enabled = Boolean(viewer?.isAdmin || viewer?.leadsTrips);
   const visible = enabled && params.get("chat") === "1" && pathname !== "/assistant";
   const [count, setCount] = useState(0);
   const [trackerTrip, setTrackerTrip] = useState(null);

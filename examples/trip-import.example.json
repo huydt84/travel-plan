@@ -54,6 +54,7 @@
       "icon": "🍜",
       "title": "Ăn trưa",
       "detail": "Nghỉ và ăn gần ga.",
+      "fixedTime": true,
       "placeKey": "sample-restaurant",
       "refs": [1],
       "branchGroup": {

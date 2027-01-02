@@ -1,0 +1,248 @@
+/* Doubled to outrank the shared .suggestion-overlay whatever order the stylesheets load in. */
+.overlay.overlay {
+  z-index: 100;
+  grid-template-rows: minmax(0, 1fr);
+  padding: calc(18px + var(--covered-top, 0px)) 18px calc(18px + var(--covered-bottom, 0px));
+}
+
+.dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 600px);
+  max-height: 100%;
+  border: 2px solid var(--navy);
+  background: var(--paper-bright);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.dialog > header,
+.dialog > footer {
+  padding: 22px 24px 16px;
+}
+
+.dialog > footer {
+  padding-block: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.dialog h2 {
+  margin: 0;
+  font: 700 36px/1 var(--display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.dialog p {
+  margin: 8px 0 0;
+  color: var(--navy-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.options label {
+  position: relative;
+  flex: 1 1 74px;
+}
+
+.options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.options span {
+  display: grid;
+  min-height: 44px;
+  padding: 0 8px;
+  place-items: center;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.options input:checked + span {
+  border-color: var(--green-dark);
+  color: white;
+  background: var(--green-dark);
+}
+
+.options input:focus-visible + span {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.rows {
+  min-height: 0;
+  margin: 0;
+  padding: 0 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 0;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.times {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.times del,
+.times strong {
+  display: block;
+}
+
+.times del {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stop strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.stop small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stop .late,
+.dialog .conflict {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.dialog .fits {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.dialog > footer p {
+  margin: 0 0 6px;
+}
+
+.rows li[data-state="skipped"] .times,
+.rows li[data-state="skipped"] .stop strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.rows button {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--navy);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rows button:hover {
+  border-color: var(--navy);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 680px) {
+  .overlay.overlay {
+    place-items: end center;
+    padding: var(--covered-top, 0px) 0 var(--covered-bottom, 0px);
+  }
+
+  .dialog {
+    width: 100%;
+    border-width: 2px 0 0;
+    clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .dialog > header {
+    padding: 18px 16px 14px;
+  }
+
+  .dialog > footer {
+    padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .dialog h2 {
+    font-size: 30px;
+  }
+
+  .options label {
+    flex-basis: 30%;
+  }
+
+  .rows {
+    padding: 0 16px;
+  }
+
+  .rows li {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A phone on its side cannot pin three parts; let the whole dialog scroll. */
+@media (max-height: 560px) {
+  .dialog {
+    display: block;
+    overflow-y: auto;
+  }
+}

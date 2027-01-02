@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { signIn } from "../lib/auth-client.mjs";
+import { deleteOfflineTrip } from "../lib/offline-trip.mjs";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ViewerMenu from "./ViewerMenu";
 import { TypeIcon } from "./Icons";
@@ -11,6 +13,8 @@ import styles from "../src/styles/trip-access.module.css";
 export default function TripAccessState({ state, viewer = null, localPersonaSwitcher = false }) {
   const { t } = useLocale();
   const signedOut = state === "signed-out";
+  // The session ended or the last trip is gone, so no copy may stay on this device.
+  useEffect(() => { deleteOfflineTrip().catch(() => {}); }, []);
   return (
     <main className={styles.shell}>
       <header className={styles.header}>

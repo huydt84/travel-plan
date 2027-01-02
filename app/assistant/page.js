@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export default async function AgenticTravelPage({ searchParams }) {
   if (!resolveAgenticV1Config().enabled) notFound();
   const viewer = await getViewer();
-  if (!viewer?.email || !viewer.isAdmin) return <AssistantAccess viewer={viewer} />;
+  if (!viewer?.email || !(viewer.isAdmin || viewer.leadsTrips)) return <AssistantAccess viewer={viewer} />;
 
   const params = await searchParams;
   let workspace;

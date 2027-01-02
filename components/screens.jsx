@@ -11,6 +11,7 @@ const AssistantAccessScreen = dynamic(() => import("./v1/AssistantAccess"));
 const AssistantManagementScreen = dynamic(() => import("./AssistantManagementApp"));
 const AssistantScreen = dynamic(() => import("./v1/AssistantWorkspace"));
 const InvitationAdminScreen = dynamic(() => import("./InvitationAdminApp"));
+const OfflineTripScreen = dynamic(() => import("./OfflineTrip"));
 const PlaceCollectionsScreen = dynamic(() => import("./PlaceCollectionsApp"));
 const TripAccessScreen = dynamic(() => import("./TripAccessState"));
 const TripRequestAdminScreen = dynamic(() => import("./TripRequestAdminApp"));
@@ -40,6 +41,10 @@ export function AssistantWorkspace(props) {
 
 export function InvitationAdminApp(props) {
   return <MessageArea areas={["invitations", "invitations-admin"]}><InvitationAdminScreen {...props} /></MessageArea>;
+}
+
+export function OfflineTrip(props) {
+  return <MessageArea areas={["trip", "tracker"]}><OfflineTripScreen {...props} /></MessageArea>;
 }
 
 export function PlaceCollectionsApp(props) {

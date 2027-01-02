@@ -30,6 +30,9 @@ The member tracker is used on phones while moving through Japan and on larger sc
 - Each trip has a date, timezone, location, cited sources, and an ordered schedule.
 - The tracker derives before, active, gap, and completed states from Japan-local time and displays a live clock and countdown.
 - Signed-in contributors can submit comments or suggested changes for an activity or the whole trip.
+- Any Member can shift the rest of the day when the group runs late, record expenses, and see who pays whom.
+- Each day opens on a map, and the last opened trip stays readable without a connection.
+- Live updates and push alerts are out of scope: the group travels together and talks directly.
 - Any authenticated user can create a trip and becomes its Leader. Leaders manage their trip and membership; Admin/Owner can override from the admin area.
 - The interface and product copy are primarily Vietnamese.
 - Existing data, authentication, URLs, roles, schedule semantics, citations, and live behavior must remain intact through the redesign.

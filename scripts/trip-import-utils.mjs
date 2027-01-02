@@ -112,6 +112,7 @@ export function normalizeTripImport(raw) {
     const type = text(item.type, `${field}.type`, 40);
     try { validateActivityInterval({ startDate, start, endDate, end, type }, { trip }); }
     catch (error) { fail(`${field}: ${error.message}`); }
+    if (item.fixedTime != null && typeof item.fixedTime !== "boolean") fail(`${field}.fixedTime must be true or false`);
     const refs = item.refs == null ? [] : item.refs;
     if (!Array.isArray(refs) || refs.some((ref) => !Number.isInteger(ref) || !sourceNumbers.has(ref))) fail(`${field}.refs must only contain source numbers declared in sources`);
     const rawReservationContacts = item.reservationContacts ?? [];
@@ -144,6 +145,7 @@ export function normalizeTripImport(raw) {
       detail: text(item.detail, `${field}.detail`, 2000),
       placeKey: item.placeKey == null || item.placeKey === "" ? null : text(item.placeKey, `${field}.placeKey`, 120),
       reservationContacts,
+      fixedTime: item.fixedTime ?? null,
       refs: [...new Set(refs)],
       branchGroup: allowBranch && item.branchGroup ? parseBranchGroup(item.branchGroup, `${field}.branchGroup`) : null,
     };

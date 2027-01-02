@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatAverageAmount, formatMinorAmount, parseExpenseAmount, summarizeExpenses } from "../lib/expense-money.mjs";
+import { formatAverageAmount, formatMinorAmount, parseExpenseAmount, settleExpenses, summarizeExpenses } from "../lib/expense-money.mjs";
 import { buildExpenseAssistantContext } from "../lib/expense-assistant-context.mjs";
 
 test("expense amounts use integer minor units for all supported currencies", () => {
@@ -63,4 +63,23 @@ test("assistant expense context exposes totals without member emails and marks t
   assert.equal(context.recentEntries.length, 1);
   assert.equal(context.recentEntriesTruncated, true);
   assert.equal(JSON.stringify(context).includes("@example.com"), false);
+});
+
+const people = ["a", "b", "c"].map((name) => ({ email: `${name}@example.com`, displayName: name }));
+const settle = (expenses, currency = "JPY") => settleExpenses({ currency, members: people, expenses: expenses.map(([payer, amountMinor, sharers]) => ({
+  payerEmail: `${payer}@example.com`, amountMinor, shareEmails: sharers ? [...sharers].map((name) => `${name}@example.com`) : null,
+})) }).transfers.map(({ from, to, amount }) => `${from.displayName}>${to.displayName} ${amount}`);
+
+test("settling splits each expense between its own sharers", () => {
+  assert.deepEqual(settle([["a", "90"]]).sort(), ["b>a 30", "c>a 30"]);
+  assert.deepEqual(settle([["a", "90", "bc"]]).sort(), ["b>a 45", "c>a 45"]);
+  assert.deepEqual(settle([["a", "90", "ab"], ["b", "45", "a"]]), []);
+  assert.deepEqual(settle([["a", "60", "b"], ["b", "60", "c"]]), ["c>a 60"]);
+  assert.deepEqual(settle([]), []);
+  assert.deepEqual(settle([["a", "1250", "ab"]], "USD"), ["b>a 6.25"]);
+});
+
+test("settling never loses an indivisible yen and takes turns with it", () => {
+  const transfers = settleExpenses({ currency: "JPY", members: people, expenses: Array.from({ length: 3 }, () => ({ payerEmail: "a@example.com", amountMinor: "100", shareEmails: null })) });
+  assert.deepEqual([...transfers.balances.values()], ["200", "-100", "-100"]);
 });

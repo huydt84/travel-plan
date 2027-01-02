@@ -147,7 +147,7 @@ for(const [width,height] of [[320,760],[1440,900],[1920,1080]]) test(`owner mana
     await f.service.save(owner,f.email,{...inheritedPolicy,version:1,enabled:false});await page.reload();
     await expect(page.getByLabel("Yêu cầu cho trợ lý")).toHaveValue("Bản nháp cần giữ lại");
     await expect(page.getByLabel("Yêu cầu cho trợ lý")).toBeDisabled();await expect(page.getByText("Gợi ý Tokyo cho cuối tuần.")).toBeVisible();
-    await page.getByText("Trợ lý đã tắt · Chỉ đọc lịch sử",{exact:true}).click();await expect(page.getByText("Owner có thể xem các cuộc trò chuyện của admin.")).toBeVisible();
+    await page.getByText("Trợ lý đã tắt · Chỉ đọc lịch sử",{exact:true}).click();await expect(page.getByText("Owner có thể xem các cuộc trò chuyện của bạn.")).toBeVisible();
     await page.screenshot({path:testInfo.outputPath("disabled.png"),fullPage:true,animations:"disabled"});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await f.service.save(owner,f.email,{...inheritedPolicy,version:2,daily:1});await page.reload();
     await expect(page.getByText("Đã hết hạn mức trợ lý",{exact:true})).toBeVisible();

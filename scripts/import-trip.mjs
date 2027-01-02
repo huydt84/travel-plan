@@ -35,6 +35,7 @@ const existing = await sql`
     a.icon,
     a.display_end,
     a.reservation_contacts,
+    a.fixed_time,
     saved_place.google_maps_url AS place_url,
     branch_group.item_key AS branch_group_key,
     branch.item_key AS branch_key
@@ -84,6 +85,7 @@ const existingItems = existing.filter((row) => row.id).map((row) => ({
   icon: row.icon,
   displayEnd: row.display_end,
   reservationContacts: row.reservation_contacts || [],
+  fixedTime: row.fixed_time,
   placeUrl: row.place_url,
   branchGroupKey: row.branch_group_key,
   branchKey: row.branch_key,
@@ -96,6 +98,7 @@ const updated = importActivities.filter((item) => {
   const old = before.get(item.key);
   if (!old) return false;
   return ["startDate", "start", "endDate", "end", "type", "title", "detail", "icon", "displayEnd", "branchGroupKey", "branchKey"].some((field) => (old[field] ?? null) !== (item[field] ?? null))
+    || (item.fixedTime != null && old.fixedTime !== item.fixedTime)
     || !isDeepStrictEqual(old.reservationContacts || [], item.reservationContacts || []);
 });
 const placeUrlByKey = new Map((payload.places || []).map((place) => [place.key, place.googleMapsUrl]));

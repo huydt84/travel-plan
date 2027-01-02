@@ -120,6 +120,7 @@ PostgreSQL and include:
 | Permissions and visibility | Existing contribution/role/notification browser suites plus invitation handler tests |
 | Drafts and focus | Branch editor and invitation browser tests |
 | Layout and completed trips | `maintenance-ui.spec.mjs` checks geometry, timers, feedback and anonymous heartbeat |
+| Offline start | `bun run test:offline` opens the saved trip from a production build with the network off |
 | Shared CSS | `responsive-audit.spec.mjs` captures every public/admin surface at 320×760, 1440×900 and 1920×1080 |
 
 For focused feedback, use `bun run test:quick`, `bun run test:db`,

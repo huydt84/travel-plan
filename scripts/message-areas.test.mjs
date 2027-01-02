@@ -61,7 +61,7 @@ const entries = [
 ];
 
 test("every screen and dialog loads the messages it can show", () => {
-  assert.equal(entries.length, 35);
+  assert.equal(entries.length, 38);
   const missing = [];
   for (const { entry, areas } of entries) {
     const available = new Set(["core", ...areas]);

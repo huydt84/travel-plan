@@ -19,7 +19,7 @@ export async function POST(request, context) {
   const { slug } = await context.params;
   const viewer = await getViewer();
   try {
-    const access = await requireTripAccess(viewer, slug, "manageExpenses");
+    const access = await requireTripAccess(viewer, slug, "addExpenses");
     const input = parseExpenseInput(await readJsonBody(request), access.trip.currency);
     return NextResponse.json(await createExpense(viewer, slug, input), { status: 201 });
   } catch (error) { return apiError(error); }

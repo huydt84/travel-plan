@@ -42,6 +42,7 @@ export const permissionTest = base.extend({
       const plan = await (await request.get(`/api/trips/${slug}`, { headers: headers.leader })).json();
       await provideFixture({ marker, slug, people, headers, sql, plan });
     } finally {
+      await sql`DELETE FROM activity_expenses WHERE trip_id=(SELECT id FROM trips WHERE slug=${slug})`;
       await request.delete(`/api/trips/${slug}`, { headers: headers.owner });
       await sql`DELETE FROM users WHERE email=ANY(${Object.values(people).map((person) => person.email).filter((email) => email && email !== people.owner.email)}::TEXT[])`;
       await sql.end();

@@ -8,7 +8,7 @@ import FormFieldLabel from "../ui/FormFieldLabel";
 import { useRef, useState } from "react";
 import { calendarDayDifference } from "../../lib/trip-dates.mjs";
 import { normalizeScheduleRefs } from "../../lib/schedule-editor-state.mjs";
-import { EDITOR_ACTIVITY_ICONS, EDITOR_ACTIVITY_TYPES } from "../../lib/activity-types.mjs";
+import { EDITOR_ACTIVITY_ICONS, EDITOR_ACTIVITY_TYPES, isFixedTimeActivity, isFixedTimeType } from "../../lib/activity-types.mjs";
 import { ActionIcon } from "../Icons";
 import { requestJson as api } from "../../lib/request-json.mjs";
 
@@ -340,6 +340,15 @@ export function ScheduleForm({
           <textarea {...field("detail")} rows="3" />
         </label>
       </div>
+      <label className={scheduleEditorStyles["fixed-time"]}>
+        <input
+          type="checkbox"
+          checked={isFixedTimeActivity(values)}
+          // Matching the type's own guess is stored as "undecided", so it follows a later type change.
+          onChange={(event) => onChange({ ...values, fixedTime: event.target.checked === isFixedTimeType(values.type) ? null : event.target.checked })}
+        />
+        <span><strong>{t("adminExtra.fixedTime")}</strong><small>{t("adminExtra.fixedTimeHelp")}</small></span>
+      </label>
       {["Reservation", "FlightBooking"].includes(values.type) && (
         <p className={scheduleEditorStyles["booking-date-hint"]}>
           {t("adminExtra.bookingDateHint")}

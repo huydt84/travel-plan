@@ -1,4 +1,5 @@
 "use client";
+import { ActivityDetail, Citation } from "./tracker/ActivityDetail";
 import SavedPlaces from "./tracker/SavedPlaces";
 import TripSelect from "./tracker/TripSelect";
 import trackerStyles from "../src/styles/tracker.module.css";
@@ -9,6 +10,8 @@ import { AssistantLauncher } from "./v1/AssistantContext";
 import {
   ConfirmDialog,
   InvitationDialog,
+  DayMapDialog,
+  ScheduleDelayDialog,
   ScheduleForm,
   SourceEditorDialog,
   TripMembersPanel,
@@ -28,7 +31,6 @@ import {
   useState,
 } from "react";
 import { ADMIN_ROUTES } from "../lib/admin-routes.mjs";
-import { parseContactDirectory } from "../lib/contact-directory.mjs";
 import {
   formatScheduleHeading,
   formatTripTitle,
@@ -53,13 +55,18 @@ import { useLocale } from "./LocaleProvider";
 import { translateActivityType } from "../lib/activity-type-labels.mjs";
 import { adminErrorMessage } from "../lib/i18n-admin.mjs";
 import { fetchIfChanged, responseVersion } from "../lib/fetch-if-changed.mjs";
-import { expandItinerary } from "../lib/itinerary-wire.mjs";
+import { formatDuration } from "../lib/format-duration.mjs";
+import { compactItinerary, expandItinerary } from "../lib/itinerary-wire.mjs";
+import { saveOfflineTrip } from "../lib/offline-trip.mjs";
+import { getDelayTarget } from "../lib/schedule-delay.mjs";
 import { requestJson as api } from "../lib/request-json.mjs";
 import { normalizeScheduleRefs } from "../lib/schedule-editor-state.mjs";
 
 const NOTIFICATION_NAVIGATION_EVENT = "travel-plan:notification-navigation";
 const PREPARATION_SECTION = "preparation";
 const POST_TRIP_SECTION = "post-trip";
+const OFFLINE_SAVE_DELAY_MS = 2_000;
+const DELAY_UNDO_WINDOW_MS = 12 * 60 * 60 * 1000;
 
 const scheduleSectionForDate = (date, startDate, endDate) => {
   if (date < startDate) return PREPARATION_SECTION;
@@ -78,23 +85,6 @@ const EMPTY_SCHEDULE = {
   title: "",
   detail: "",
   refs: [],
-};
-
-const formatDuration = (milliseconds, t) => {
-  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  if (hours > 0)
-    return {
-      value: `${hours}h ${String(minutes).padStart(2, "0")}`,
-      unit: t("tracker.hoursMinutes"),
-    };
-  return {
-    value: `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`,
-    unit: t("tracker.minutesSeconds"),
-  };
 };
 
 export default function TripTracker({
@@ -127,6 +117,9 @@ export default function TripTracker({
   const [invitationOpen, setInvitationOpen] = useState(initialInvitationOpen);
   const [gmailReturn, setGmailReturn] = useState(initialGmailReturn);
   const [membersOpen, setMembersOpen] = useState(false);
+  const [delayOpen, setDelayOpen] = useState(false);
+  const [undoState, setUndoState] = useState({ pending: false, error: "" });
+  const [mapOpen, setMapOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState(initialData.trip.startDate);
   const [scheduleBusy, setScheduleBusy] = useState(false);
   const [scheduleNotice, setScheduleNotice] = useState("");
@@ -335,6 +328,52 @@ export default function TripTracker({
       }),
     );
 
+  const showPlan = (plan) => {
+    versionRef.current = null;
+    setData(plan);
+  };
+
+  const saveDelay = async (input) => {
+    try {
+      showPlan(await api(`/api/trips/${encodeURIComponent(data.trip.slug)}/delays`, {
+        method: "POST",
+        body: JSON.stringify(input),
+      }));
+    } catch (error) {
+      if (error.code === "SCHEDULE_DELAY_STALE") await loadLatestItinerary().catch(() => {});
+      throw error;
+    }
+    setUndoState({ pending: false, error: "" });
+    setDelayOpen(false);
+    setAnnouncement(t("delay.saved"));
+  };
+
+  const undoDelay = async () => {
+    setUndoState({ pending: true, error: "" });
+    try {
+      showPlan(await api(`/api/trips/${encodeURIComponent(data.trip.slug)}/delays/${data.lastDelay.id}`, { method: "DELETE" }));
+      setUndoState({ pending: false, error: "" });
+      setAnnouncement(t("delay.undone"));
+    } catch (error) {
+      setUndoState({ pending: false, error: t(error.code === "SCHEDULE_DELAY_STALE" ? "delay.undoStale" : "delay.undoError") });
+    }
+  };
+
+  const restoreActivity = async (item) => {
+    setScheduleBusy(true);
+    try {
+      await api(`/api/trips/${encodeURIComponent(data.trip.slug)}/schedule/${item.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ skipped: false }),
+      });
+      await loadLatestItinerary();
+    } catch (error) {
+      setScheduleNotice(adminErrorMessage(error, t, locale));
+    } finally {
+      setScheduleBusy(false);
+    }
+  };
+
   const deleteScheduleItem = async () => {
     if (!activityToDelete) return;
     setScheduleBusy(true);
@@ -473,6 +512,13 @@ export default function TripTracker({
     data.trip.startDate,
     suggestions,
   ]);
+  // Every open refreshes the copy kept for offline use, once the page has settled.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      saveOfflineTrip({ plan: compactItinerary(data), suggestions, locale }).catch(() => {});
+    }, OFFLINE_SAVE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [data, suggestions, locale]);
   const sourceMap = useMemo(
     () => new Map(data.sources.map((source) => [source.number, source])),
     [data.sources],
@@ -485,8 +531,13 @@ export default function TripTracker({
     }
     return grouped;
   }, [suggestions]);
+  // Skipped activities stay in the schedule but are never "now" or "next".
+  const followedItinerary = useMemo(() => {
+    const followed = itinerary.filter((item) => !item.skipped);
+    return followed.length ? followed : itinerary;
+  }, [itinerary]);
   const resolvedState = itinerary.length
-    ? getTripTrackerState(now, itinerary)
+    ? getTripTrackerState(now, followedItinerary)
     : null;
   const liveDay = scheduleSectionForDate(
     resolvedState?.anchor?.startDate || data.trip.startDate,
@@ -564,7 +615,7 @@ export default function TripTracker({
     [data.trip, itinerary, selectedDay],
   );
   const browsingDay = selectedDay !== liveDay;
-  const previewItem = selectedItinerary[0] || null;
+  const previewItem = selectedItinerary.find((item) => !item.skipped) || selectedItinerary[0] || null;
   const displayState =
     browsingDay && previewItem
       ? {
@@ -572,7 +623,7 @@ export default function TripTracker({
           current: previewItem,
           anchor: previewItem,
           index: -1,
-          next: selectedItinerary[1] || null,
+          next: selectedItinerary.find((item) => !item.skipped && item.startAt > previewItem.startAt) || null,
         }
       : resolvedState;
   const tripTitle = formatTripTitle(
@@ -795,6 +846,15 @@ export default function TripTracker({
           gmailReturn={gmailReturn}
         />
       );
+  const canReportDelay = Boolean(viewer && access?.canSelectBranch && !browsingDay
+    && getDelayTarget({ itinerary: data.itinerary, timezone: data.trip.timezone, now }));
+  const delayButton = canReportDelay && (
+    <button type="button" className={trackerStyles["delay-trigger"]} onClick={() => setDelayOpen(true)}>
+      {t("delay.open")}
+    </button>
+  );
+  const recentDelay = viewer && access?.canSelectBranch && data.lastDelay
+    && now - new Date(data.lastDelay.createdAt) < DELAY_UNDO_WINDOW_MS ? data.lastDelay : null;
   const memberPanel = membersOpen && <TripMembersPanel trip={data.trip} access={access} onClose={() => setMembersOpen(false)} />;
   const tripSupplement = <>
       <ExpenseSummary ledger={expenseLedger} />
@@ -911,6 +971,7 @@ export default function TripTracker({
       </p>
       {invitation}
       {memberPanel}
+      {delayOpen && <ScheduleDelayDialog plan={data} now={now} onClose={() => setDelayOpen(false)} onSave={saveDelay} />}
   </>;
   if (!itinerary.length) {
     return (
@@ -1119,6 +1180,7 @@ export default function TripTracker({
     (selectedLast
       ? itinerary.find(
           (item) =>
+            !item.skipped &&
             item.startAt >= selectedLast.endAt && item.id !== selectedLast.id,
         )
       : null);
@@ -1141,6 +1203,7 @@ export default function TripTracker({
   return (
     <main className="shell" data-trip-mode={state.mode}>
       {tripHeader}
+      {mapOpen && <DayMapDialog heading={scheduleHeading} items={selectedItinerary} places={data.places} sources={data.sources} onClose={() => setMapOpen(false)} />}
 
       {scheduleSections.length > 1 && <nav
         className={trackerStyles["trip-day-selector"]}
@@ -1165,6 +1228,16 @@ export default function TripTracker({
           );
         })}
       </nav>}
+
+      {recentDelay && (
+        <div className={trackerStyles["delay-notice"]}>
+          <p>{t("delay.last", { name: recentDelay.actorName, count: recentDelay.minutes })}</p>
+          <button type="button" disabled={undoState.pending} onClick={undoDelay}>
+            {t(undoState.pending ? "delay.undoing" : "delay.undo")}
+          </button>
+          {undoState.error && <p role="alert">{undoState.error}</p>}
+        </div>
+      )}
 
       {!selectedItinerary.length && (
         <section className={trackerStyles["empty-trip-day"]} aria-live="polite">
@@ -1199,9 +1272,12 @@ export default function TripTracker({
           <aside className={trackerStyles["route-overview"]}>
             <div className={trackerStyles["route-overview-head"]}>
               <h2>{scheduleHeading}</h2>
-              <button type="button" onClick={jumpToCurrent}>
-                {jumpLabel}
-              </button>
+              <div className={trackerStyles["route-head-actions"]}>
+                <button type="button" onClick={() => setMapOpen(true)}>{t("dayMap.open")}</button>
+                <button type="button" onClick={jumpToCurrent}>
+                  {jumpLabel}
+                </button>
+              </div>
             </div>
             <ol className={trackerStyles["route-stops"]} ref={routeListRef}>
               {selectedItinerary.map((item) => {
@@ -1211,7 +1287,7 @@ export default function TripTracker({
                 const branchGroup = branchGroupsByAnchor.get(item.id);
                 return (
                   <li
-                    className={`${isFocused && !isAfter ? "is-active" : ""}${isDone ? " is-done" : ""}${isTerminus ? " is-terminus" : ""}`}
+                    className={`${isFocused && !isAfter ? "is-active" : ""}${isDone ? " is-done" : ""}${isTerminus ? " is-terminus" : ""}${item.skipped ? " is-skipped" : ""}`}
                     ref={isFocused ? activeStopRef : null}
                     key={item.id}
                   >
@@ -1225,6 +1301,7 @@ export default function TripTracker({
                         <strong>{item.title}</strong>
                         <small>
                           <MetaList>
+                            {item.skipped && t("delay.skippedLabel")}
                             {translateActivityType(locale, item.type)}
                             {item.branchLabel}
                             {branchGroup && t("trackerExtra.options", { count: branchGroup.branches.length })}
@@ -1291,6 +1368,7 @@ export default function TripTracker({
                 </div>
               )}
               <div className={trackerStyles["station-actions"]}>
+                {delayButton}
                 <button
                   type="button"
                   onClick={() =>
@@ -1346,9 +1424,12 @@ export default function TripTracker({
         >
           <div className={trackerStyles["mobile-route-head"]}>
             <h2>{scheduleHeading}</h2>
-            <button type="button" onClick={jumpToCurrent}>
-              {jumpLabel}
-            </button>
+            <div className={trackerStyles["route-head-actions"]}>
+              <button type="button" onClick={() => setMapOpen(true)}>{t("dayMap.open")}</button>
+              <button type="button" onClick={jumpToCurrent}>
+                {jumpLabel}
+              </button>
+            </div>
           </div>
           <ol>
             {selectedItinerary.map((item) => {
@@ -1357,7 +1438,7 @@ export default function TripTracker({
               const isTerminus = isAfter && isFocused;
               return (
                 <li
-                  className={`${trackerStyles["mobile-route-stop"]}${isFocused && !isAfter ? " is-active" : ""}${isDone ? " is-done" : ""}${isTerminus ? " is-terminus" : ""}`}
+                  className={`${trackerStyles["mobile-route-stop"]}${isFocused && !isAfter ? " is-active" : ""}${isDone ? " is-done" : ""}${isTerminus ? " is-terminus" : ""}${item.skipped ? " is-skipped" : ""}`}
                   key={item.id}
                 >
                   <a
@@ -1370,6 +1451,7 @@ export default function TripTracker({
                       <strong>{item.title}</strong>
                       <small>
                         <MetaList>
+                          {item.skipped && t("delay.skippedLabel")}
                           {translateActivityType(locale, item.type)}
                           {item.branchLabel}
                         </MetaList>
@@ -1413,6 +1495,7 @@ export default function TripTracker({
                         </div>
                       )}
                       <div className={trackerStyles["station-actions"]}>
+                        {delayButton}
                         <button
                           type="button"
                           onClick={() =>
@@ -1579,7 +1662,7 @@ export default function TripTracker({
             return (
               <div className={trackerStyles["timeline-segment"]} key={item.id}>
                 <article
-                  className={`${trackerStyles["timeline-item"]}${isCurrent ? " is-current" : ""}${isDone ? " is-done" : ""}`}
+                  className={`${trackerStyles["timeline-item"]}${isCurrent ? " is-current" : ""}${isDone ? " is-done" : ""}${item.skipped ? " is-skipped" : ""}`}
                   id={item.id}
                 >
                   <div className={trackerStyles["timeline-time"]}>
@@ -1598,6 +1681,7 @@ export default function TripTracker({
                         <TypeIcon type={item.type} />
                         <span>
                           <MetaList>
+                            {item.skipped && t("delay.skippedLabel")}
                             {translateActivityType(locale, item.type)}
                             {item.branchLabel}
                           </MetaList>
@@ -1609,6 +1693,9 @@ export default function TripTracker({
                         </span>
                         {access?.canManage && (
                           <div className={trackerStyles["timeline-owner-actions"]}>
+                            {item.skipped && <Button variant="ghost" type="button" disabled={scheduleBusy} onClick={() => restoreActivity(item)}>
+                              {t("delay.restore")}
+                            </Button>}
                             <Button
                               variant="ghost"
                               type="button"
@@ -1924,129 +2011,5 @@ function BranchJunction({
         </div>
       )}
     </section>
-  );
-}
-
-function ActivityDetail({ detail, contacts: structuredContacts, placement }) {
-  const hasStructuredContacts = structuredContacts?.length > 0;
-  const contacts = hasStructuredContacts ? structuredContacts : parseContactDirectory(detail);
-  const className =
-    placement === "station"
-      ? trackerStyles["now-detail"]
-      : placement === "mobile"
-        ? trackerStyles["mobile-foldout-detail"]
-        : undefined;
-  if (!contacts) {
-    return detail ? <p className={className}>{detail}</p> : null;
-  }
-  return <>
-    {hasStructuredContacts && detail ? <p className={className}>{detail}</p> : null}
-    <ContactDirectory contacts={contacts} placement={placement} structured={hasStructuredContacts} />
-  </>;
-}
-
-function ContactDirectory({ contacts, placement, structured = false }) {
-  const { t } = useLocale();
-  const [copyState, setCopyState] = useState({ phone: null, status: "idle" });
-  const resetTimerRef = useRef(null);
-
-  useEffect(() => () => window.clearTimeout(resetTimerRef.current), []);
-
-  const copyPhone = async (contact) => {
-    window.clearTimeout(resetTimerRef.current);
-    try {
-      if (!navigator.clipboard?.writeText)
-        throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(contact.phone);
-      setCopyState({ phone: contact.phone, status: "copied" });
-    } catch {
-      setCopyState({ phone: contact.phone, status: "error" });
-    }
-    resetTimerRef.current = window.setTimeout(
-      () => setCopyState({ phone: null, status: "idle" }),
-      2_000,
-    );
-  };
-
-  return (
-    <div
-      className={`${trackerStyles["contact-directory"]} ${trackerStyles[`contact-directory-${placement}`]}`}
-      aria-label={t(structured ? "trackerExtra.reservationContacts" : "trackerExtra.phones")}
-    >
-      {contacts.map((contact) => {
-        const state =
-          copyState.phone === contact.phone ? copyState.status : "idle";
-        const buttonLabel =
-          state === "copied"
-            ? t("trackerExtra.copied")
-            : state === "error"
-              ? t("trackerExtra.copyError")
-              : t("trackerExtra.copy");
-        return (
-          <div
-            className={trackerStyles["contact-directory-row"]}
-            key={`${contact.name}-${contact.phone || ""}-${contact.link || ""}`}
-          >
-            <span className={trackerStyles["contact-directory-name"]}>
-              {contact.name}
-            </span>
-            {contact.phone ? <a
-              className={trackerStyles["contact-directory-phone"]}
-              href={`tel:${contact.dial || contact.phone.replace(/(?!^)\+/g, "").replace(/[^\d+]/g, "")}`}
-              aria-label={t("trackerExtra.call", { name: contact.name, phone: contact.phone })}
-            >{contact.phone}</a> : <span className={trackerStyles["contact-directory-empty"]} />}
-            {contact.link ? <a
-              className={trackerStyles["contact-directory-link"]}
-              href={contact.link}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t("trackerExtra.openReservationLink", { name: contact.name })}
-            >
-              {t("trackerExtra.reservationLink")}
-              <ActionIcon name="external" />
-            </a> : <span className={trackerStyles["contact-directory-empty"]} />}
-            {contact.phone ? <button
-              className={
-                state === "copied"
-                  ? "is-copied"
-                  : state === "error"
-                    ? "is-error"
-                    : ""
-              }
-              type="button"
-              aria-label={t("trackerExtra.copyPhoneName", { action: buttonLabel, name: contact.name })}
-              title={t("trackerExtra.copyPhone", { action: buttonLabel })}
-              onClick={() => copyPhone(contact)}
-            >
-              <ActionIcon name={state === "copied" ? "check" : "copy"} />
-            </button> : <span className={trackerStyles["contact-directory-empty-action"]} />}
-          </div>
-        );
-      })}
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
-        {copyState.status === "copied"
-          ? t("trackerExtra.copiedPhone", { phone: copyState.phone })
-          : copyState.status === "error"
-            ? t("trackerExtra.failedPhone", { phone: copyState.phone })
-            : ""}
-      </span>
-    </div>
-  );
-}
-
-function Citation({ source }) {
-  const { t } = useLocale();
-  if (!source) return null;
-  return (
-    <a
-      className={trackerStyles["citation"]}
-      href={source.url}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={t(source.kind === "route" ? "trackerExtra.openRoute" : "trackerExtra.openSource", { number: source.number })}
-    >
-      {t(source.kind === "route" ? "trackerExtra.route" : "trackerExtra.source", { number: source.number })}
-      <ActionIcon name="external" />
-    </a>
   );
 }

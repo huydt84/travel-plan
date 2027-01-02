@@ -1,0 +1,240 @@
+/* Doubled to outrank the shared .suggestion-overlay whatever order the stylesheets load in. */
+.overlay.overlay {
+  z-index: 100;
+  grid-template-rows: minmax(0, 1fr);
+  padding: calc(18px + var(--covered-top, 0px)) 18px calc(18px + var(--covered-bottom, 0px));
+}
+
+.dialog {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 3fr) minmax(300px, 2fr);
+  width: min(100%, 1120px);
+  height: min(100%, 720px);
+  border: 2px solid var(--navy);
+  background: var(--paper-bright);
+}
+
+.dialog[data-empty] {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 560px);
+  height: auto;
+  max-height: 100%;
+}
+
+.dialog > header {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  padding: 14px 16px 14px 24px;
+  border-bottom: 1px solid var(--navy);
+}
+
+.dialog h2 {
+  margin: 0;
+  font: 700 30px/1 var(--display);
+  text-transform: uppercase;
+}
+
+.dialog > header p {
+  grid-row: 2;
+  margin: 4px 0 0;
+  color: var(--navy-soft);
+  font-size: 13px;
+}
+
+.dialog > header button {
+  display: grid;
+  grid-area: 1 / 2 / span 2;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  color: var(--navy);
+  background: transparent;
+}
+
+.canvas {
+  position: relative;
+  min-height: 0;
+  border-right: 1px solid var(--navy);
+}
+
+.map {
+  z-index: 0;
+  height: 100%;
+  background: var(--paper-deep);
+  font-family: inherit;
+}
+
+.canvas > p {
+  position: absolute;
+  inset: 12px 56px auto;
+  z-index: 1;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--navy);
+  background: var(--paper-bright);
+  font-size: 13px;
+  text-align: center;
+}
+
+.map .pin span {
+  position: absolute;
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 15px;
+  color: white;
+  background: var(--green-dark);
+  box-shadow: 0 1px 4px rgb(16 36 61 / 0.45);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.map .pin:focus-visible span {
+  outline: 3px solid var(--yellow);
+}
+
+.map .line {
+  stroke: var(--navy);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+
+.popup {
+  font-family: inherit;
+  white-space: pre-line;
+}
+
+.list {
+  min-height: 0;
+  padding: 4px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list > p {
+  color: var(--navy-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.list ol,
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list ol li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list ol button {
+  display: grid;
+  grid-template-columns: 26px 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 0;
+  border: 0;
+  color: var(--navy);
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+}
+
+.list ol button span {
+  color: var(--green-dark);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.list ol button strong {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.list ol button:hover strong {
+  text-decoration: underline;
+}
+
+.list time {
+  color: var(--navy-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.list a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.missing h3 {
+  margin: 20px 0 6px;
+  font-size: 13px;
+}
+
+.missing li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--navy-soft);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .overlay.overlay {
+    padding: var(--covered-top, 0px) 0 var(--covered-bottom, 0px);
+  }
+
+  .dialog {
+    grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .dialog[data-empty] {
+    align-self: end;
+    width: 100%;
+  }
+
+  .dialog > header {
+    padding: 10px 8px 10px 16px;
+  }
+
+  .canvas {
+    border: 0;
+    border-bottom: 1px solid var(--navy);
+  }
+
+  .list {
+    padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  }
+}

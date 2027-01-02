@@ -17,7 +17,7 @@ export async function PATCH(request, context) {
   const { slug, expenseId } = await context.params;
   const viewer = await getViewer();
   try {
-    const access = await requireTripAccess(viewer, slug, "manageExpenses");
+    const access = await requireTripAccess(viewer, slug, "addExpenses");
     const input = parseExpenseInput(await readJsonBody(request), access.trip.currency, { partial: true });
     return NextResponse.json(await updateExpense(viewer, slug, idFrom(expenseId), input));
   } catch (error) { return apiError(error); }

@@ -158,6 +158,11 @@
   color: white;
   background: var(--green);
 }
+.route-head-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
 .route-stops {
   composes: route-stops from global;
   height: 608px;
@@ -644,6 +649,54 @@
 .station-actions button:hover {
   color: white;
   background: var(--green);
+}
+.station-actions .delay-trigger {
+  min-height: 44px;
+  padding-inline: 16px;
+  color: white;
+  background: var(--green-dark);
+  font-size: 13px;
+}
+.station-actions .delay-trigger:hover {
+  background: var(--navy);
+}
+.delay-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-block: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--yellow-soft);
+  font-size: 13px;
+}
+.delay-notice p {
+  margin: 0;
+}
+.delay-notice p[role="alert"] {
+  flex-basis: 100%;
+  color: var(--red);
+}
+.delay-notice button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  color: var(--navy);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+}
+.timeline-item:global(.is-skipped) h3,
+.timeline-item:global(.is-skipped) .timeline-time,
+.route-stops :global(.is-skipped) strong,
+.route-stops :global(.is-skipped) time,
+.mobile-route-stop:global(.is-skipped) .mobile-stop-label strong,
+.mobile-route-stop:global(.is-skipped) .mobile-stop-label time {
+  color: var(--muted);
+  text-decoration: line-through;
 }
 .station-actions span {
   color: var(--muted);
@@ -1558,6 +1611,7 @@
     min-height: 44px;
   }
   .mobile-active-foldout .station-actions {
+    flex-wrap: wrap;
     margin-left: 0;
   }
   .mobile-next-fascia {
